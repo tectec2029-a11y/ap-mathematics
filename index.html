@@ -25,7 +25,7 @@ main{max-width:1100px;margin:0 auto;padding:20px}
 .part{margin:6px 0}.part label{display:inline-block;min-width:90px;font-weight:600}.opt{display:block;margin:6px 0}.ans{margin-top:10px;padding:12px;border-radius:10px;background:#eef7ee}.wrong{background:#fbeaea}
 .en{color:#555}.both .en{display:block;font-size:.92em}
 select{font-size:16px;padding:8px;border-radius:8px}
-.small{color:#666}.hidden{display:none}
+.small{color:#666}.hidden{display:none}.notice{background:#fff8e6;border:1px solid #e6cf8a;border-radius:10px;padding:12px 14px;line-height:1.7}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wrongMeta{color:#555}
 footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;padding:18px 20px;font-size:14px;line-height:1.7}
 @media(max-width:900px){header{position:static}}@media(max-width:640px){.grid{grid-template-columns:1fr}main{padding:12px}.q input[type=text]{width:min(200px,55vw)}}
 </style>
@@ -46,6 +46,7 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
   <nav>
     <button id="tabF" class="active" onclick="showTab('f')"></button>
     <button id="tabQ" onclick="showTab('q')"></button>
+    <button id="tabW" onclick="showTab('w')"></button>
     <button id="tabA" class="hidden" onclick="showTab('a')"></button>
     <button onclick="setLang('zh')">中文</button>
     <button onclick="setLang('en')">English</button>
@@ -62,12 +63,26 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
   <section id="secQ" class="hidden">
     <h2 id="qTitle"></h2>
     <p id="qTotal"></p>
-    <label id="qFormLabel"></label>
+    <div class="controls">
+    <label id="qFormLabel" for="qForm"></label>
     <select id="qForm"><option value="1"></option><option value="2"></option></select>
-    <label id="qCatLabel"></label>
+    <label id="qCatLabel" for="qCat"></label>
     <select id="qCat"></select>
+    <label id="showAnswersLabel" for="showAnswers"></label>
+    <select id="showAnswers" onchange="setShowAnswers(this.value)">
+      <option value="hide" selected></option>
+      <option value="show"></option>
+    </select>
     <button class="primary" id="startBtn" onclick="startQuiz()"></button>
+    </div>
     <div id="quiz"></div>
+  </section>
+  <section id="secW" class="hidden">
+    <h2 id="wTitle"></h2>
+    <p class="notice" id="wNotice"></p>
+    <p id="wCount"></p>
+    <button id="clearWrongBtn" onclick="clearWrongQuestions()"></button>
+    <div id="wrongList"></div>
   </section>
   <section id="secA" class="hidden">
     <h2 id="aTitle"></h2>
@@ -83,7 +98,8 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
 const LOGO=`<svg width="44" height="44" viewBox="0 0 100 100"><polygon points="50,5 95,90 5,90" fill="none" stroke="#000" stroke-width="7"/><text x="50" y="72" text-anchor="middle" font-size="30" font-weight="800" fill="#000">AP</text></svg>`;
 document.getElementById('logo').innerHTML=LOGO;
 document.getElementById('loginLogo').innerHTML=LOGO.replace('44','72').replace('44','72');
-let LANG='both', ROLE=null, FCAT=0, ACAT=0, AFORM=1, QUIZ=[], QUIZ_DONE=false, QUIZ_SCORE=null;
+let LANG='both', ROLE=null, FCAT=0, ACAT=0, AFORM=1, QUIZ=[], QUIZ_DONE=false, QUIZ_SCORE=null, SHOW_ANSWERS=false;
+const WRONG_KEY='apMathematicsWrongQuestionsV1';
 const CATS=[
  ['數與運算','Number & Operations'],['代數','Algebra'],['方程與不等式','Equations & Inequalities'],
  ['幾何與角','Geometry & Angles'],['量度','Measurement'],['三角學','Trigonometry'],
@@ -98,14 +114,15 @@ function login(){
  if(ROLE==='admin')document.getElementById('tabA').classList.remove('hidden');
  renderAll();
 }
-function logout(){location.reload()}
+function logout(){try{localStorage.removeItem(WRONG_KEY)}catch(e){} location.reload()}
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 function setLang(l){LANG=l;document.body.className=l==='both'?'both':'';renderAll()}
 function showTab(x){
- ['f','q','a'].forEach(k=>{
+ ['f','q','w','a'].forEach(k=>{
   document.getElementById('sec'+k.toUpperCase()).classList.toggle('hidden',k!==x);
   document.getElementById('tab'+k.toUpperCase()).classList.toggle('active',k===x);
  });
+ if(x==='w')renderWrongQuestions();
 }
 // ---- Diagrams (inline SVG) ----
 function svg(k){
@@ -488,11 +505,12 @@ const BANK1=buildBank(ST,20261220,1);
 const ALLBANK=[...BANK1,...BANK2];
 
 // ---- Rendering ----
-const VERSION='v2.3', VDATE='2026-12-20'; // 每次更新遞增 version
+const VERSION='v2.4', VDATE='2026-12-20'; // 每次更新遞增 version
 function renderAll(){
  document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.`);
  document.getElementById('tabF').innerHTML=t('公式','Formulas');
  document.getElementById('tabQ').innerHTML=t('題庫','Question Bank');
+ document.getElementById('tabW').innerHTML=t('錯題','Wrong Questions');
  document.getElementById('tabA').innerHTML=t('管理員','Admin');
  document.getElementById('logoutBtn').innerHTML=t('登出','Logout');
  document.getElementById('fTitle').innerHTML=t('公式（中一至中二）','Formulas (S1–S2)');
@@ -501,12 +519,20 @@ function renderAll(){
  document.getElementById('qFormLabel').innerHTML=t('年級：','Form: ');
  const qd=document.getElementById('qForm'); qd.options[0].text=LANG==='en'?'Secondary 1 (1500)':LANG==='zh'?'中一（1500題）':'中一 Secondary 1（1500題）'; qd.options[1].text=LANG==='en'?'Secondary 2 (1500)':LANG==='zh'?'中二（1500題）':'中二 Secondary 2（1500題）';
  document.getElementById('qCatLabel').innerHTML=t('範疇：','Category: ');
+ document.getElementById('showAnswersLabel').innerHTML=t('答案步驟：','Answer steps: ');
+ const sad=document.getElementById('showAnswers');
+ sad.options[0].text=LANG==='en'?'Hide answers':LANG==='zh'?'隱藏答案':'隱藏答案 Hide answers';
+ sad.options[1].text=LANG==='en'?'Show answers':LANG==='zh'?'顯示答案':'顯示答案 Show answers';
+ sad.value=SHOW_ANSWERS?'show':'hide';
  document.getElementById('startBtn').innerHTML=t('開始練習','Start');
+ document.getElementById('wTitle').innerHTML=t('錯題記錄','Wrong Question Records');
+ document.getElementById('wNotice').innerHTML=t('登出後或網頁資料被清除後，記錄將會全部刪除，因為只能儲存在本地裝置。','After logging out or clearing website data, all records will be deleted because they can only be stored on this local device.');
+ document.getElementById('clearWrongBtn').innerHTML=t('清除全部錯題記錄','Clear all wrong-question records');
  document.getElementById('aTitle').innerHTML=t(`管理員：全部題目與答案（總量 3000 題：中一 ${BANK1.length}＋中二 ${BANK2.length}）`,`Admin: All Questions & Answers (Total 3000: S1 ${BANK1.length} + S2 ${BANK2.length})`);
  const qc=document.getElementById('qCat'); const cur=qc.value;
  qc.innerHTML=`<option value="-1">${LANG==='en'?'All categories':LANG==='zh'?'全部範疇':'全部範疇 All categories'}</option>`+CATS.map((c,i)=>`<option value="${i}">${LANG==='en'?c[1]:LANG==='zh'?c[0]:c[0]+' '+c[1]}</option>`).join('');
  qc.value=cur||'-1';
- renderFormulas(); renderAdmin(); if(QUIZ.length)renderQuiz(collectQuizValues());
+ renderFormulas(); renderAdmin(); renderWrongQuestions(); if(QUIZ.length)renderQuiz(collectQuizValues());
 }
 function catBtns(el,cur,fn){
  el.innerHTML=CATS.map((c,i)=>`<button class="${i===cur?'active':''}" onclick="${fn}(${i})">${t(c[0],c[1])}</button>`).join('');
@@ -520,6 +546,58 @@ function renderFormulas(){
   <div class="formula">${f[3]}</div>
   <div class="sym">${t('符號：'+f[4],'Symbols: '+f[5])}</div>
   <div class="ex">${t('例：'+f[6],'Example: '+f[7])}</div>${f[9]?`<div class="reason">${t('理由：'+f[9][0],'Reason: '+f[9][1])}</div>`:''}</div>`).join('');
+}
+function escHtml(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function setShowAnswers(v){
+ SHOW_ANSWERS=(v==='show');
+ if(QUIZ_DONE&&QUIZ_SCORE)showQuizAnswers(QUIZ_SCORE[0],QUIZ_SCORE[1],collectQuizValues());
+}
+function loadWrongQuestions(){
+ try{const data=JSON.parse(localStorage.getItem(WRONG_KEY)||'[]');return Array.isArray(data)?data:[]}catch(e){return[]}
+}
+function saveWrongQuestions(list){
+ try{localStorage.setItem(WRONG_KEY,JSON.stringify(list.slice(0,500)))}catch(e){}
+}
+function recordWrongQuestions(values){
+ const now=new Date().toISOString();
+ const entries=[];
+ QUIZ.forEach((q,i)=>{
+  const parts=q.parts.map((p,j)=>{
+   const user=values[i][j].trim();
+   const num=parseAnswer(user), tol=p[2]!==undefined?p[2]:0.011;
+   const ok=user!==''&&isFinite(num)&&Math.abs(num-parseFloat(p[1]))<=tol;
+   return {label:p[0],user,correct:String(p[1]),ok};
+  });
+  if(parts.some(p=>!p.ok)){
+   entries.push({time:now,form:q.form,cat:q.cat,zh:q.zh,en:q.en,szh:q.szh,sen:q.sen,diagram:q.diagram||null,parts});
+  }
+ });
+ if(entries.length)saveWrongQuestions([...entries,...loadWrongQuestions()]);
+ renderWrongQuestions();
+}
+function clearWrongQuestions(){
+ try{localStorage.removeItem(WRONG_KEY)}catch(e){}
+ renderWrongQuestions();
+}
+function renderWrongQuestions(){
+ const listEl=document.getElementById('wrongList');
+ if(!listEl)return;
+ const list=loadWrongQuestions();
+ document.getElementById('wCount').innerHTML=t(`目前共有 ${list.length} 條錯題記錄。`,`There are currently ${list.length} wrong-question record(s).`);
+ document.getElementById('clearWrongBtn').disabled=!list.length;
+ if(!list.length){
+  listEl.innerHTML=`<div class="q">${t('暫時沒有錯題記錄。完成練習並提交後，答錯的題目會自動記錄在這裏。','No wrong-question records yet. Questions answered incorrectly will be recorded here automatically after you submit a practice.')}</div>`;
+  return;
+ }
+ listEl.innerHTML=list.map((q,i)=>{
+  const when=new Date(q.time);
+  const whenText=isNaN(when)?'':when.toLocaleString(LANG==='en'?'en-HK':'zh-HK');
+  const formText=q.form===2?t('中二','Secondary 2'):t('中一','Secondary 1');
+  const cat=CATS[q.cat]||['',''];
+  const catText=LANG==='zh'?cat[0]:LANG==='en'?cat[1]:cat[0]+' / '+cat[1];
+  const rows=(q.parts||[]).map(p=>`<div>${escHtml(partLabel(p.label))}：${p.ok?t('正確','Correct'):t('不正確','Incorrect')}；${t('你的答案：','Your answer: ')}${escHtml(p.user)}；${t('正確答案：','Correct answer: ')}${escHtml(p.correct)}</div>`).join('');
+  return `<div class="q"><b>${i+1}.</b> <span class="wrongMeta">[${formText} · ${escHtml(catText)}${whenText?' · '+escHtml(whenText):''}]</span><br>${t(escHtml(q.zh),escHtml(q.en))}${qsvg(q.diagram)}<div class="ans wrong">${rows}<div>${t('答案步驟：','Worked steps: ')}${t(escHtml(q.szh),escHtml(q.sen))}</div></div></div>`;
+ }).join('');
 }
 function partLabel(l){return l.includes('/')?(LANG==='en'?l.split('/')[1]:LANG==='zh'?l.split('/')[0]:l.replace('/',' / ')):l}
 function collectQuizValues(){
@@ -563,9 +641,13 @@ function showQuizAnswers(score,total,values){
    const v=values[i][j].trim();
    const num=parseAnswer(v), tol=p[2]!==undefined?p[2]:0.011;
    const ok=v!==''&&isFinite(num)&&Math.abs(num-parseFloat(p[1]))<=tol;
-   return `<div>${partLabel(p[0])}：${ok?t('正確','Correct'):t('不正確','Incorrect')}。${t('答案：'+p[1],'Answer: '+p[1])}</div>`;
+   return SHOW_ANSWERS
+    ? `<div>${partLabel(p[0])}：${ok?t('正確','Correct'):t('不正確','Incorrect')}。${t('答案：'+p[1],'Answer: '+p[1])}</div>`
+    : `<div>${partLabel(p[0])}：${ok?t('正確','Correct'):t('不正確','Incorrect')}</div>`;
   }).join('');
-  document.getElementById('ans'+i).innerHTML=`<div class="ans">${rows}${t(q.szh,q.sen)}</div>`;
+  document.getElementById('ans'+i).innerHTML=SHOW_ANSWERS
+   ? `<div class="ans">${rows}${t('答案步驟：','Worked steps: ')}${t(q.szh,q.sen)}</div>`
+   : `<div class="ans">${rows}<div>${t('答案及步驟已按你的選擇隱藏；如要查看，請在上方選擇「顯示答案」，或到「錯題」欄位查看答錯題目。','Answers and steps are hidden according to your choice. Select “Show answers” above to view them, or open “Wrong Questions” for questions answered incorrectly.')}</div></div>`;
  });
  document.getElementById('score').innerHTML=t(`得分：${score} / ${total}`,`Score: ${score} / ${total}`);
 }
@@ -588,6 +670,7 @@ function submitQuiz(){
  QUIZ_DONE=true; QUIZ_SCORE=[score,total];
  QUIZ.forEach((q,i)=>q.parts.forEach((p,j)=>{document.getElementById(`q${i}p${j}`).disabled=true}));
  document.getElementById('submitBtn').disabled=true;
+ recordWrongQuestions(values);
  showQuizAnswers(score,total,values);
 }
 function setAForm(d){AFORM=d;renderAdmin()}
