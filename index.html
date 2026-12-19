@@ -6,9 +6,11 @@
 <title>AP Mathematics</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f6f7f8;color:#111}
-header{background:#fff;border-bottom:1px solid #ddd;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}button.active .en,button.primary .en{color:#fff}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005fcc;outline-offset:2px}input:disabled{background:#eee;color:#333}.warn{color:#b00020;font-weight:700;margin:10px 0}
+header{background:#fff;border-bottom:1px solid #ddd;padding:10px 20px 12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:5}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#langSel{font-size:14px;padding:6px 10px;border:1px solid #111;border-radius:999px;background:#fff;cursor:pointer;flex:0 0 auto}button.active .en,button.primary .en{color:#fff}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005fcc;outline-offset:2px}input:disabled{background:#eee;color:#333}.warn{color:#b00020;font-weight:700;margin:10px 0}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:0 0 auto;white-space:nowrap}#logoutBtn{margin-left:auto}
 button{border:1px solid #111;background:#fff;color:#111;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:15px}
 button.active,button.primary{background:#111;color:#fff}
 main{max-width:1100px;margin:0 auto;padding:20px}
@@ -19,18 +21,18 @@ main{max-width:1100px;margin:0 auto;padding:20px}
 .card h3{margin:0 0 8px;font-size:18px}.formula{font-size:20px;font-weight:700;background:#f0f4f4;border-radius:10px;padding:12px;margin:10px 0;word-break:break-word}
 .reason{margin-top:8px;padding:8px 10px;background:#fff8e6;border:1px solid #e6cf8a;border-radius:8px;line-height:1.6}.sym,.ex{color:#333;line-height:1.6}.ex{border-top:1px dashed #ccc;padding-top:8px;margin-top:8px}
 .diagram{text-align:center;margin:10px 0}.diagram svg{width:100%;max-width:360px;height:auto}.diagram text{font-size:15px;font-family:inherit;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.cats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cats{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:14px 0;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.cats button{flex:0 0 auto;white-space:nowrap}
 .q{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px;margin:14px 0;line-height:1.7}
 .q input[type=text]{font-size:17px;padding:8px;border:1px solid #999;border-radius:8px;width:200px}
 .part{margin:6px 0}.part label{display:inline-block;min-width:90px;font-weight:600}.opt{display:block;margin:6px 0}.ans{margin-top:10px;padding:12px;border-radius:10px;background:#eef7ee}.wrong{background:#fbeaea}
 .en{color:#555}.both .en{display:block;font-size:.92em}
 select{font-size:16px;padding:8px;border-radius:8px}
 .small{color:#666}.hidden{display:none}.notice{background:#fff8e6;border:1px solid #e6cf8a;border-radius:10px;padding:12px 14px;line-height:1.7}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wrongMeta{color:#555}
-footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;padding:18px 20px;font-size:14px;line-height:1.7}
+footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;padding:18px 20px;font-size:14px;line-height:1.7}footer a{color:#111}.disclaimer{max-width:820px;margin:10px auto 0;font-size:12.5px;color:#777;text-align:justify}
 @media(max-width:900px){header{position:static}}@media(max-width:640px){.grid{grid-template-columns:1fr}main{padding:12px}.q input[type=text]{width:min(200px,55vw)}}
 </style>
 </head>
-<body class="both">
+<body>
 <div id="login">
   <div id="loginLogo"></div>
   <h1>AP Mathematics</h1>
@@ -42,15 +44,19 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
 
 <div id="app" class="hidden">
 <header>
-  <div class="logo"><span id="logo"></span>AP Mathematics</div>
+  <div class="topbar">
+    <div class="logo"><span id="logo"></span>AP Mathematics</div>
+    <select id="langSel" onchange="setLang(this.value)" aria-label="Language / 語言">
+      <option value="zh" selected>中文</option>
+      <option value="en">English</option>
+      <option value="both">中英對照</option>
+    </select>
+  </div>
   <nav>
     <button id="tabF" class="active" onclick="showTab('f')"></button>
     <button id="tabQ" onclick="showTab('q')"></button>
     <button id="tabW" onclick="showTab('w')"></button>
     <button id="tabA" class="hidden" onclick="showTab('a')"></button>
-    <button onclick="setLang('zh')">中文</button>
-    <button onclick="setLang('en')">English</button>
-    <button onclick="setLang('both')">中英對照</button>
     <button onclick="logout()" id="logoutBtn"></button>
   </nav>
 </header>
@@ -98,13 +104,14 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
 const LOGO=`<svg width="44" height="44" viewBox="0 0 100 100"><polygon points="50,5 95,90 5,90" fill="none" stroke="#000" stroke-width="7"/><text x="50" y="72" text-anchor="middle" font-size="30" font-weight="800" fill="#000">AP</text></svg>`;
 document.getElementById('logo').innerHTML=LOGO;
 document.getElementById('loginLogo').innerHTML=LOGO.replace('44','72').replace('44','72');
-let LANG='both', ROLE=null, FCAT=0, ACAT=0, AFORM=1, QUIZ=[], QUIZ_DONE=false, QUIZ_SCORE=null, SHOW_ANSWERS=false;
+let LANG='zh', ROLE=null, FCAT=0, ACAT=0, AFORM=1, QUIZ=[], QUIZ_DONE=false, QUIZ_SCORE=null, SHOW_ANSWERS=false;
 const WRONG_KEY='apMathematicsWrongQuestionsV1';
 const CATS=[
  ['數與運算','Number & Operations'],['代數','Algebra'],['方程與不等式','Equations & Inequalities'],
  ['幾何與角','Geometry & Angles'],['量度','Measurement'],['三角學','Trigonometry'],
  ['坐標幾何','Coordinate Geometry'],['統計與概率','Statistics & Probability'],['百分比與商業數學','Percentages & Commercial Maths']];
 function t(zh,en){return LANG==='zh'?zh:LANG==='en'?en:`<span>${zh}</span> <span class="en">${en}</span>`}
+function tb(zh,en){return LANG==='en'?en:zh} // 按鈕只顯示一種語言，避免中英夾雜
 function login(){
  const v=document.getElementById('pw').value.trim();
  if(v==='0122')ROLE='admin'; else if(v==='0000'||v.toUpperCase()==='TEST')ROLE='user';
@@ -114,7 +121,7 @@ function login(){
  if(ROLE==='admin')document.getElementById('tabA').classList.remove('hidden');
  renderAll();
 }
-function logout(){try{localStorage.removeItem(WRONG_KEY)}catch(e){} location.reload()}
+function logout(){const msg=LANG==='en'?'Are you sure you want to log out? All wrong-question records will be deleted.':LANG==='zh'?'是否確認登出？登出後錯題記錄將會全部刪除。':'是否確認登出？登出後錯題記錄將會全部刪除。\nAre you sure you want to log out? All wrong-question records will be deleted.';if(!confirm(msg))return;try{localStorage.removeItem(WRONG_KEY)}catch(e){} location.reload()}
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 function setLang(l){LANG=l;document.body.className=l==='both'?'both':'';renderAll()}
 function showTab(x){
@@ -505,14 +512,15 @@ const BANK1=buildBank(ST,20261220,1);
 const ALLBANK=[...BANK1,...BANK2];
 
 // ---- Rendering ----
-const VERSION='v2.5', VDATE='2026-12-20'; // 每次更新遞增 version
+const VERSION='v2.6', VDATE='2026-12-20'; // 每次更新遞增 version
 function renderAll(){
- document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.`);
- document.getElementById('tabF').innerHTML=t('公式','Formulas');
- document.getElementById('tabQ').innerHTML=t('題庫','Question Bank');
- document.getElementById('tabW').innerHTML=t('錯題','Wrong Questions');
- document.getElementById('tabA').innerHTML=t('管理員','Admin');
- document.getElementById('logoutBtn').innerHTML=t('登出','Logout');
+ document.getElementById('langSel').value=LANG;
+ document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。<br>聯絡電郵：<a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">免責聲明：本網站內容（包括公式、圖表、題目、答案及數據）僅供學習及參考之用，並不保證其準確性、完整性或適用於任何特定用途；圖表未必按比例繪製，數據及答案可能存在錯誤或遺漏。使用者應自行核實內容，並以學校課程、教科書及公開考試官方資料為準。本網站不就因使用或依賴本內容而引致的任何損失或損害承擔責任。</div>`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.<br>Contact email: <a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">Disclaimer: The content of this website (including formulas, diagrams, questions, answers and data) is provided for learning and reference purposes only, with no guarantee of accuracy, completeness or fitness for any particular purpose. Diagrams may not be drawn to scale, and data and answers may contain errors or omissions. Users should verify the content independently and rely on their school curriculum, textbooks and official public examination materials. This website accepts no liability for any loss or damage arising from the use of, or reliance on, this content.</div>`);
+ document.getElementById('tabF').innerHTML=tb('公式','Formulas');
+ document.getElementById('tabQ').innerHTML=tb('題庫','Question Bank');
+ document.getElementById('tabW').innerHTML=tb('錯題','Wrong Questions');
+ document.getElementById('tabA').innerHTML=tb('管理員','Admin');
+ document.getElementById('logoutBtn').innerHTML=tb('登出','Logout');
  document.getElementById('fTitle').innerHTML=t('公式（中一至中二）','Formulas (S1–S2)');
  document.getElementById('qTitle').innerHTML=t('題庫練習','Question Bank Practice');
  document.getElementById('qTotal').innerHTML=t(`題目總量：3000 題（中一 ${BANK1.length} 題＋中二 ${BANK2.length} 題，全部困難／極難）；每次練習隨機 10 題。`,`Total: 3000 questions (S1 ${BANK1.length} + S2 ${BANK2.length}, all hard / extremely hard); 10 random questions per practice.`);
@@ -524,10 +532,10 @@ function renderAll(){
  sad.options[0].text=LANG==='en'?'Hide answers':LANG==='zh'?'隱藏答案':'隱藏答案 Hide answers';
  sad.options[1].text=LANG==='en'?'Show answers':LANG==='zh'?'顯示答案':'顯示答案 Show answers';
  sad.value=SHOW_ANSWERS?'show':'hide';
- document.getElementById('startBtn').innerHTML=t('開始練習','Start');
+ document.getElementById('startBtn').innerHTML=tb('開始練習','Start');
  document.getElementById('wTitle').innerHTML=t('錯題記錄','Wrong Question Records');
  document.getElementById('wNotice').innerHTML=t('登出後或網頁資料被清除後，記錄將會全部刪除，因為只能儲存在本地裝置。','After logging out or clearing website data, all records will be deleted because they can only be stored on this local device.');
- document.getElementById('clearWrongBtn').innerHTML=t('清除全部錯題記錄','Clear all wrong-question records');
+ document.getElementById('clearWrongBtn').innerHTML=tb('清除全部錯題記錄','Clear all wrong-question records');
  document.getElementById('aTitle').innerHTML=t(`管理員：全部題目與答案（總量 3000 題：中一 ${BANK1.length}＋中二 ${BANK2.length}）`,`Admin: All Questions & Answers (Total 3000: S1 ${BANK1.length} + S2 ${BANK2.length})`);
  const qc=document.getElementById('qCat'); const cur=qc.value;
  qc.innerHTML=`<option value="-1">${LANG==='en'?'All categories':LANG==='zh'?'全部範疇':'全部範疇 All categories'}</option>`+CATS.map((c,i)=>`<option value="${i}">${LANG==='en'?c[1]:LANG==='zh'?c[0]:c[0]+' '+c[1]}</option>`).join('');
@@ -535,7 +543,7 @@ function renderAll(){
  renderFormulas(); renderAdmin(); renderWrongQuestions(); if(QUIZ.length)renderQuiz(collectQuizValues());
 }
 function catBtns(el,cur,fn){
- el.innerHTML=CATS.map((c,i)=>`<button class="${i===cur?'active':''}" onclick="${fn}(${i})">${t(c[0],c[1])}</button>`).join('');
+ el.innerHTML=CATS.map((c,i)=>`<button class="${i===cur?'active':''}" onclick="${fn}(${i})">${tb(c[0],c[1])}</button>`).join('');
 }
 function setFCat(i){FCAT=i;renderFormulas()}
 function setACat(i){ACAT=i;renderAdmin()}
@@ -609,7 +617,7 @@ function renderQuiz(values){
   <div class="q"><b>${i+1}.</b> <span class="small">[${LANG==='zh'?CATS[q.cat][0]:LANG==='en'?CATS[q.cat][1]:CATS[q.cat][0]+' / '+CATS[q.cat][1]}]</span><br>${t(q.zh,q.en)}${qsvg(q.diagram)}
   ${q.parts.map((p,j)=>`<div class="part"><label for="q${i}p${j}">${partLabel(p[0])}：</label><input type="text" inputmode="decimal" id="q${i}p${j}" value="${String(values[i][j]).replace(/"/g,'&quot;')}" ${QUIZ_DONE?'disabled':''}></div>`).join('')}
   <div id="ans${i}"></div></div>`).join('')
-  +`<div id="quizWarn" class="warn" role="alert"></div><button class="primary" id="submitBtn" onclick="submitQuiz()" ${QUIZ_DONE?'disabled':''}>${t('提交答案','Submit')}</button> <span id="score"></span>`;
+  +`<div id="quizWarn" class="warn" role="alert"></div><button class="primary" id="submitBtn" onclick="submitQuiz()" ${QUIZ_DONE?'disabled':''}>${tb('提交答案','Submit')}</button> <span id="score"></span>`;
  if(QUIZ_DONE&&QUIZ_SCORE)showQuizAnswers(QUIZ_SCORE[0],QUIZ_SCORE[1],values);
 }
 function startQuiz(){
@@ -676,7 +684,7 @@ function submitQuiz(){
 function setAForm(d){AFORM=d;renderAdmin()}
 function renderAdmin(){
  if(ROLE!=='admin')return;
- document.getElementById('aForms').innerHTML=[1,2].map(d=>`<button class="${d===AFORM?'active':''}" onclick="setAForm(${d})">${d===1?t('中一','S1'):t('中二','S2')}</button>`).join('');
+ document.getElementById('aForms').innerHTML=[1,2].map(d=>`<button class="${d===AFORM?'active':''}" onclick="setAForm(${d})">${d===1?tb('中一','S1'):tb('中二','S2')}</button>`).join('');
  catBtns(document.getElementById('aCats'),ACAT,'setACat');
  document.getElementById('adminList').innerHTML=(AFORM===2?BANK2:BANK1).filter(q=>q.cat===ACAT).map(q=>`
   <div class="q"><b>#${q.id}</b> ${t(q.zh,q.en)}${qsvg(q.diagram)}
