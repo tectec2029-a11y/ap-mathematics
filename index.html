@@ -178,6 +178,21 @@ function svg(k){
  if(k&&k.startsWith('<svg'))return `<div class="diagram">${k}</div>`;
  return k&&s[k]?`<div class="diagram">${s[k]}</div>`:'';
 }
+// Question diagrams: question text already gives the data, so strip repeated
+// values/conditions from the figure; keep only vertex labels, axis labels,
+// angle symbol and unknown '?'. Formula diagrams (svg) keep their labels.
+function qsvg(k){
+ if(!k||!k.startsWith('<svg'))return svg(k);
+ const clean=k.replace(/<text\b([^>]*)>([^<]*)<\/text>/g,(m,attr,txt)=>{
+  const t=txt.trim();
+  if(t==='x'||t==='y'||t==='θ')return m;
+  const v=t.match(/^([A-Z][′']{0,2})(?=$|[\s(（,，=])/);
+  if(v)return `<text${attr}>${v[1]}</text>`;
+  if(t.includes('?'))return `<text${attr}>?</text>`;
+  return '';
+ });
+ return `<div class="diagram">${clean}</div>`;
+}
 // [cat, zh, en, formula, symZh, symEn, exZh, exEn, svg]
 const F=[
 [0,'有向數加減','Directed Numbers','(+a)+(+b)=a+b；(−a)+(−b)=−(a+b)','同號相加取同號；異號相減取絕對值較大者的符號','Same signs add; different signs subtract','(−7)+(+4)=−3','(−7)+(+4)=−3',''],
@@ -461,7 +476,7 @@ const EBANK=buildBank(ET,987654321,'exam');
 const ALLBANK=[...BANK,...EBANK];
 
 // ---- Rendering ----
-const VERSION='v1.9', VDATE='2026-12-19'; // 每次更新遞增 version
+const VERSION='v2.0', VDATE='2026-12-20'; // 每次更新遞增 version
 function renderAll(){
  document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.`);
  document.getElementById('tabF').innerHTML=t('公式','Formulas');
@@ -502,7 +517,7 @@ function startQuiz(){
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
  QUIZ=pool.slice(0,10);
  document.getElementById('quiz').innerHTML=QUIZ.map((q,i)=>`
-  <div class="q"><b>${i+1}.</b> <span class="small">[${LANG==='zh'?CATS[q.cat][0]:LANG==='en'?CATS[q.cat][1]:CATS[q.cat][0]+' / '+CATS[q.cat][1]}]</span><br>${t(q.zh,q.en)}${svg(q.diagram)}
+  <div class="q"><b>${i+1}.</b> <span class="small">[${LANG==='zh'?CATS[q.cat][0]:LANG==='en'?CATS[q.cat][1]:CATS[q.cat][0]+' / '+CATS[q.cat][1]}]</span><br>${t(q.zh,q.en)}${qsvg(q.diagram)}
   ${q.parts.map((p,j)=>`<div class="part"><label>${partLabel(p[0])}：</label><input type="text" id="q${i}p${j}"></div>`).join('')}
   <div id="ans${i}"></div></div>`).join('')
   +`<button class="primary" onclick="submitQuiz()">${t('提交答案','Submit')}</button> <span id="score"></span>`;
@@ -527,7 +542,7 @@ function renderAdmin(){
  document.getElementById('aDiffs').innerHTML=['basic','exam'].map(d=>`<button class="${d===ADIFF?'active':''}" onclick="setADiff('${d}')">${d==='basic'?t('基礎','Basic'):t('考試','Exam')}</button>`).join('');
  catBtns(document.getElementById('aCats'),ACAT,'setACat');
  document.getElementById('adminList').innerHTML=(ADIFF==='exam'?EBANK:BANK).filter(q=>q.cat===ACAT).map(q=>`
-  <div class="q"><b>#${q.id}</b> ${t(q.zh,q.en)}${svg(q.diagram)}
+  <div class="q"><b>#${q.id}</b> ${t(q.zh,q.en)}${qsvg(q.diagram)}
   <div class="ans">${q.parts.map(p=>partLabel(p[0])+'：'+p[1]).join('；')}<br>${t(q.szh,q.sen)}</div></div>`).join('');
 }
 
