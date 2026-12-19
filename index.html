@@ -29,7 +29,7 @@ select{font-size:16px;padding:8px;border-radius:8px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}main{padding:12px}}
 </style>
 </head>
-<body>
+<body class="both">
 <div id="login">
   <div id="loginLogo"></div>
   <h1>AP Mathematics</h1>
@@ -83,7 +83,7 @@ const CATS=[
  ['數與運算','Number & Operations'],['代數','Algebra'],['方程與不等式','Equations & Inequalities'],
  ['幾何與角','Geometry & Angles'],['量度','Measurement'],['三角學','Trigonometry'],
  ['坐標幾何','Coordinate Geometry'],['統計與概率','Statistics & Probability'],['百分比與商業數學','Percentages & Commercial Maths']];
-function t(zh,en){return LANG==='zh'?zh:LANG==='en'?en:`<span>${zh}</span><span class="en">${en}</span>`}
+function t(zh,en){return LANG==='zh'?zh:LANG==='en'?en:`<span>${zh}</span> <span class="en">${en}</span>`}
 function login(){
  const v=document.getElementById('pw').value.trim();
  if(v==='0122')ROLE='admin'; else if(v==='0000'||v.toUpperCase()==='TEST')ROLE='user';
@@ -108,22 +108,34 @@ function svg(k){
  triangle:'<svg viewBox="0 0 200 120"><polygon points="20,100 180,100 70,25" fill="none" stroke="#000" stroke-width="3"/><line x1="70" y1="25" x2="70" y2="100" stroke-dasharray="5"/><text x="95" y="115">b</text><text x="75" y="65">h</text></svg>',
  rect:'<svg viewBox="0 0 200 120"><rect x="25" y="25" width="150" height="75" fill="none" stroke="#000" stroke-width="3"/><text x="95" y="115">l</text><text x="5" y="68">w</text></svg>',
  circle:'<svg viewBox="0 0 200 140"><circle cx="100" cy="70" r="55" fill="none" stroke="#000" stroke-width="3"/><line x1="100" y1="70" x2="155" y2="70" stroke="#000"/><text x="122" y="62">r</text><circle cx="100" cy="70" r="3"/></svg>',
- sector:'<svg viewBox="0 0 200 140"><path d="M100,120 L100,20 A100,100 0 0 1 186,70 Z" fill="none" stroke="#000" stroke-width="3"/><text x="112" y="105">θ</text><text x="60" y="70">r</text></svg>',
+ sector:'<svg viewBox="0 0 200 140"><path d="M100,120 L100,20 A100,100 0 0 1 186,70 Z" fill="none" stroke="#000" stroke-width="3"/><text x="110" y="108">θ</text><text x="86" y="72">r</text></svg>',
  cylinder:'<svg viewBox="0 0 200 150"><ellipse cx="100" cy="30" rx="55" ry="16" fill="none" stroke="#000" stroke-width="3"/><path d="M45,30 V120 A55,16 0 0 0 155,120 V30" fill="none" stroke="#000" stroke-width="3"/><text x="160" y="80">h</text><text x="95" y="25">r</text></svg>',
  cube:'<svg viewBox="0 0 200 150"><rect x="35" y="45" width="90" height="90" fill="none" stroke="#000" stroke-width="3"/><rect x="70" y="15" width="90" height="90" fill="none" stroke="#000" stroke-width="3"/><path d="M35,45 L70,15 M125,45 L160,15 M125,135 L160,105" stroke="#000" stroke-width="3"/><text x="72" y="148">a</text></svg>',
  right:'<svg viewBox="0 0 200 140"><polygon points="30,115 170,115 30,25" fill="none" stroke="#000" stroke-width="3"/><path d="M30,95 h20 v20" fill="none" stroke="#000"/><text x="95" y="132">a</text><text x="8" y="75">b</text><text x="105" y="65">c</text></svg>',
- parallel:'<svg viewBox="0 0 220 130"><line x1="15" y1="40" x2="205" y2="40" stroke="#000" stroke-width="3"/><line x1="15" y1="95" x2="205" y2="95" stroke="#000" stroke-width="3"/><line x1="60" y1="120" x2="150" y2="15" stroke="#000" stroke-width="3"/><text x="150" y="35">a</text><text x="118" y="90">a</text></svg>',
+ parallel:'<svg viewBox="0 0 220 130"><line x1="15" y1="40" x2="205" y2="40" stroke="#000" stroke-width="3"/><line x1="15" y1="95" x2="205" y2="95" stroke="#000" stroke-width="3"/><line x1="60" y1="120" x2="150" y2="15" stroke="#000" stroke-width="3"/><text x="152" y="35">a</text><text x="132" y="90">a</text></svg>',
  angle:'<svg viewBox="0 0 200 120"><line x1="20" y1="100" x2="185" y2="100" stroke="#000" stroke-width="3"/><line x1="100" y1="100" x2="145" y2="25" stroke="#000" stroke-width="3"/><text x="55" y="90">x</text><text x="125" y="90">y</text></svg>',
  coord:'<svg viewBox="0 0 200 160"><line x1="30" y1="140" x2="190" y2="140" stroke="#000"/><line x1="30" y1="140" x2="30" y2="10" stroke="#000"/><line x1="55" y1="115" x2="165" y2="40" stroke="#000" stroke-width="3"/><circle cx="55" cy="115" r="4"/><circle cx="165" cy="40" r="4"/><text x="40" y="132">A</text><text x="168" y="36">B</text><text x="185" y="155">x</text><text x="12" y="18">y</text></svg>',
- bar:'<svg viewBox="0 0 200 140"><line x1="30" y1="125" x2="190" y2="125" stroke="#000"/><rect x="45" y="65" width="28" height="60" fill="#000"/><rect x="90" y="35" width="28" height="90" fill="#000"/><rect x="135" y="80" width="28" height="45" fill="#000"/></svg>',
+ bar:'<svg viewBox="0 0 200 145"><line x1="30" y1="125" x2="190" y2="125" stroke="#000"/><rect x="45" y="65" width="28" height="60" fill="#000"/><rect x="90" y="35" width="28" height="90" fill="#000"/><rect x="135" y="80" width="28" height="45" fill="#000"/><text x="50" y="140">x₁</text><text x="95" y="140">x₂</text><text x="140" y="140">x₃</text></svg>',
  trap:'<svg viewBox="0 0 210 120"><polygon points="55,30 155,30 190,100 20,100" fill="none" stroke="#000" stroke-width="3"/><line x1="55" y1="30" x2="55" y2="100" stroke-dasharray="5"/><text x="98" y="24">a</text><text x="98" y="115">b</text><text x="60" y="68">h</text></svg>',
  para:'<svg viewBox="0 0 210 120"><polygon points="55,30 185,30 155,100 25,100" fill="none" stroke="#000" stroke-width="3"/><line x1="55" y1="30" x2="55" y2="100" stroke-dasharray="5"/><text x="105" y="115">b</text><text x="60" y="68">h</text></svg>',
- similar:'<svg viewBox="0 0 220 130"><polygon points="15,110 95,110 15,45" fill="none" stroke="#000" stroke-width="3"/><polygon points="115,110 210,110 115,25" fill="none" stroke="#000" stroke-width="3"/></svg>',
+ similar:'<svg viewBox="0 0 220 130"><polygon points="20,110 60,110 20,78" fill="none" stroke="#000" stroke-width="3"/><polygon points="100,110 180,110 100,46" fill="none" stroke="#000" stroke-width="3"/><text x="32" y="126">1</text><text x="132" y="126">2</text></svg>',
  cone:'<svg viewBox="0 0 200 150"><polygon points="100,15 45,120 155,120" fill="none" stroke="#000" stroke-width="3"/><ellipse cx="100" cy="120" rx="55" ry="14" fill="none" stroke="#000" stroke-width="3"/><text x="122" y="70">l</text><text x="95" y="142">r</text></svg>',
  sphere:'<svg viewBox="0 0 200 150"><circle cx="100" cy="75" r="58" fill="none" stroke="#000" stroke-width="3"/><ellipse cx="100" cy="75" rx="58" ry="18" fill="none" stroke="#000"/><line x1="100" y1="75" x2="158" y2="75" stroke="#000"/><text x="124" y="68">r</text></svg>',
  prism:'<svg viewBox="0 0 220 140"><polygon points="35,110 95,110 65,45" fill="none" stroke="#000" stroke-width="3"/><polygon points="125,110 185,110 155,45" fill="none" stroke="#000" stroke-width="3"/><path d="M35,110 L125,110 M95,110 L185,110 M65,45 L155,45" stroke="#000" stroke-width="3"/><text x="95" y="132">l</text></svg>',
- pie:'<svg viewBox="0 0 200 150"><circle cx="100" cy="75" r="58" fill="none" stroke="#000" stroke-width="3"/><path d="M100,75 L100,17 M100,75 L150,105 M100,75 L45,100" stroke="#000" stroke-width="3"/></svg>'
+ pie:'<svg viewBox="0 0 200 150"><circle cx="100" cy="75" r="58" fill="none" stroke="#000" stroke-width="3"/><path d="M100,75 L100,17 A58,58 0 0 1 158,75 Z" fill="#bbb" stroke="#000" stroke-width="3"/><text x="122" y="58">25%</text></svg>',
+ vertopp:'<svg viewBox="0 0 220 140"><line x1="30" y1="20" x2="190" y2="120" stroke="#000" stroke-width="3"/><line x1="190" y1="20" x2="30" y2="120" stroke="#000" stroke-width="3"/><text x="104" y="42" font-size="18">a</text><text x="104" y="112" font-size="18">b</text></svg>',
+ congruent:'<svg viewBox="0 0 220 120"><polygon points="20,100 90,100 35,35" fill="none" stroke="#000" stroke-width="3"/><polygon points="125,100 195,100 140,35" fill="none" stroke="#000" stroke-width="3"/></svg>',
+ cuboid:'<svg viewBox="0 0 220 150"><rect x="35" y="50" width="110" height="70" fill="none" stroke="#000" stroke-width="3"/><rect x="70" y="20" width="110" height="70" fill="none" stroke="#000" stroke-width="3"/><path d="M35,50 L70,20 M145,50 L180,20 M145,120 L180,90" stroke="#000" stroke-width="3"/><text x="85" y="138">l</text><text x="18" y="90">h</text><text x="185" y="60">w</text></svg>',
+ trig:'<svg viewBox="0 0 220 150"><polygon points="40,120 185,120 40,30" fill="none" stroke="#000" stroke-width="3"/><path d="M40,100 h20 v20" fill="none" stroke="#000"/><text x="152" y="112" font-size="17">θ</text><text x="95" y="138">adj</text><text x="2" y="80">opp</text><text x="118" y="68">hyp</text></svg>',
+ elevation:'<svg viewBox="0 0 220 150"><line x1="25" y1="125" x2="200" y2="125" stroke="#000" stroke-width="3"/><line x1="175" y1="125" x2="175" y2="35" stroke="#000" stroke-width="3"/><line x1="35" y1="125" x2="175" y2="35" stroke="#000" stroke-width="2" stroke-dasharray="6"/><text x="58" y="116" font-size="16">θ</text><text x="182" y="85">h</text><text x="88" y="142">d</text></svg>',
+ coordMid:'<svg viewBox="0 0 200 160"><line x1="30" y1="140" x2="190" y2="140" stroke="#000"/><line x1="30" y1="140" x2="30" y2="10" stroke="#000"/><line x1="55" y1="115" x2="165" y2="40" stroke="#000" stroke-width="3"/><circle cx="55" cy="115" r="4"/><circle cx="165" cy="40" r="4"/><circle cx="110" cy="77" r="4" fill="#fff" stroke="#000" stroke-width="2"/><text x="40" y="132">A</text><text x="168" y="36">B</text><text x="114" y="72">M</text><text x="185" y="155">x</text><text x="12" y="18">y</text></svg>',
+ coordSlope:'<svg viewBox="0 0 200 160"><line x1="30" y1="140" x2="190" y2="140" stroke="#000"/><line x1="30" y1="140" x2="30" y2="10" stroke="#000"/><line x1="55" y1="115" x2="165" y2="40" stroke="#000" stroke-width="3"/><path d="M55,115 H165 V40" fill="none" stroke="#000" stroke-dasharray="5"/><text x="100" y="132">run</text><text x="168" y="82">rise</text><text x="185" y="155">x</text><text x="12" y="18">y</text></svg>',
+ coordLine:'<svg viewBox="0 0 200 160"><line x1="30" y1="140" x2="190" y2="140" stroke="#000"/><line x1="30" y1="140" x2="30" y2="10" stroke="#000"/><line x1="30" y1="105" x2="175" y2="25" stroke="#000" stroke-width="3"/><circle cx="30" cy="105" r="4"/><text x="8" y="100">c</text><text x="120" y="55">y=mx+c</text><text x="185" y="155">x</text><text x="12" y="18">y</text></svg>',
+ coordPar:'<svg viewBox="0 0 200 160"><line x1="30" y1="140" x2="190" y2="140" stroke="#000"/><line x1="30" y1="140" x2="30" y2="10" stroke="#000"/><line x1="45" y1="125" x2="175" y2="60" stroke="#000" stroke-width="3"/><line x1="45" y1="95" x2="175" y2="30" stroke="#000" stroke-width="3"/><text x="150" y="58">m₁</text><text x="150" y="28">m₂</text><text x="185" y="155">x</text><text x="12" y="18">y</text></svg>',
+ coordRefl:'<svg viewBox="0 0 200 170"><line x1="15" y1="85" x2="190" y2="85" stroke="#000"/><line x1="55" y1="160" x2="55" y2="10" stroke="#000"/><circle cx="130" cy="40" r="4"/><circle cx="130" cy="130" r="4"/><line x1="130" y1="40" x2="130" y2="130" stroke="#000" stroke-dasharray="5"/><text x="136" y="38">P(x,y)</text><text x="136" y="140">P′(x,−y)</text><text x="185" y="100">x</text><text x="42" y="18">y</text></svg>'
+
  };
+ if(k&&k.startsWith('<svg'))return `<div class="diagram">${k}</div>`;
  return k&&s[k]?`<div class="diagram">${s[k]}</div>`:'';
 }
 // [cat, zh, en, formula, symZh, symEn, exZh, exEn, svg]
@@ -151,12 +163,12 @@ const F=[
 [2,'主項變換','Changing the Subject','用逆運算孤立目標字母','如移項、開方、取倒數','Use inverse operations','A=πr² ⇒ r=√(A/π)','A=πr² ⇒ r=√(A/π)',''],
 [2,'速率公式','Speed Formula','速率 = 距離 ÷ 時間','距離=速率×時間','Distance = speed × time','120 km ÷ 2 h = 60 km/h','120 km ÷ 2 h = 60 km/h',''],
 [3,'直線上的角','Angles on a Straight Line','x + y = 180°','互補角','Supplementary angles','x=70° ⇒ y=110°','x=70° ⇒ y=110°','angle'],
-[3,'對頂角','Vertically Opposite Angles','對頂角相等','兩直線相交形成','Formed by intersecting lines','a = b','a = b','angle'],
+[3,'對頂角','Vertically Opposite Angles','a = b','兩直線相交形成','Formed by intersecting lines','a = b','a = b','vertopp'],
 [3,'平行線的角','Angles & Parallel Lines','同位角相等；內錯角相等；同旁內角互補','截線切割平行線','Transversal cutting parallel lines','同位角 a = a','Corresponding angles equal','parallel'],
 [3,'三角形內角和','Angle Sum of Triangle','∠A+∠B+∠C=180°','外角等於兩內對角之和','Exterior angle = sum of interior opposite','90°+50°+40°=180°','90°+50°+40°=180°','triangle'],
 [3,'多邊形內角和','Interior Angles of Polygon','(n−2)×180°','n 為邊數','n = number of sides','五邊形：540°','Pentagon: 540°',''],
 [3,'多邊形外角和','Exterior Angles of Polygon','外角和 = 360°','正 n 邊形每外角 = 360°/n','Each exterior angle of regular n-gon = 360°/n','正六邊形每外角 60°','Regular hexagon: 60° each',''],
-[3,'全等三角形','Congruent Triangles','SSS、SAS、ASA、AAS、RHS','對應邊角相等','Corresponding sides/angles equal','兩邊夾角相等 ⇒ SAS','Two sides + included angle ⇒ SAS','similar'],
+[3,'全等三角形','Congruent Triangles','SSS、SAS、ASA、AAS、RHS','對應邊角相等','Corresponding sides/angles equal','兩邊夾角相等 ⇒ SAS','Two sides + included angle ⇒ SAS','congruent'],
 [3,'相似三角形','Similar Triangles','對應邊成比例；面積比 = 邊比²','對應角相等','Corresponding angles equal','邊比 1:2 ⇒ 面積比 1:4','Side ratio 1:2 ⇒ area ratio 1:4','similar'],
 [4,'長方形面積與周界','Rectangle','面積 = l×w；周界 = 2(l+w)','l 長，w 闊','l length, w width','8×5=40 cm²','8×5=40 cm²','rect'],
 [4,'三角形面積','Area of Triangle','面積 = ½ × b × h','b 底，h 高（垂直）','b base, h perpendicular height','½×10×6=30 cm²','½×10×6=30 cm²','triangle'],
@@ -164,23 +176,23 @@ const F=[
 [4,'梯形面積','Trapezium','面積 = ½(a+b)h','a、b 平行邊，h 高','a, b parallel sides, h height','½(6+10)×4=32 cm²','½(6+10)×4=32 cm²','trap'],
 [4,'圓周與圓面積','Circle','圓周 = 2πr；面積 = πr²','r 半徑，d=2r 直徑','r radius, d=2r diameter','r=7，面積≈154 cm²','r=7, area≈154 cm²','circle'],
 [4,'弧長與扇形面積','Arc & Sector','弧長 = 2πr×θ/360°；扇形 = πr²×θ/360°','θ 為圓心角','θ central angle','θ=90°，r=4，扇形=4π cm²','θ=90°, r=4, sector=4π cm²','sector'],
-[4,'長方體體積','Cuboid Volume','體積 = l×w×h；表面面積=2(lw+lh+wh)','l、w、h 為三邊','l, w, h dimensions','5×4×3=60 cm³','5×4×3=60 cm³','cube'],
+[4,'長方體體積','Cuboid Volume','體積 = l×w×h；表面面積=2(lw+lh+wh)','l、w、h 為三邊','l, w, h dimensions','5×4×3=60 cm³','5×4×3=60 cm³','cuboid'],
 [4,'圓柱體體積','Cylinder Volume','體積 = πr²h；曲面面積 = 2πrh','r 底半徑，h 高','r base radius, h height','r=3，h=5，體積=45π cm³','r=3, h=5, volume=45π cm³','cylinder'],
 [4,'錐體體積','Cone Volume','體積 = ⅓πr²h；曲面面積 = πrl','l 斜高','l slant height','r=3，h=4，體積=12π cm³','r=3, h=4, volume=12π cm³','cone'],
 [4,'球體','Sphere','體積 = 4/3πr³；表面面積 = 4πr²','r 半徑','r radius','r=3，體積=36π cm³','r=3, volume=36π cm³','sphere'],
 [4,'棱柱體體積','Prism Volume','體積 = 橫切面面積 × 長度','橫切面形狀不變','Uniform cross-section','切面 20 cm² × 10 cm = 200 cm³','20 cm² × 10 cm = 200 cm³','prism'],
 [5,'畢氏定理','Pythagoras Theorem','a² + b² = c²','c 為斜邊（最長邊）','c hypotenuse (longest side)','3²+4²=5²','3²+4²=5²','right'],
-[5,'三角比定義','Trigonometric Ratios','sinθ=對/斜；cosθ=鄰/斜；tanθ=對/鄰','對邊、鄰邊相對角 θ','Opposite/adjacent relative to θ','對=3，斜=5 ⇒ sinθ=0.6','Opp=3, hyp=5 ⇒ sinθ=0.6','right'],
-[5,'求邊長','Finding a Side','對邊 = 斜邊 × sinθ','選用包含已知與未知邊的三角比','Choose ratio with known & unknown sides','10×sin30°=5','10×sin30°=5','right'],
-[5,'求角度','Finding an Angle','θ = tan⁻¹(對/鄰)','用逆三角函數','Use inverse trig functions','tanθ=1 ⇒ θ=45°','tanθ=1 ⇒ θ=45°','right'],
-[5,'仰角與俯角','Elevation & Depression','tan(仰角)=垂直高度/水平距離','由水平線量度','Measured from horizontal','高 10 m、距 10 m ⇒ 45°','Height 10 m, distance 10 m ⇒ 45°','right'],
+[5,'三角比定義','Trigonometric Ratios','sinθ=對/斜；cosθ=鄰/斜；tanθ=對/鄰','對邊、鄰邊相對角 θ','Opposite/adjacent relative to θ','對=3，斜=5 ⇒ sinθ=0.6','Opp=3, hyp=5 ⇒ sinθ=0.6','trig'],
+[5,'求邊長','Finding a Side','對邊 = 斜邊 × sinθ','選用包含已知與未知邊的三角比','Choose ratio with known & unknown sides','10×sin30°=5','10×sin30°=5','trig'],
+[5,'求角度','Finding an Angle','θ = tan⁻¹(對/鄰)','用逆三角函數','Use inverse trig functions','tanθ=1 ⇒ θ=45°','tanθ=1 ⇒ θ=45°','trig'],
+[5,'仰角與俯角','Elevation & Depression','tan(仰角)=垂直高度/水平距離','由水平線量度','Measured from horizontal','高 10 m、距 10 m ⇒ 45°','Height 10 m, distance 10 m ⇒ 45°','elevation'],
 [5,'特殊角三角比','Special Angles','sin30°=½；cos60°=½；tan45°=1','30°、45°、60° 常用值','Common 30°, 45°, 60° values','sin60°=√3/2','sin60°=√3/2',''],
 [6,'兩點距離','Distance Formula','d=√[(x₂−x₁)²+(y₂−y₁)²]','源自畢氏定理','From Pythagoras theorem','(0,0) 至 (3,4)：d=5','(0,0) to (3,4): d=5','coord'],
-[6,'中點公式','Midpoint','((x₁+x₂)/2，(y₁+y₂)/2)','兩坐標取平均','Average of coordinates','(2,4)、(6,8) 中點 (4,6)','Midpoint of (2,4),(6,8) is (4,6)','coord'],
-[6,'斜率','Slope / Gradient','m=(y₂−y₁)/(x₂−x₁)','上升 ÷ 水平距離','Rise ÷ run','(0,0) 至 (2,6)：m=3','(0,0) to (2,6): m=3','coord'],
-[6,'直線方程','Equation of Line','y=mx+c','m 斜率，c y 截距','m slope, c y-intercept','y=2x+3 斜率 2','y=2x+3 has slope 2','coord'],
-[6,'平行與垂直','Parallel & Perpendicular','平行：m₁=m₂；垂直：m₁m₂=−1','斜率關係','Slope relationships','m=2 與 m=−½ 互相垂直','m=2 ⟂ m=−½','coord'],
-[6,'平移與反射','Translation & Reflection','平移 (x+a，y+b)；x 軸反射 (x，−y)','y 軸反射 (−x，y)','Reflection in y-axis: (−x, y)','(3,2) 向右 1 ⇒ (4,2)','(3,2) right 1 ⇒ (4,2)','coord'],
+[6,'中點公式','Midpoint','((x₁+x₂)/2，(y₁+y₂)/2)','兩坐標取平均','Average of coordinates','(2,4)、(6,8) 中點 (4,6)','Midpoint of (2,4),(6,8) is (4,6)','coordMid'],
+[6,'斜率','Slope / Gradient','m=(y₂−y₁)/(x₂−x₁)','上升 ÷ 水平距離','Rise ÷ run','(0,0) 至 (2,6)：m=3','(0,0) to (2,6): m=3','coordSlope'],
+[6,'直線方程','Equation of Line','y=mx+c','m 斜率，c y 截距','m slope, c y-intercept','y=2x+3 斜率 2','y=2x+3 has slope 2','coordLine'],
+[6,'平行與垂直','Parallel & Perpendicular','平行：m₁=m₂；垂直：m₁m₂=−1','斜率關係','Slope relationships','m=2 與 m=−½ 互相垂直','m=2 ⟂ m=−½','coordPar'],
+[6,'平移與反射','Translation & Reflection','平移 (x+a，y+b)；x 軸反射 (x，−y)','y 軸反射 (−x，y)','Reflection in y-axis: (−x, y)','(3,2) 向右 1 ⇒ (4,2)','(3,2) right 1 ⇒ (4,2)','coordRefl'],
 [7,'平均數','Mean','平均數 = 總和 ÷ 數據數目','受極端值影響','Affected by extreme values','(4+6+8)/3=6','(4+6+8)/3=6','bar'],
 [7,'中位數與眾數','Median & Mode','中位數=中間值；眾數=出現最多','先把數據排序','Sort data first','2,3,3,7：中位數 3，眾數 3','2,3,3,7: median 3, mode 3','bar'],
 [7,'極差與四分位距','Range & IQR','極差=最大值−最小值；IQR=Q₃−Q₁','量度離差','Measures of spread','Q₁=5，Q₃=12 ⇒ IQR=7','Q₁=5, Q₃=12 ⇒ IQR=7','bar'],
@@ -200,6 +212,32 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let x=Math.imul(a
 const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const fmt=n=>{let x=Math.round(n*100)/100;return String(x)};
 function Q(zh,en,ans,szh,sen,diagram){return{zh,en,ans:String(ans),szh,sen,diagram}}
+
+// ---- Data-driven question diagrams (drawn from each question's numbers) ----
+const D={
+ tri:(a,b)=>`<svg viewBox="0 0 220 140"><polygon points="25,115 195,115 75,30" fill="none" stroke="#000" stroke-width="3"/><text x="38" y="108">${a}°</text><text x="160" y="108">${b}°</text><text x="72" y="52">?</text></svg>`,
+ straight:a=>`<svg viewBox="0 0 220 130"><line x1="15" y1="105" x2="205" y2="105" stroke="#000" stroke-width="3"/><line x1="110" y1="105" x2="155" y2="25" stroke="#000" stroke-width="3"/><text x="62" y="95">${a}°</text><text x="138" y="95">?</text></svg>`,
+ ext:(a,b)=>`<svg viewBox="0 0 240 140"><polygon points="25,115 160,115 70,30" fill="none" stroke="#000" stroke-width="3"/><line x1="160" y1="115" x2="225" y2="115" stroke="#000" stroke-width="3" stroke-dasharray="6"/><text x="40" y="108">${a}°</text><text x="72" y="52">${b}°</text><text x="172" y="100">?</text></svg>`,
+ similar:(k,sd)=>{let w1=90/k,h1=64/k;return `<svg viewBox="0 0 240 140"><polygon points="15,115 ${15+w1},115 15,${115-h1}" fill="none" stroke="#000" stroke-width="3"/><polygon points="125,115 215,115 125,51" fill="none" stroke="#000" stroke-width="3"/><text x="18" y="132">${sd} cm</text><text x="152" y="132">? cm</text></svg>`},
+ rect:(l,w)=>`<svg viewBox="0 0 220 140"><rect x="35" y="30" width="150" height="80" fill="none" stroke="#000" stroke-width="3"/><text x="95" y="128">${l} cm</text><text x="2" y="75">${w} cm</text></svg>`,
+ triArea:(b,h)=>`<svg viewBox="0 0 220 140"><polygon points="25,115 195,115 75,35" fill="none" stroke="#000" stroke-width="3"/><line x1="75" y1="35" x2="75" y2="115" stroke-dasharray="5"/><text x="98" y="132">${b} cm</text><text x="80" y="80">${h} cm</text></svg>`,
+ circle:r=>`<svg viewBox="0 0 200 150"><circle cx="100" cy="75" r="56" fill="none" stroke="#000" stroke-width="3"/><line x1="100" y1="75" x2="156" y2="75" stroke="#000"/><circle cx="100" cy="75" r="3"/><text x="116" y="66">${r} cm</text></svg>`,
+ cyl:(r,h)=>`<svg viewBox="0 0 200 155"><ellipse cx="100" cy="32" rx="55" ry="16" fill="none" stroke="#000" stroke-width="3"/><path d="M45,32 V122 A55,16 0 0 0 155,122 V32" fill="none" stroke="#000" stroke-width="3"/><line x1="100" y1="32" x2="155" y2="32" stroke="#000"/><text x="112" y="26">${r} cm</text><text x="160" y="82">${h} cm</text></svg>`,
+ trap:(a,b,h)=>`<svg viewBox="0 0 230 140"><polygon points="60,35 170,35 205,115 25,115" fill="none" stroke="#000" stroke-width="3"/><line x1="60" y1="35" x2="60" y2="115" stroke-dasharray="5"/><text x="100" y="28">${a} cm</text><text x="100" y="132">${b} cm</text><text x="65" y="80">${h} cm</text></svg>`,
+ rightLegs:(a,b)=>`<svg viewBox="0 0 220 150"><polygon points="45,122 190,122 45,32" fill="none" stroke="#000" stroke-width="3"/><path d="M45,102 h20 v20" fill="none" stroke="#000"/><text x="105" y="140">${a} cm</text><text x="2" y="82">${b} cm</text><text x="122" y="70">?</text></svg>`,
+ rightHyp:h=>`<svg viewBox="0 0 220 150"><polygon points="45,122 190,122 45,42" fill="none" stroke="#000" stroke-width="3"/><path d="M45,102 h20 v20" fill="none" stroke="#000"/><text x="152" y="114">30°</text><text x="2" y="86">?</text><text x="112" y="72">${h} cm</text></svg>`,
+ rightEq:a=>`<svg viewBox="0 0 220 150"><polygon points="55,125 175,125 55,25" fill="none" stroke="#000" stroke-width="3"/><path d="M55,105 h20 v20" fill="none" stroke="#000"/><text x="100" y="143">${a} cm</text><text x="14" y="80">${a} cm</text><text x="140" y="116">θ</text></svg>`,
+ elev:d=>`<svg viewBox="0 0 230 150"><line x1="20" y1="125" x2="210" y2="125" stroke="#000" stroke-width="3"/><line x1="185" y1="125" x2="185" y2="35" stroke="#000" stroke-width="3"/><line x1="35" y1="125" x2="185" y2="35" stroke="#000" stroke-width="2" stroke-dasharray="6"/><text x="60" y="116">45°</text><text x="190" y="85">?</text><text x="92" y="143">${d} m</text></svg>`,
+ sinOH:(o,h)=>`<svg viewBox="0 0 220 150"><polygon points="45,122 190,122 45,42" fill="none" stroke="#000" stroke-width="3"/><path d="M45,102 h20 v20" fill="none" stroke="#000"/><text x="158" y="114">θ</text><text x="8" y="86">${o}</text><text x="112" y="72">${h}</text></svg>`,
+ coord:(x1,y1,x2,y2,mid)=>{let mx=Math.max(x1,x2,1),my=Math.max(y1,y2,1),sc=Math.min(140/mx,105/my),X=v=>38+v*sc,Y=v=>132-v*sc;
+  return `<svg viewBox="0 0 220 155"><line x1="38" y1="132" x2="205" y2="132" stroke="#000"/><line x1="38" y1="132" x2="38" y2="12" stroke="#000"/><line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="#000" stroke-width="3"/><circle cx="${X(x1)}" cy="${Y(y1)}" r="4"/><circle cx="${X(x2)}" cy="${Y(y2)}" r="4"/>${mid?`<circle cx="${X((x1+x2)/2)}" cy="${Y((y1+y2)/2)}" r="4" fill="#fff" stroke="#000" stroke-width="2"/>`:''}<text x="${X(x1)-6}" y="${Y(y1)+18}" font-size="13">(${x1},${y1})</text><text x="${X(x2)-18}" y="${Y(y2)-8}" font-size="13">(${x2},${y2})</text><text x="198" y="148">x</text><text x="22" y="20">y</text></svg>`},
+ coordLine:(m,c,x)=>{let mx=x+2,my=m*(x+1)+c,sc=Math.min(140/mx,105/my),X=v=>38+v*sc,Y=v=>132-v*sc;
+  return `<svg viewBox="0 0 220 155"><line x1="38" y1="132" x2="205" y2="132" stroke="#000"/><line x1="38" y1="132" x2="38" y2="12" stroke="#000"/><line x1="${X(0)}" y1="${Y(c)}" x2="${X(mx)}" y2="${Y(m*mx+c)}" stroke="#000" stroke-width="3"/><line x1="${X(x)}" y1="132" x2="${X(x)}" y2="${Y(m*x+c)}" stroke="#000" stroke-dasharray="5"/><circle cx="${X(x)}" cy="${Y(m*x+c)}" r="4"/><text x="${X(x)-8}" y="148" font-size="13">x=${x}</text><text x="120" y="30" font-size="13">y=${m}x+${c}</text><text x="22" y="20">y</text></svg>`},
+ refl:(x,y)=>`<svg viewBox="0 0 220 175"><line x1="15" y1="88" x2="205" y2="88" stroke="#000"/><line x1="55" y1="165" x2="55" y2="10" stroke="#000"/><circle cx="140" cy="42" r="4"/><circle cx="140" cy="134" r="4"/><line x1="140" y1="42" x2="140" y2="134" stroke="#000" stroke-dasharray="5"/><text x="146" y="40">(${x},${y})</text><text x="146" y="140">(${x},?)</text><text x="198" y="104">x</text><text x="42" y="18">y</text></svg>`,
+ bars:vals=>{let mx=Math.max(...vals),w=200/vals.length;return `<svg viewBox="0 0 220 150"><line x1="15" y1="128" x2="210" y2="128" stroke="#000"/>${vals.map((v,i)=>{let h=v/mx*100,x=25+i*w;return `<rect x="${x}" y="${128-h}" width="${w*0.55}" height="${h}" fill="#000"/><text x="${x+2}" y="144">${v}</text>`}).join('')}</svg>`},
+ pie:pct=>{let ang=pct/100*360,rad=(ang-90)*Math.PI/180,x=100+58*Math.cos(rad),y=75+58*Math.sin(rad),large=ang>180?1:0;
+  return `<svg viewBox="0 0 200 150"><circle cx="100" cy="75" r="58" fill="none" stroke="#000" stroke-width="3"/><path d="M100,75 L100,17 A58,58 0 ${large} 1 ${x.toFixed(1)},${y.toFixed(1)} Z" fill="#bbb" stroke="#000" stroke-width="3"/><text x="84" y="145">${pct}%</text></svg>`}
+};
 const T=[
 [ // 0 number
 (r,i)=>{let a=ri(r,3,20),b=ri(r,2,15);return Q(`計算 (−${a}) + ${b}。`,`Calculate (−${a}) + ${b}.`,b-a,`−${a}+${b}=${b-a}`,`−${a}+${b}=${b-a}`)},
@@ -223,39 +261,39 @@ const T=[
 (r,i)=>{let x=ri(r,3,15),b=ri(r,2,10);return Q(`一個數加 ${b} 後等於 ${x+b}，這個數是多少？`,`A number plus ${b} equals ${x+b}. Find the number.`,x,`設數為 x，x+${b}=${x+b}，x=${x}`,`x+${b}=${x+b}, x=${x}`)}
 ],
 [ //3 geometry
-(r,i)=>{let a=ri(r,30,80),b=ri(r,30,70);return Q(`三角形兩內角為 ${a}° 和 ${b}°，第三角是多少度？`,`Two angles of a triangle are ${a}° and ${b}°. Find the third angle.`,180-a-b,`180−${a}−${b}=${180-a-b}°`,`180−${a}−${b}=${180-a-b}°`,'triangle')},
+(r,i)=>{let a=ri(r,30,80),b=ri(r,30,70);return Q(`三角形兩內角為 ${a}° 和 ${b}°，第三角是多少度？`,`Two angles of a triangle are ${a}° and ${b}°. Find the third angle.`,180-a-b,`180−${a}−${b}=${180-a-b}°`,`180−${a}−${b}=${180-a-b}°`,D.tri(a,b))},
 (r,i)=>{let n=ri(r,5,10);return Q(`正 ${n} 邊形的內角和是多少度？`,`Sum of interior angles of a ${n}-sided polygon?`,(n-2)*180,`(${n}−2)×180=${(n-2)*180}°`,`(${n}−2)×180=${(n-2)*180}°`)},
-(r,i)=>{let a=ri(r,40,140);return Q(`直線上的兩角中一角為 ${a}°，另一角是多少度？`,`One angle on a straight line is ${a}°. Find the other.`,180-a,`180−${a}=${180-a}°`,`180−${a}=${180-a}°`,'angle')},
-(r,i)=>{let a=ri(r,30,80),b=ri(r,30,60);return Q(`三角形外角等於兩內對角 ${a}° 與 ${b}° 之和，外角是多少度？`,`Exterior angle equals ${a}° + ${b}°. Find it.`,a+b,`${a}+${b}=${a+b}°`,`${a}+${b}=${a+b}°`,'triangle')},
-(r,i)=>{let k=ri(r,2,5),s=ri(r,3,9);return Q(`兩相似三角形邊比 1 : ${k}，小三角形邊長 ${s} cm，大三角形對應邊是多少 cm？`,`Similar triangles, side ratio 1 : ${k}. Small side ${s} cm, find corresponding side.`,s*k,`${s}×${k}=${s*k} cm`,`${s}×${k}=${s*k} cm`,'similar')}
+(r,i)=>{let a=ri(r,40,140);return Q(`直線上的兩角中一角為 ${a}°，另一角是多少度？`,`One angle on a straight line is ${a}°. Find the other.`,180-a,`180−${a}=${180-a}°`,`180−${a}=${180-a}°`,D.straight(a))},
+(r,i)=>{let a=ri(r,30,80),b=ri(r,30,60);return Q(`三角形外角等於兩內對角 ${a}° 與 ${b}° 之和，外角是多少度？`,`Exterior angle equals ${a}° + ${b}°. Find it.`,a+b,`${a}+${b}=${a+b}°`,`${a}+${b}=${a+b}°`,D.ext(a,b))},
+(r,i)=>{let k=ri(r,2,5),s=ri(r,3,9);return Q(`兩相似三角形邊比 1 : ${k}，小三角形邊長 ${s} cm，大三角形對應邊是多少 cm？`,`Similar triangles, side ratio 1 : ${k}. Small side ${s} cm, find corresponding side.`,s*k,`${s}×${k}=${s*k} cm`,`${s}×${k}=${s*k} cm`,D.similar(k,s))}
 ],
 [ //4 measurement
-(r,i)=>{let l=ri(r,4,15),w=ri(r,3,12);return Q(`長方形長 ${l} cm、闊 ${w} cm，面積是多少 cm²？`,`Rectangle ${l} cm by ${w} cm. Area (cm²)?`,l*w,`面積=${l}×${w}=${l*w} cm²`,`Area=${l}×${w}=${l*w} cm²`,'rect')},
-(r,i)=>{let b=ri(r,4,16),h=ri(r,3,12);return Q(`三角形底 ${b} cm、高 ${h} cm，面積是多少 cm²？`,`Triangle base ${b} cm, height ${h} cm. Area (cm²)?`,fmt(b*h/2),`½×${b}×${h}=${fmt(b*h/2)} cm²`,`½×${b}×${h}=${fmt(b*h/2)} cm²`,'triangle')},
-(r,i)=>{let rad=ri(r,2,10);return Q(`圓半徑 ${rad} cm，面積是多少 cm²？（π 取 3.14）`,`Circle radius ${rad} cm. Area (cm²)? (π=3.14)`,fmt(3.14*rad*rad),`π×${rad}²≈${fmt(3.14*rad*rad)} cm²`,`π×${rad}²≈${fmt(3.14*rad*rad)} cm²`,'circle')},
-(r,i)=>{let rad=ri(r,2,7),h=ri(r,3,10);return Q(`圓柱體底半徑 ${rad} cm、高 ${h} cm，體積是多少 cm³？（π 取 3.14）`,`Cylinder radius ${rad} cm, height ${h} cm. Volume (cm³)? (π=3.14)`,fmt(3.14*rad*rad*h),`π×${rad}²×${h}≈${fmt(3.14*rad*rad*h)} cm³`,`π×${rad}²×${h}≈${fmt(3.14*rad*rad*h)} cm³`,'cylinder')},
-(r,i)=>{let a=ri(r,4,10),b=a+ri(r,2,8),h=ri(r,3,9);return Q(`梯形平行邊 ${a} cm 和 ${b} cm、高 ${h} cm，面積是多少 cm²？`,`Trapezium parallel sides ${a} cm, ${b} cm, height ${h} cm. Area (cm²)?`,fmt((a+b)*h/2),`½(${a}+${b})×${h}=${fmt((a+b)*h/2)} cm²`,`½(${a}+${b})×${h}=${fmt((a+b)*h/2)} cm²`,'trap')}
+(r,i)=>{let l=ri(r,4,15),w=ri(r,3,12);return Q(`長方形長 ${l} cm、闊 ${w} cm，面積是多少 cm²？`,`Rectangle ${l} cm by ${w} cm. Area (cm²)?`,l*w,`面積=${l}×${w}=${l*w} cm²`,`Area=${l}×${w}=${l*w} cm²`,D.rect(l,w))},
+(r,i)=>{let b=ri(r,4,16),h=ri(r,3,12);return Q(`三角形底 ${b} cm、高 ${h} cm，面積是多少 cm²？`,`Triangle base ${b} cm, height ${h} cm. Area (cm²)?`,fmt(b*h/2),`½×${b}×${h}=${fmt(b*h/2)} cm²`,`½×${b}×${h}=${fmt(b*h/2)} cm²`,D.triArea(b,h))},
+(r,i)=>{let rad=ri(r,2,10);return Q(`圓半徑 ${rad} cm，面積是多少 cm²？（π 取 3.14）`,`Circle radius ${rad} cm. Area (cm²)? (π=3.14)`,fmt(3.14*rad*rad),`π×${rad}²≈${fmt(3.14*rad*rad)} cm²`,`π×${rad}²≈${fmt(3.14*rad*rad)} cm²`,D.circle(rad))},
+(r,i)=>{let rad=ri(r,2,7),h=ri(r,3,10);return Q(`圓柱體底半徑 ${rad} cm、高 ${h} cm，體積是多少 cm³？（π 取 3.14）`,`Cylinder radius ${rad} cm, height ${h} cm. Volume (cm³)? (π=3.14)`,fmt(3.14*rad*rad*h),`π×${rad}²×${h}≈${fmt(3.14*rad*rad*h)} cm³`,`π×${rad}²×${h}≈${fmt(3.14*rad*rad*h)} cm³`,D.cyl(rad,h))},
+(r,i)=>{let a=ri(r,4,10),b=a+ri(r,2,8),h=ri(r,3,9);return Q(`梯形平行邊 ${a} cm 和 ${b} cm、高 ${h} cm，面積是多少 cm²？`,`Trapezium parallel sides ${a} cm, ${b} cm, height ${h} cm. Area (cm²)?`,fmt((a+b)*h/2),`½(${a}+${b})×${h}=${fmt((a+b)*h/2)} cm²`,`½(${a}+${b})×${h}=${fmt((a+b)*h/2)} cm²`,D.trap(a,b,h))}
 ],
 [ //5 trig
-(r,i)=>{let k=ri(r,1,4),a=3*k,b=4*k;return Q(`直角三角形兩直角邊 ${a} cm 和 ${b} cm，斜邊是多少 cm？`,`Right triangle legs ${a} cm, ${b} cm. Hypotenuse (cm)?`,5*k,`√(${a}²+${b}²)=${5*k} cm`,`√(${a}²+${b}²)=${5*k} cm`,'right')},
-(r,i)=>{let h=ri(r,2,30)*2;return Q(`直角三角形斜邊 ${h} cm，一角 30°，其對邊是多少 cm？`,`Hypotenuse ${h} cm, angle 30°. Opposite side (cm)?`,h/2,`對邊=${h}×sin30°=${h/2} cm`,`Opposite=${h}×sin30°=${h/2} cm`,'right')},
-(r,i)=>{let a=ri(r,3,12);return Q(`直角三角形對邊與鄰邊同為 ${a} cm，該角是多少度？`,`Opposite and adjacent both ${a} cm. Find the angle.`,45,`tanθ=1，θ=45°`,`tanθ=1, θ=45°`,'right')},
-(r,i)=>{let d=ri(r,5,40);return Q(`仰角 45°，水平距離 ${d} m，物體高是多少 m？`,`Angle of elevation 45°, horizontal distance ${d} m. Height (m)?`,d,`高=${d}×tan45°=${d} m`,`Height=${d}×tan45°=${d} m`,'right')},
-(r,i)=>{let o=ri(r,3,9),h=o+ri(r,2,6);return Q(`sinθ = ${o}/${h}，以小數表示（準確至兩位小數）。`,`sinθ = ${o}/${h}. Give as decimal (2 d.p.).`,fmt(o/h),`${o}÷${h}≈${fmt(o/h)}`,`${o}÷${h}≈${fmt(o/h)}`,'right')}
+(r,i)=>{let k=ri(r,1,4),a=3*k,b=4*k;return Q(`直角三角形兩直角邊 ${a} cm 和 ${b} cm，斜邊是多少 cm？`,`Right triangle legs ${a} cm, ${b} cm. Hypotenuse (cm)?`,5*k,`√(${a}²+${b}²)=${5*k} cm`,`√(${a}²+${b}²)=${5*k} cm`,D.rightLegs(a,b))},
+(r,i)=>{let h=ri(r,2,30)*2;return Q(`直角三角形斜邊 ${h} cm，一角 30°，其對邊是多少 cm？`,`Hypotenuse ${h} cm, angle 30°. Opposite side (cm)?`,h/2,`對邊=${h}×sin30°=${h/2} cm`,`Opposite=${h}×sin30°=${h/2} cm`,D.rightHyp(h))},
+(r,i)=>{let a=ri(r,3,12);return Q(`直角三角形對邊與鄰邊同為 ${a} cm，該角是多少度？`,`Opposite and adjacent both ${a} cm. Find the angle.`,45,`tanθ=1，θ=45°`,`tanθ=1, θ=45°`,D.rightEq(a))},
+(r,i)=>{let d=ri(r,5,40);return Q(`仰角 45°，水平距離 ${d} m，物體高是多少 m？`,`Angle of elevation 45°, horizontal distance ${d} m. Height (m)?`,d,`高=${d}×tan45°=${d} m`,`Height=${d}×tan45°=${d} m`,D.elev(d))},
+(r,i)=>{let o=ri(r,3,9),h=o+ri(r,2,6);return Q(`sinθ = ${o}/${h}，以小數表示（準確至兩位小數）。`,`sinθ = ${o}/${h}. Give as decimal (2 d.p.).`,fmt(o/h),`${o}÷${h}≈${fmt(o/h)}`,`${o}÷${h}≈${fmt(o/h)}`,D.sinOH(o,h))}
 ],
 [ //6 coord
-(r,i)=>{let a=ri(r,3,9),b=ri(r,4,12);return Q(`點 (0,0) 與 (${a},${b}) 的距離是多少？（準確至一位小數）`,`Distance between (0,0) and (${a},${b})? (1 d.p.)`,fmt(Math.sqrt(a*a+b*b)),`√(${a}²+${b}²)≈${fmt(Math.sqrt(a*a+b*b))}`,`√(${a}²+${b}²)≈${fmt(Math.sqrt(a*a+b*b))}`,'coord')},
-(r,i)=>{let x1=ri(r,0,8),x2=x1+ri(r,2,8)*2,y1=ri(r,0,8),y2=y1+ri(r,2,8)*2;return Q(`(${x1},${y1}) 與 (${x2},${y2}) 中點的 x 坐標是多少？`,`Midpoint of (${x1},${y1}) and (${x2},${y2}): x-coordinate?`,(x1+x2)/2,`(${x1}+${x2})/2=${(x1+x2)/2}`,`(${x1}+${x2})/2=${(x1+x2)/2}`,'coord')},
-(r,i)=>{let m=ri(r,1,6),dx=ri(r,1,5);return Q(`直線經過 (0,0) 與 (${dx},${m*dx})，斜率是多少？`,`Line through (0,0) and (${dx},${m*dx}). Slope?`,m,`斜率=${m*dx}/${dx}=${m}`,`Slope=${m*dx}/${dx}=${m}`,'coord')},
-(r,i)=>{let m=ri(r,1,6),c=ri(r,1,9),x=ri(r,1,6);return Q(`直線 y = ${m}x + ${c}，當 x = ${x} 時 y 是多少？`,`Line y = ${m}x + ${c}. Find y when x = ${x}.`,m*x+c,`y=${m}×${x}+${c}=${m*x+c}`,`y=${m}×${x}+${c}=${m*x+c}`,'coord')},
-(r,i)=>{let x=ri(r,2,9),y=ri(r,2,9);return Q(`點 (${x},${y}) 沿 x 軸反射後，y 坐標是多少？`,`Point (${x},${y}) reflected in x-axis. New y-coordinate?`,-y,`x 軸反射：y 變號，得 ${-y}`,`Reflection in x-axis negates y: ${-y}`,'coord')}
+(r,i)=>{let a=ri(r,3,9),b=ri(r,4,12);return Q(`點 (0,0) 與 (${a},${b}) 的距離是多少？（準確至一位小數）`,`Distance between (0,0) and (${a},${b})? (1 d.p.)`,fmt(Math.sqrt(a*a+b*b)),`√(${a}²+${b}²)≈${fmt(Math.sqrt(a*a+b*b))}`,`√(${a}²+${b}²)≈${fmt(Math.sqrt(a*a+b*b))}`,D.coord(0,0,a,b))},
+(r,i)=>{let x1=ri(r,0,8),x2=x1+ri(r,2,8)*2,y1=ri(r,0,8),y2=y1+ri(r,2,8)*2;return Q(`(${x1},${y1}) 與 (${x2},${y2}) 中點的 x 坐標是多少？`,`Midpoint of (${x1},${y1}) and (${x2},${y2}): x-coordinate?`,(x1+x2)/2,`(${x1}+${x2})/2=${(x1+x2)/2}`,`(${x1}+${x2})/2=${(x1+x2)/2}`,D.coord(x1,y1,x2,y2,true))},
+(r,i)=>{let m=ri(r,1,6),dx=ri(r,1,5);return Q(`直線經過 (0,0) 與 (${dx},${m*dx})，斜率是多少？`,`Line through (0,0) and (${dx},${m*dx}). Slope?`,m,`斜率=${m*dx}/${dx}=${m}`,`Slope=${m*dx}/${dx}=${m}`,D.coord(0,0,dx,m*dx))},
+(r,i)=>{let m=ri(r,1,6),c=ri(r,1,9),x=ri(r,1,6);return Q(`直線 y = ${m}x + ${c}，當 x = ${x} 時 y 是多少？`,`Line y = ${m}x + ${c}. Find y when x = ${x}.`,m*x+c,`y=${m}×${x}+${c}=${m*x+c}`,`y=${m}×${x}+${c}=${m*x+c}`,D.coordLine(m,c,x))},
+(r,i)=>{let x=ri(r,2,9),y=ri(r,2,9);return Q(`點 (${x},${y}) 沿 x 軸反射後，y 坐標是多少？`,`Point (${x},${y}) reflected in x-axis. New y-coordinate?`,-y,`x 軸反射：y 變號，得 ${-y}`,`Reflection in x-axis negates y: ${-y}`,D.refl(x,y))}
 ],
 [ //7 stats
-(r,i)=>{let a=ri(r,2,15),b=ri(r,2,15),c=ri(r,2,15);return Q(`數據 ${a}, ${b}, ${c} 的平均數是多少？（準確至一位小數）`,`Mean of ${a}, ${b}, ${c}? (1 d.p.)`,fmt((a+b+c)/3),`(${a}+${b}+${c})/3≈${fmt((a+b+c)/3)}`,`(${a}+${b}+${c})/3≈${fmt((a+b+c)/3)}`,'bar')},
-(r,i)=>{let a=ri(r,1,8),b=a+ri(r,1,5),c=b+ri(r,1,5),d=c+ri(r,1,5),e=d+ri(r,1,5);return Q(`數據 ${a}, ${b}, ${c}, ${d}, ${e} 的中位數是多少？`,`Median of ${a}, ${b}, ${c}, ${d}, ${e}?`,c,`排序後中間值為 ${c}`,`Middle value is ${c}`,'bar')},
-(r,i)=>{let a=ri(r,1,10),b=a+ri(r,5,20);return Q(`數據最小值 ${a}、最大值 ${b}，極差是多少？`,`Min ${a}, max ${b}. Range?`,b-a,`${b}−${a}=${b-a}`,`${b}−${a}=${b-a}`,'bar')},
+(r,i)=>{let a=ri(r,2,15),b=ri(r,2,15),c=ri(r,2,15);return Q(`數據 ${a}, ${b}, ${c} 的平均數是多少？（準確至一位小數）`,`Mean of ${a}, ${b}, ${c}? (1 d.p.)`,fmt((a+b+c)/3),`(${a}+${b}+${c})/3≈${fmt((a+b+c)/3)}`,`(${a}+${b}+${c})/3≈${fmt((a+b+c)/3)}`,D.bars([a,b,c]))},
+(r,i)=>{let a=ri(r,1,8),b=a+ri(r,1,5),c=b+ri(r,1,5),d=c+ri(r,1,5),e=d+ri(r,1,5);return Q(`數據 ${a}, ${b}, ${c}, ${d}, ${e} 的中位數是多少？`,`Median of ${a}, ${b}, ${c}, ${d}, ${e}?`,c,`排序後中間值為 ${c}`,`Middle value is ${c}`,D.bars([a,b,c,d,e]))},
+(r,i)=>{let a=ri(r,1,10),b=a+ri(r,5,20);return Q(`數據最小值 ${a}、最大值 ${b}，極差是多少？`,`Min ${a}, max ${b}. Range?`,b-a,`${b}−${a}=${b-a}`,`${b}−${a}=${b-a}`,D.bars([a,b]))},
 (r,i)=>{let tot=[10,20,25,50][ri(r,0,3)],n=ri(r,1,tot-1);return Q(`袋中有 ${n} 個紅球和 ${tot-n} 個藍球，隨機抽一球是紅球的概率是多少？（小數）`,`Bag: ${n} red, ${tot-n} blue balls. P(red) as decimal?`,fmt(n/tot),`P=${n}/${tot}=${fmt(n/tot)}`,`P=${n}/${tot}=${fmt(n/tot)}`)},
-(r,i)=>{let p=ri(r,1,19)*5;return Q(`圓形圖中某部分佔 ${p}%，扇形角是多少度？`,`Pie chart sector is ${p}%. Sector angle?`,p*3.6,`${p}%×360°=${p*3.6}°`,`${p}%×360°=${p*3.6}°`,'pie')}
+(r,i)=>{let p=ri(r,1,19)*5;return Q(`圓形圖中某部分佔 ${p}%，扇形角是多少度？`,`Pie chart sector is ${p}%. Sector angle?`,p*3.6,`${p}%×360°=${p*3.6}°`,`${p}%×360°=${p*3.6}°`,D.pie(p))}
 ],
 [ //8 percent commercial
 (r,i)=>{let old=ri(r,4,20)*10,p=[10,20,25,50][ri(r,0,3)];return Q(`價格由 $${old} 增加 ${p}%，新價是多少元？`,`Price $${old} increases by ${p}%. New price ($)?`,old*(1+p/100),`$${old}×(1+${p}%)=$${old*(1+p/100)}`,`$${old}×(1+${p}%)=$${old*(1+p/100)}`)},
@@ -320,7 +358,7 @@ function startQuiz(){
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
  QUIZ=pool.slice(0,10);
  document.getElementById('quiz').innerHTML=QUIZ.map((q,i)=>`
-  <div class="q"><b>${i+1}.</b> <span class="small">[${t(CATS[q.cat][0],CATS[q.cat][1])}]</span><br>${t(q.zh,q.en)}${svg(q.diagram)}
+  <div class="q"><b>${i+1}.</b> <span class="small">[${LANG==='zh'?CATS[q.cat][0]:LANG==='en'?CATS[q.cat][1]:CATS[q.cat][0]+' / '+CATS[q.cat][1]}]</span><br>${t(q.zh,q.en)}${svg(q.diagram)}
   ${q.mcq?q.opts.map(o=>`<label class="opt"><input type="radio" name="q${i}" value="${o}"> ${o}</label>`).join('')
          :`<br><input type="text" id="q${i}" placeholder="${LANG==='en'?'Your answer':'你的答案'}">`}
   <div id="ans${i}"></div></div>`).join('')
