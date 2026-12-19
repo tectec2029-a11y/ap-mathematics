@@ -17,7 +17,7 @@ main{max-width:1100px;margin:0 auto;padding:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .card{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px}
 .card h3{margin:0 0 8px;font-size:18px}.formula{font-size:20px;font-weight:700;background:#f0f4f4;border-radius:10px;padding:12px;margin:10px 0;word-break:break-word}
-.sym,.ex{color:#333;line-height:1.6}.ex{border-top:1px dashed #ccc;padding-top:8px;margin-top:8px}
+.reason{margin-top:8px;padding:8px 10px;background:#fff8e6;border:1px solid #e6cf8a;border-radius:8px;line-height:1.6}.sym,.ex{color:#333;line-height:1.6}.ex{border-top:1px dashed #ccc;padding-top:8px;margin-top:8px}
 .diagram{text-align:center;margin:8px 0}.diagram svg{max-width:220px;height:auto}
 .cats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .q{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px;margin:14px 0;line-height:1.7}
@@ -162,14 +162,14 @@ const F=[
 [2,'不等式','Inequalities','乘除負數時，不等號方向改變','> 大於，< 小於，≥、≤ 包括等於','Reverse sign when ×/÷ by negative','−2x>6 ⇒ x<−3','−2x>6 ⇒ x<−3',''],
 [2,'主項變換','Changing the Subject','用逆運算孤立目標字母','如移項、開方、取倒數','Use inverse operations','A=πr² ⇒ r=√(A/π)','A=πr² ⇒ r=√(A/π)',''],
 [2,'速率公式','Speed Formula','速率 = 距離 ÷ 時間','距離=速率×時間','Distance = speed × time','120 km ÷ 2 h = 60 km/h','120 km ÷ 2 h = 60 km/h',''],
-[3,'直線上的角','Angles on a Straight Line','x + y = 180°','互補角','Supplementary angles','x=70° ⇒ y=110°','x=70° ⇒ y=110°','angle'],
-[3,'對頂角','Vertically Opposite Angles','a = b','兩直線相交形成','Formed by intersecting lines','a = b','a = b','vertopp'],
-[3,'平行線的角','Angles & Parallel Lines','同位角相等；內錯角相等；同旁內角互補','截線切割平行線','Transversal cutting parallel lines','同位角 a = a','Corresponding angles equal','parallel'],
-[3,'三角形內角和','Angle Sum of Triangle','∠A+∠B+∠C=180°','外角等於兩內對角之和','Exterior angle = sum of interior opposite','90°+50°+40°=180°','90°+50°+40°=180°','triangle'],
-[3,'多邊形內角和','Interior Angles of Polygon','(n−2)×180°','n 為邊數','n = number of sides','五邊形：540°','Pentagon: 540°',''],
-[3,'多邊形外角和','Exterior Angles of Polygon','外角和 = 360°','正 n 邊形每外角 = 360°/n','Each exterior angle of regular n-gon = 360°/n','正六邊形每外角 60°','Regular hexagon: 60° each',''],
-[3,'全等三角形','Congruent Triangles','SSS、SAS、ASA、AAS、RHS','對應邊角相等','Corresponding sides/angles equal','兩邊夾角相等 ⇒ SAS','Two sides + included angle ⇒ SAS','congruent'],
-[3,'相似三角形','Similar Triangles','對應邊成比例；面積比 = 邊比²','對應角相等','Corresponding angles equal','邊比 1:2 ⇒ 面積比 1:4','Side ratio 1:2 ⇒ area ratio 1:4','similar'],
+[3,'直線上的角','Angles on a Straight Line','x + y = 180°','互補角','Supplementary angles','x=70° ⇒ y=110°','x=70° ⇒ y=110°','angle',['直線上的角','∠s on a st. line']],
+[3,'對頂角','Vertically Opposite Angles','a = b','兩直線相交形成','Formed by intersecting lines','a = b','a = b','vertopp',['對頂角','vert. opp. ∠s']],
+[3,'平行線的角','Angles & Parallel Lines','同位角相等；內錯角相等；同旁內角互補','截線切割平行線','Transversal cutting parallel lines','同位角 a = a','Corresponding angles equal','parallel',['同位角／內錯角／同旁內角','corr. ∠s / alt. ∠s / int. ∠s']],
+[3,'三角形內角和','Angle Sum of Triangle','∠A+∠B+∠C=180°','外角等於兩內對角之和','Exterior angle = sum of interior opposite','90°+50°+40°=180°','90°+50°+40°=180°','triangle',['三角形內角和；外角等於兩內對角之和','∠ sum of △；ext. ∠ of △']],
+[3,'多邊形內角和','Interior Angles of Polygon','(n−2)×180°','n 為邊數','n = number of sides','五邊形：540°','Pentagon: 540°','',['多邊形內角和','∠ sum of polygon']],
+[3,'多邊形外角和','Exterior Angles of Polygon','外角和 = 360°','正 n 邊形每外角 = 360°/n','Each exterior angle of regular n-gon = 360°/n','正六邊形每外角 60°','Regular hexagon: 60° each','',['多邊形外角和','ext. ∠s of polygon']],
+[3,'全等三角形','Congruent Triangles','SSS、SAS、ASA、AAS、RHS','對應邊角相等','Corresponding sides/angles equal','兩邊夾角相等 ⇒ SAS','Two sides + included angle ⇒ SAS','congruent',['SSS／SAS／ASA／AAS／RHS；全等三角形對應角／邊','SSS/SAS/ASA/AAS/RHS; corr. ∠s/sides, cong. △s']],
+[3,'相似三角形','Similar Triangles','對應邊成比例；面積比 = 邊比²','對應角相等','Corresponding angles equal','邊比 1:2 ⇒ 面積比 1:4','Side ratio 1:2 ⇒ area ratio 1:4','similar',['AAA／SSS／SAS 相似；相似三角形對應邊；面積比／體積比','AAA/SSS/SAS sim. △s; corr. sides, sim. △s; area/vol. ratio, sim. figures']],
 [4,'長方形面積與周界','Rectangle','面積 = l×w；周界 = 2(l+w)','l 長，w 闊','l length, w width','8×5=40 cm²','8×5=40 cm²','rect'],
 [4,'三角形面積','Area of Triangle','面積 = ½ × b × h','b 底，h 高（垂直）','b base, h perpendicular height','½×10×6=30 cm²','½×10×6=30 cm²','triangle'],
 [4,'平行四邊形面積','Parallelogram','面積 = b × h','h 為垂直高','h perpendicular height','9×4=36 cm²','9×4=36 cm²','para'],
@@ -181,17 +181,17 @@ const F=[
 [4,'錐體體積','Cone Volume','體積 = ⅓πr²h；曲面面積 = πrl','l 斜高','l slant height','r=3，h=4，體積=12π cm³','r=3, h=4, volume=12π cm³','cone'],
 [4,'球體','Sphere','體積 = 4/3πr³；表面面積 = 4πr²','r 半徑','r radius','r=3，體積=36π cm³','r=3, volume=36π cm³','sphere'],
 [4,'棱柱體體積','Prism Volume','體積 = 橫切面面積 × 長度','橫切面形狀不變','Uniform cross-section','切面 20 cm² × 10 cm = 200 cm³','20 cm² × 10 cm = 200 cm³','prism'],
-[5,'畢氏定理','Pythagoras Theorem','a² + b² = c²','c 為斜邊（最長邊）','c hypotenuse (longest side)','3²+4²=5²','3²+4²=5²','right'],
+[5,'畢氏定理','Pythagoras Theorem','a² + b² = c²','c 為斜邊（最長邊）','c hypotenuse (longest side)','3²+4²=5²','3²+4²=5²','right',['畢氏定理；畢氏定理的逆定理','Pyth. theorem; converse of Pyth. theorem']],
 [5,'三角比定義','Trigonometric Ratios','sinθ=對/斜；cosθ=鄰/斜；tanθ=對/鄰','對邊、鄰邊相對角 θ','Opposite/adjacent relative to θ','對=3，斜=5 ⇒ sinθ=0.6','Opp=3, hyp=5 ⇒ sinθ=0.6','trig'],
 [5,'求邊長','Finding a Side','對邊 = 斜邊 × sinθ','選用包含已知與未知邊的三角比','Choose ratio with known & unknown sides','10×sin30°=5','10×sin30°=5','trig'],
 [5,'求角度','Finding an Angle','θ = tan⁻¹(對/鄰)','用逆三角函數','Use inverse trig functions','tanθ=1 ⇒ θ=45°','tanθ=1 ⇒ θ=45°','trig'],
 [5,'仰角與俯角','Elevation & Depression','tan(仰角)=垂直高度/水平距離','由水平線量度','Measured from horizontal','高 10 m、距 10 m ⇒ 45°','Height 10 m, distance 10 m ⇒ 45°','elevation'],
 [5,'特殊角三角比','Special Angles','sin30°=½；cos60°=½；tan45°=1','30°、45°、60° 常用值','Common 30°, 45°, 60° values','sin60°=√3/2','sin60°=√3/2',''],
-[6,'兩點距離','Distance Formula','d=√[(x₂−x₁)²+(y₂−y₁)²]','源自畢氏定理','From Pythagoras theorem','(0,0) 至 (3,4)：d=5','(0,0) to (3,4): d=5','coord'],
-[6,'中點公式','Midpoint','((x₁+x₂)/2，(y₁+y₂)/2)','兩坐標取平均','Average of coordinates','(2,4)、(6,8) 中點 (4,6)','Midpoint of (2,4),(6,8) is (4,6)','coordMid'],
+[6,'兩點距離','Distance Formula','d=√[(x₂−x₁)²+(y₂−y₁)²]','源自畢氏定理','From Pythagoras theorem','(0,0) 至 (3,4)：d=5','(0,0) to (3,4): d=5','coord',['畢氏定理','Pyth. theorem']],
+[6,'中點公式','Midpoint','((x₁+x₂)/2，(y₁+y₂)/2)','兩坐標取平均','Average of coordinates','(2,4)、(6,8) 中點 (4,6)','Midpoint of (2,4),(6,8) is (4,6)','coordMid',['中點定理（坐標中點取平均）','mid-pt theorem']],
 [6,'斜率','Slope / Gradient','m=(y₂−y₁)/(x₂−x₁)','上升 ÷ 水平距離','Rise ÷ run','(0,0) 至 (2,6)：m=3','(0,0) to (2,6): m=3','coordSlope'],
 [6,'直線方程','Equation of Line','y=mx+c','m 斜率，c y 截距','m slope, c y-intercept','y=2x+3 斜率 2','y=2x+3 has slope 2','coordLine'],
-[6,'平行與垂直','Parallel & Perpendicular','平行：m₁=m₂；垂直：m₁m₂=−1','斜率關係','Slope relationships','m=2 與 m=−½ 互相垂直','m=2 ⟂ m=−½','coordPar'],
+[6,'平行與垂直','Parallel & Perpendicular','平行：m₁=m₂；垂直：m₁m₂=−1','斜率關係','Slope relationships','m=2 與 m=−½ 互相垂直','m=2 ⟂ m=−½','coordPar',['平行線斜率相等；垂直線斜率積 = −1','slopes of // lines; slopes of ⊥ lines']],
 [6,'平移與反射','Translation & Reflection','平移 (x+a，y+b)；x 軸反射 (x，−y)','y 軸反射 (−x，y)','Reflection in y-axis: (−x, y)','(3,2) 向右 1 ⇒ (4,2)','(3,2) right 1 ⇒ (4,2)','coordRefl'],
 [7,'平均數','Mean','平均數 = 總和 ÷ 數據數目','受極端值影響','Affected by extreme values','(4+6+8)/3=6','(4+6+8)/3=6','bar'],
 [7,'中位數與眾數','Median & Mode','中位數=中間值；眾數=出現最多','先把數據排序','Sort data first','2,3,3,7：中位數 3，眾數 3','2,3,3,7: median 3, mode 3','bar'],
@@ -204,7 +204,23 @@ const F=[
 [8,'盈利與虧損','Profit & Loss','盈利=售價−成本；盈利率=盈利/成本×100%','虧損則售價低於成本','Loss when selling below cost','成本 $80、售 $100，盈利率 25%','Cost $80, sell $100, profit 25%',''],
 [8,'單利息','Simple Interest','I=PRT/100','P 本金，R 年利率%，T 年數','P principal, R rate %, T years','$1000，5%，2 年 ⇒ $100','$1000, 5%, 2 years ⇒ $100',''],
 [8,'複利息','Compound Interest','A=P(1+R/100)ⁿ','A 本利和，n 期數','A amount, n periods','$1000，10%，2 年 ⇒ $1210','$1000, 10%, 2 years ⇒ $1210',''],
-[8,'稅項與佣金','Tax & Commission','金額=基數×百分率','按比例計算','Calculated by percentage','佣金 5% × $2000 = $100','5% × $2000 = $100','']
+[8,'稅項與佣金','Tax & Commission','金額=基數×百分率','按比例計算','Calculated by percentage','佣金 5% × $2000 = $100','5% × $2000 = $100',''],
+[3,'一點上的角','Angles at a Point','一點周圍的角之和 = 360°','圍繞一點','Around a point','90°+120°+150°=360°','90°+120°+150°=360°','',['一點上的角','∠s at a point']],
+[3,'等腰三角形','Isosceles Triangle','底角相等；等角對等邊；等邊對等角','兩邊相等 ⇒ 底角相等','Equal sides ⇒ base angles equal','AB=AC ⇒ ∠B=∠C','AB=AC ⇒ ∠B=∠C','triangle',['等腰三角形底角；等角對等邊；等邊對等角','base ∠s, isos. △; sides opp. equal ∠s; ∠s opp. equal sides']],
+[3,'三角形外角','Exterior Angle of Triangle','外角 = 兩內對角之和','外角大於任一內對角','Greater than either interior opposite','50°+60°=110°','50°+60°=110°','',['三角形外角','ext. ∠ of △']],
+[3,'中點定理','Mid-point Theorem','連接兩邊中點的線段平行於第三邊且等於其一半','中點連線','Join of mid-points','MN ∥ BC，MN=½BC','MN ∥ BC, MN=½BC','triangle',['中點定理','mid-pt theorem']],
+[3,'截線定理','Intercept Theorem','平行線截得的線段成比例','三條平行線','Three parallel lines','AB/BC = DE/EF','AB/BC = DE/EF','parallel',['截線定理','intercept theorem']],
+[3,'畢氏定理的逆定理','Converse of Pythagoras','若 a²+b²=c²，則 c 所對的角是直角','用邊長判斷直角','Test for right angle','3²+4²=5² ⇒ 直角','3²+4²=5² ⇒ right angle','right',['畢氏定理的逆定理','converse of Pyth. theorem']],
+[3,'相似圖形面積與體積比','Area & Volume Ratios','面積比 = 邊比²；體積比 = 邊比³','相似圖形','Similar figures','邊比 1:2 ⇒ 面積比 1:4，體積比 1:8','1:2 ⇒ area 1:4, volume 1:8','similar',['相似圖形面積比／體積比','area ratio / vol. ratio, sim. figures']],
+[3,'半圓上的角','Angle in a Semi-circle','直徑所對的圓周角 = 90°','直徑為斜邊','Diameter as hypotenuse','∠ACB=90°','∠ACB=90°','circle',['半圓上的角','∠ in semi-circle']],
+[3,'同弓形內的角','Angles in Same Segment','同弓形內的圓周角相等','同一弦所對','Subtended by same chord','∠ACB=∠ADB','∠ACB=∠ADB','circle',['同弓形內的角','∠s in same segment']],
+[3,'圓心角與圓周角','Angle at Centre','圓心角 = 2 × 圓周角','同一弧所對','Subtended by same arc','∠AOB=2∠ACB','∠AOB=2∠ACB','circle',['圓心角兩倍於圓周角','∠ at centre twice ∠ at circumference']],
+[3,'圓內接四邊形','Cyclic Quadrilateral','對角互補；外角等於內對角','四頂點在圓上','Vertices on circle','∠A+∠C=180°','∠A+∠C=180°','circle',['圓內接四邊形對角；圓內接四邊形外角','opp. ∠s, cyclic quad.; ext. ∠, cyclic quad.']],
+[3,'切線與半徑','Tangent & Radius','切線垂直於過切點的半徑','切點','Point of contact','OT ⊥ 切線','OT ⊥ tangent','circle',['切線垂直於半徑','tangent ⊥ radius']],
+[3,'外點的切線','Tangents from External Point','由外點引出的兩切線等長','外點 P','External point P','PA=PB','PA=PB','circle',['外點的切線','tangents from ext. pt']],
+[3,'交錯弓形的角','Angle in Alternate Segment','切線與弦的夾角 = 交錯弓形內的角','切線—弦定理','Tangent-chord theorem','∠PAB=∠ACB','∠PAB=∠ACB','circle',['交錯弓形的角','∠ in alt. segment']],
+[3,'等弦','Equal Chords','等弦對等角／等弧；等角對等弦','同一圓內','In same circle','AB=CD ⇒ ∠AOB=∠COD','AB=CD ⇒ ∠AOB=∠COD','circle',['等弦','equal chords']],
+[3,'圓心至弦的垂線','Line from Centre to Chord','圓心至弦的垂線平分弦；平分弦的直線過圓心','垂線平分弦','Perpendicular bisects chord','OM⊥AB ⇒ AM=MB','OM⊥AB ⇒ AM=MB','circle',['圓心至弦的垂線','line from centre ⊥ chord']],
 ];
 
 // ---- Question bank: seeded generation, 9 categories x 50 = 450 ----
@@ -261,11 +277,11 @@ const T=[
 (r,i)=>{let x=ri(r,3,15),b=ri(r,2,10);return Q(`一個數加 ${b} 後等於 ${x+b}，這個數是多少？`,`A number plus ${b} equals ${x+b}. Find the number.`,x,`設數為 x，x+${b}=${x+b}，x=${x}`,`x+${b}=${x+b}, x=${x}`)}
 ],
 [ //3 geometry
-(r,i)=>{let a=ri(r,30,80),b=ri(r,30,70);return Q(`三角形兩內角為 ${a}° 和 ${b}°，第三角是多少度？`,`Two angles of a triangle are ${a}° and ${b}°. Find the third angle.`,180-a-b,`180−${a}−${b}=${180-a-b}°`,`180−${a}−${b}=${180-a-b}°`,D.tri(a,b))},
-(r,i)=>{let n=ri(r,5,10);return Q(`正 ${n} 邊形的內角和是多少度？`,`Sum of interior angles of a ${n}-sided polygon?`,(n-2)*180,`(${n}−2)×180=${(n-2)*180}°`,`(${n}−2)×180=${(n-2)*180}°`)},
-(r,i)=>{let a=ri(r,40,140);return Q(`直線上的兩角中一角為 ${a}°，另一角是多少度？`,`One angle on a straight line is ${a}°. Find the other.`,180-a,`180−${a}=${180-a}°`,`180−${a}=${180-a}°`,D.straight(a))},
-(r,i)=>{let a=ri(r,30,80),b=ri(r,30,60);return Q(`三角形外角等於兩內對角 ${a}° 與 ${b}° 之和，外角是多少度？`,`Exterior angle equals ${a}° + ${b}°. Find it.`,a+b,`${a}+${b}=${a+b}°`,`${a}+${b}=${a+b}°`,D.ext(a,b))},
-(r,i)=>{let k=ri(r,2,5),s=ri(r,3,9);return Q(`兩相似三角形邊比 1 : ${k}，小三角形邊長 ${s} cm，大三角形對應邊是多少 cm？`,`Similar triangles, side ratio 1 : ${k}. Small side ${s} cm, find corresponding side.`,s*k,`${s}×${k}=${s*k} cm`,`${s}×${k}=${s*k} cm`,D.similar(k,s))}
+(r,i)=>{let a=ri(r,30,80),b=ri(r,30,70);return Q(`三角形兩內角為 ${a}° 和 ${b}°，第三角是多少度？`,`Two angles of a triangle are ${a}° and ${b}°. Find the third angle.`,180-a-b,`180−${a}−${b}=${180-a-b}°（理由：三角形內角和）`,`180−${a}−${b}=${180-a-b}° (Reason: ∠ sum of △)`,D.tri(a,b))},
+(r,i)=>{let n=ri(r,5,10);return Q(`正 ${n} 邊形的內角和是多少度？`,`Sum of interior angles of a ${n}-sided polygon?`,(n-2)*180,`(${n}−2)×180=${(n-2)*180}°（理由：多邊形內角和）`,`(${n}−2)×180=${(n-2)*180}° (Reason: ∠ sum of polygon)`)},
+(r,i)=>{let a=ri(r,40,140);return Q(`直線上的兩角中一角為 ${a}°，另一角是多少度？`,`One angle on a straight line is ${a}°. Find the other.`,180-a,`180−${a}=${180-a}°（理由：直線上的角）`,`180−${a}=${180-a}° (Reason: ∠s on a st. line)`,D.straight(a))},
+(r,i)=>{let a=ri(r,30,80),b=ri(r,30,60);return Q(`三角形外角等於兩內對角 ${a}° 與 ${b}° 之和，外角是多少度？`,`Exterior angle equals ${a}° + ${b}°. Find it.`,a+b,`${a}+${b}=${a+b}°（理由：三角形外角）`,`${a}+${b}=${a+b}° (Reason: ext. ∠ of △)`,D.ext(a,b))},
+(r,i)=>{let k=ri(r,2,5),s=ri(r,3,9);return Q(`兩相似三角形邊比 1 : ${k}，小三角形邊長 ${s} cm，大三角形對應邊是多少 cm？`,`Similar triangles, side ratio 1 : ${k}. Small side ${s} cm, find corresponding side.`,s*k,`${s}×${k}=${s*k} cm（理由：相似三角形對應邊）`,`${s}×${k}=${s*k} cm (Reason: corr. sides, sim. △s)`,D.similar(k,s))}
 ],
 [ //4 measurement
 (r,i)=>{let l=ri(r,4,15),w=ri(r,3,12);return Q(`長方形長 ${l} cm、闊 ${w} cm，面積是多少 cm²？`,`Rectangle ${l} cm by ${w} cm. Area (cm²)?`,l*w,`面積=${l}×${w}=${l*w} cm²`,`Area=${l}×${w}=${l*w} cm²`,D.rect(l,w))},
@@ -275,15 +291,15 @@ const T=[
 (r,i)=>{let a=ri(r,4,10),b=a+ri(r,2,8),h=ri(r,3,9);return Q(`梯形平行邊 ${a} cm 和 ${b} cm、高 ${h} cm，面積是多少 cm²？`,`Trapezium parallel sides ${a} cm, ${b} cm, height ${h} cm. Area (cm²)?`,fmt((a+b)*h/2),`½(${a}+${b})×${h}=${fmt((a+b)*h/2)} cm²`,`½(${a}+${b})×${h}=${fmt((a+b)*h/2)} cm²`,D.trap(a,b,h))}
 ],
 [ //5 trig
-(r,i)=>{let k=ri(r,1,4),a=3*k,b=4*k;return Q(`直角三角形兩直角邊 ${a} cm 和 ${b} cm，斜邊是多少 cm？`,`Right triangle legs ${a} cm, ${b} cm. Hypotenuse (cm)?`,5*k,`√(${a}²+${b}²)=${5*k} cm`,`√(${a}²+${b}²)=${5*k} cm`,D.rightLegs(a,b))},
+(r,i)=>{let k=ri(r,1,4),a=3*k,b=4*k;return Q(`直角三角形兩直角邊 ${a} cm 和 ${b} cm，斜邊是多少 cm？`,`Right triangle legs ${a} cm, ${b} cm. Hypotenuse (cm)?`,5*k,`√(${a}²+${b}²)=${5*k} cm（理由：畢氏定理）`,`√(${a}²+${b}²)=${5*k} cm (Reason: Pyth. theorem)`,D.rightLegs(a,b))},
 (r,i)=>{let h=ri(r,2,30)*2;return Q(`直角三角形斜邊 ${h} cm，一角 30°，其對邊是多少 cm？`,`Hypotenuse ${h} cm, angle 30°. Opposite side (cm)?`,h/2,`對邊=${h}×sin30°=${h/2} cm`,`Opposite=${h}×sin30°=${h/2} cm`,D.rightHyp(h))},
 (r,i)=>{let a=ri(r,3,12);return Q(`直角三角形對邊與鄰邊同為 ${a} cm，該角是多少度？`,`Opposite and adjacent both ${a} cm. Find the angle.`,45,`tanθ=1，θ=45°`,`tanθ=1, θ=45°`,D.rightEq(a))},
 (r,i)=>{let d=ri(r,5,40);return Q(`仰角 45°，水平距離 ${d} m，物體高是多少 m？`,`Angle of elevation 45°, horizontal distance ${d} m. Height (m)?`,d,`高=${d}×tan45°=${d} m`,`Height=${d}×tan45°=${d} m`,D.elev(d))},
 (r,i)=>{let o=ri(r,3,9),h=o+ri(r,2,6);return Q(`sinθ = ${o}/${h}，以小數表示（準確至兩位小數）。`,`sinθ = ${o}/${h}. Give as decimal (2 d.p.).`,fmt(o/h),`${o}÷${h}≈${fmt(o/h)}`,`${o}÷${h}≈${fmt(o/h)}`,D.sinOH(o,h))}
 ],
 [ //6 coord
-(r,i)=>{let a=ri(r,3,9),b=ri(r,4,12);return Q(`點 (0,0) 與 (${a},${b}) 的距離是多少？（準確至一位小數）`,`Distance between (0,0) and (${a},${b})? (1 d.p.)`,fmt(Math.sqrt(a*a+b*b)),`√(${a}²+${b}²)≈${fmt(Math.sqrt(a*a+b*b))}`,`√(${a}²+${b}²)≈${fmt(Math.sqrt(a*a+b*b))}`,D.coord(0,0,a,b))},
-(r,i)=>{let x1=ri(r,0,8),x2=x1+ri(r,2,8)*2,y1=ri(r,0,8),y2=y1+ri(r,2,8)*2;return Q(`(${x1},${y1}) 與 (${x2},${y2}) 中點的 x 坐標是多少？`,`Midpoint of (${x1},${y1}) and (${x2},${y2}): x-coordinate?`,(x1+x2)/2,`(${x1}+${x2})/2=${(x1+x2)/2}`,`(${x1}+${x2})/2=${(x1+x2)/2}`,D.coord(x1,y1,x2,y2,true))},
+(r,i)=>{let a=ri(r,3,9),b=ri(r,4,12);return Q(`點 (0,0) 與 (${a},${b}) 的距離是多少？（準確至一位小數）`,`Distance between (0,0) and (${a},${b})? (1 d.p.)`,fmt(Math.sqrt(a*a+b*b)),`√(${a}²+${b}²)≈${fmt(Math.sqrt(a*a+b*b))}（理由：畢氏定理）`,`√(${a}²+${b}²)≈${fmt(Math.sqrt(a*a+b*b))} (Reason: Pyth. theorem)`,D.coord(0,0,a,b))},
+(r,i)=>{let x1=ri(r,0,8),x2=x1+ri(r,2,8)*2,y1=ri(r,0,8),y2=y1+ri(r,2,8)*2;return Q(`(${x1},${y1}) 與 (${x2},${y2}) 中點的 x 坐標是多少？`,`Midpoint of (${x1},${y1}) and (${x2},${y2}): x-coordinate?`,(x1+x2)/2,`(${x1}+${x2})/2=${(x1+x2)/2}（理由：中點公式）`,`(${x1}+${x2})/2=${(x1+x2)/2} (Reason: mid-pt formula)`,D.coord(x1,y1,x2,y2,true))},
 (r,i)=>{let m=ri(r,1,6),dx=ri(r,1,5);return Q(`直線經過 (0,0) 與 (${dx},${m*dx})，斜率是多少？`,`Line through (0,0) and (${dx},${m*dx}). Slope?`,m,`斜率=${m*dx}/${dx}=${m}`,`Slope=${m*dx}/${dx}=${m}`,D.coord(0,0,dx,m*dx))},
 (r,i)=>{let m=ri(r,1,6),c=ri(r,1,9),x=ri(r,1,6);return Q(`直線 y = ${m}x + ${c}，當 x = ${x} 時 y 是多少？`,`Line y = ${m}x + ${c}. Find y when x = ${x}.`,m*x+c,`y=${m}×${x}+${c}=${m*x+c}`,`y=${m}×${x}+${c}=${m*x+c}`,D.coordLine(m,c,x))},
 (r,i)=>{let x=ri(r,2,9),y=ri(r,2,9);return Q(`點 (${x},${y}) 沿 x 軸反射後，y 坐標是多少？`,`Point (${x},${y}) reflected in x-axis. New y-coordinate?`,-y,`x 軸反射：y 變號，得 ${-y}`,`Reflection in x-axis negates y: ${-y}`,D.refl(x,y))}
@@ -350,7 +366,7 @@ function renderFormulas(){
   <div class="card"><h3>${t(f[1],f[2])}</h3>${svg(f[8])}
   <div class="formula">${f[3]}</div>
   <div class="sym">${t('符號：'+f[4],'Symbols: '+f[5])}</div>
-  <div class="ex">${t('例：'+f[6],'Example: '+f[7])}</div></div>`).join('');
+  <div class="ex">${t('例：'+f[6],'Example: '+f[7])}</div>${f[9]?`<div class="reason">${t('理由 Reason：'+f[9][0],'Reason: '+f[9][1])}</div>`:''}</div>`).join('');
 }
 function startQuiz(){
  const cat=parseInt(document.getElementById('qCat').value);
