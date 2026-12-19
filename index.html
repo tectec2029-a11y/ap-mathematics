@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Mathematics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f6f7f8;color:#111}
+header{background:#fff;border-bottom:1px solid #ddd;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+button{border:1px solid #111;background:#fff;color:#111;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:15px}
+button.active,button.primary{background:#111;color:#fff}
+main{max-width:1100px;margin:0 auto;padding:20px}
+#login{max-width:420px;margin:12vh auto;background:#fff;border:1px solid #ddd;border-radius:16px;padding:32px;text-align:center}
+#login input{width:100%;font-size:22px;text-align:center;padding:12px;border:1px solid #999;border-radius:10px;letter-spacing:4px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px}
+.card h3{margin:0 0 8px;font-size:18px}.formula{font-size:20px;font-weight:700;background:#f0f4f4;border-radius:10px;padding:12px;margin:10px 0;word-break:break-word}
+.sym,.ex{color:#333;line-height:1.6}.ex{border-top:1px dashed #ccc;padding-top:8px;margin-top:8px}
+.diagram{text-align:center;margin:8px 0}.diagram svg{max-width:220px;height:auto}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.q{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px;margin:14px 0;line-height:1.7}
+.q input[type=text]{font-size:17px;padding:8px;border:1px solid #999;border-radius:8px;width:200px}
+.opt{display:block;margin:6px 0}.ans{margin-top:10px;padding:12px;border-radius:10px;background:#eef7ee}.wrong{background:#fbeaea}
+.en{color:#555}.both .en{display:block;font-size:.92em}
+select{font-size:16px;padding:8px;border-radius:8px}
+.small{color:#666}.hidden{display:none}
+@media(max-width:640px){.grid{grid-template-columns:1fr}main{padding:12px}}
+</style>
+</head>
+<body>
+<div id="login">
+  <div id="loginLogo"></div>
+  <h1>AP Mathematics</h1>
+  <p>請輸入密碼 / Enter password</p>
+  <input id="pw" type="password" autocomplete="off" placeholder="••••">
+  <button class="primary" onclick="login()" style="width:100%">進入 / Enter</button>
+  <p id="loginErr" style="color:#c00"></p>
+</div>
+
+<div id="app" class="hidden">
+<header>
+  <div class="logo"><span id="logo"></span>AP Mathematics</div>
+  <nav>
+    <button id="tabF" class="active" onclick="showTab('f')"></button>
+    <button id="tabQ" onclick="showTab('q')"></button>
+    <button id="tabA" class="hidden" onclick="showTab('a')"></button>
+    <button onclick="setLang('zh')">中文</button>
+    <button onclick="setLang('en')">English</button>
+    <button onclick="setLang('both')">中英對照</button>
+    <button onclick="logout()" id="logoutBtn"></button>
+  </nav>
+</header>
+<main>
+  <section id="secF">
+    <h2 id="fTitle"></h2>
+    <div class="cats" id="fCats"></div>
+    <div class="grid" id="fGrid"></div>
+  </section>
+  <section id="secQ" class="hidden">
+    <h2 id="qTitle"></h2>
+    <p id="qTotal"></p>
+    <label id="qCatLabel"></label>
+    <select id="qCat"></select>
+    <button class="primary" id="startBtn" onclick="startQuiz()"></button>
+    <div id="quiz"></div>
+  </section>
+  <section id="secA" class="hidden">
+    <h2 id="aTitle"></h2>
+    <div class="cats" id="aCats"></div>
+    <div id="adminList"></div>
+  </section>
+</main>
+</div>
+
+<script>
+const LOGO=`<svg width="44" height="44" viewBox="0 0 100 100"><polygon points="50,5 95,90 5,90" fill="none" stroke="#000" stroke-width="7"/><text x="50" y="72" text-anchor="middle" font-size="30" font-weight="800" fill="#000">AP</text></svg>`;
+document.getElementById('logo').innerHTML=LOGO;
+document.getElementById('loginLogo').innerHTML=LOGO.replace('44','72').replace('44','72');
+let LANG='both', ROLE=null, FCAT=0, ACAT=0, QUIZ=[];
+const CATS=[
+ ['數與運算','Number & Operations'],['代數','Algebra'],['方程與不等式','Equations & Inequalities'],
+ ['幾何與角','Geometry & Angles'],['量度','Measurement'],['三角學','Trigonometry'],
+ ['坐標幾何','Coordinate Geometry'],['統計與概率','Statistics & Probability'],['百分比與商業數學','Percentages & Commercial Maths']];
+function t(zh,en){return LANG==='zh'?zh:LANG==='en'?en:`<span>${zh}</span><span class="en">${en}</span>`}
+function login(){
+ const v=document.getElementById('pw').value.trim();
+ if(v==='0122')ROLE='admin'; else if(v==='0000'||v.toUpperCase()==='TEST')ROLE='user';
+ else{document.getElementById('loginErr').textContent='密碼不正確 / Incorrect password';return}
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('app').classList.remove('hidden');
+ if(ROLE==='admin')document.getElementById('tabA').classList.remove('hidden');
+ renderAll();
+}
+function logout(){location.reload()}
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+function setLang(l){LANG=l;document.body.className=l==='both'?'both':'';renderAll()}
+function showTab(x){
+ ['f','q','a'].forEach(k=>{
+  document.getElementById('sec'+k.toUpperCase()).classList.toggle('hidden',k!==x);
+  document.getElementById('tab'+k.toUpperCase()).classList.toggle('active',k===x);
+ });
+}
+// ---- Diagrams (inline SVG) ----
+function svg(k){
+ const s={
+ triangle:'<svg viewBox="0 0 200 120"><polygon points="20,100 180,100 70,25" fill="none" stroke="#000" stroke-width="3"/><line x1="70" y1="25" x2="70" y2="100" stroke-dasharray="5"/><text x="95" y="115">b</text><text x="75" y="65">h</text></svg>',
+ rect:'<svg viewBox="0 0 200 120"><rect x="25" y="25" width="150" height="75" fill="none" stroke="#000" stroke-width="3"/><text x="95" y="115">l</text><text x="5" y="68">w</text></svg>',
+ circle:'<svg viewBox="0 0 200 140"><circle cx="100" cy="70" r="55" fill="none" stroke="#000" stroke-width="3"/><line x1="100" y1="70" x2="155" y2="70" stroke="#000"/><text x="122" y="62">r</text><circle cx="100" cy="70" r="3"/></svg>',
+ sector:'<svg viewBox="0 0 200 140"><path d="M100,120 L100,20 A100,100 0 0 1 186,70 Z" fill="none" stroke="#000" stroke-width="3"/><text x="112" y="105">θ</text><text x="60" y="70">r</text></svg>',
+ cylinder:'<svg viewBox="0 0 200 150"><ellipse cx="100" cy="30" rx="55" ry="16" fill="none" stroke="#000" stroke-width="3"/><path d="M45,30 V120 A55,16 0 0 0 155,120 V30" fill="none" stroke="#000" stroke-width="3"/><text x="160" y="80">h</text><text x="95" y="25">r</text></svg>',
+ cube:'<svg viewBox="0 0 200 150"><rect x="35" y="45" width="90" height="90" fill="none" stroke="#000" stroke-width="3"/><rect x="70" y="15" width="90" height="90" fill="none" stroke="#000" stroke-width="3"/><path d="M35,45 L70,15 M125,45 L160,15 M125,135 L160,105" stroke="#000" stroke-width="3"/><text x="72" y="148">a</text></svg>',
+ right:'<svg viewBox="0 0 200 140"><polygon points="30,115 170,115 30,25" fill="none" stroke="#000" stroke-width="3"/><path d="M30,95 h20 v20" fill="none" stroke="#000"/><text x="95" y="132">a</text><text x="8" y="75">b</text><text x="105" y="65">c</text></svg>',
+ parallel:'<svg viewBox="0 0 220 130"><line x1="15" y1="40" x2="205" y2="40" stroke="#000" stroke-width="3"/><line x1="15" y1="95" x2="205" y2="95" stroke="#000" stroke-width="3"/><line x1="60" y1="120" x2="150" y2="15" stroke="#000" stroke-width="3"/><text x="150" y="35">a</text><text x="118" y="90">a</text></svg>',
+ angle:'<svg viewBox="0 0 200 120"><line x1="20" y1="100" x2="185" y2="100" stroke="#000" stroke-width="3"/><line x1="100" y1="100" x2="145" y2="25" stroke="#000" stroke-width="3"/><text x="55" y="90">x</text><text x="125" y="90">y</text></svg>',
+ coord:'<svg viewBox="0 0 200 160"><line x1="30" y1="140" x2="190" y2="140" stroke="#000"/><line x1="30" y1="140" x2="30" y2="10" stroke="#000"/><line x1="55" y1="115" x2="165" y2="40" stroke="#000" stroke-width="3"/><circle cx="55" cy="115" r="4"/><circle cx="165" cy="40" r="4"/><text x="40" y="132">A</text><text x="168" y="36">B</text><text x="185" y="155">x</text><text x="12" y="18">y</text></svg>',
+ bar:'<svg viewBox="0 0 200 140"><line x1="30" y1="125" x2="190" y2="125" stroke="#000"/><rect x="45" y="65" width="28" height="60" fill="#000"/><rect x="90" y="35" width="28" height="90" fill="#000"/><rect x="135" y="80" width="28" height="45" fill="#000"/></svg>',
+ trap:'<svg viewBox="0 0 210 120"><polygon points="55,30 155,30 190,100 20,100" fill="none" stroke="#000" stroke-width="3"/><line x1="55" y1="30" x2="55" y2="100" stroke-dasharray="5"/><text x="98" y="24">a</text><text x="98" y="115">b</text><text x="60" y="68">h</text></svg>',
+ para:'<svg viewBox="0 0 210 120"><polygon points="55,30 185,30 155,100 25,100" fill="none" stroke="#000" stroke-width="3"/><line x1="55" y1="30" x2="55" y2="100" stroke-dasharray="5"/><text x="105" y="115">b</text><text x="60" y="68">h</text></svg>',
+ similar:'<svg viewBox="0 0 220 130"><polygon points="15,110 95,110 15,45" fill="none" stroke="#000" stroke-width="3"/><polygon points="115,110 210,110 115,25" fill="none" stroke="#000" stroke-width="3"/></svg>',
+ cone:'<svg viewBox="0 0 200 150"><polygon points="100,15 45,120 155,120" fill="none" stroke="#000" stroke-width="3"/><ellipse cx="100" cy="120" rx="55" ry="14" fill="none" stroke="#000" stroke-width="3"/><text x="122" y="70">l</text><text x="95" y="142">r</text></svg>',
+ sphere:'<svg viewBox="0 0 200 150"><circle cx="100" cy="75" r="58" fill="none" stroke="#000" stroke-width="3"/><ellipse cx="100" cy="75" rx="58" ry="18" fill="none" stroke="#000"/><line x1="100" y1="75" x2="158" y2="75" stroke="#000"/><text x="124" y="68">r</text></svg>',
+ prism:'<svg viewBox="0 0 220 140"><polygon points="35,110 95,110 65,45" fill="none" stroke="#000" stroke-width="3"/><polygon points="125,110 185,110 155,45" fill="none" stroke="#000" stroke-width="3"/><path d="M35,110 L125,110 M95,110 L185,110 M65,45 L155,45" stroke="#000" stroke-width="3"/><text x="95" y="132">l</text></svg>',
+ pie:'<svg viewBox="0 0 200 150"><circle cx="100" cy="75" r="58" fill="none" stroke="#000" stroke-width="3"/><path d="M100,75 L100,17 M100,75 L150,105 M100,75 L45,100" stroke="#000" stroke-width="3"/></svg>'
+ };
+ return k&&s[k]?`<div class="diagram">${s[k]}</div>`:'';
+}
+// [cat, zh, en, formula, symZh, symEn, exZh, exEn, svg]
+const F=[
+[0,'有向數加減','Directed Numbers','(+a)+(+b)=a+b；(−a)+(−b)=−(a+b)','同號相加取同號；異號相減取絕對值較大者的符號','Same signs add; different signs subtract','(−7)+(+4)=−3','(−7)+(+4)=−3',''],
+[0,'分數加減','Adding Fractions','a/b ± c/d = (ad ± bc)/bd','先通分，b、d 為分母','Find a common denominator','1/3+1/4=7/12','1/3+1/4=7/12',''],
+[0,'分數乘除','Multiplying Fractions','a/b × c/d = ac/bd；a/b ÷ c/d = a/b × d/c','除法先把除數倒轉','Invert the divisor when dividing','2/3 ÷ 4/5 = 5/6','2/3 ÷ 4/5 = 5/6',''],
+[0,'百分數','Percentages','百分數 = 部分/整體 × 100%','% 表示每一百份','% means per hundred','15/60 × 100% = 25%','15/60 × 100% = 25%',''],
+[0,'比與比例','Ratio & Proportion','a : b = c : d  ⇒  ad = bc','內項積等於外項積','Product of means = product of extremes','3 : 5 = 12 : 20','3 : 5 = 12 : 20',''],
+[0,'科學記數法','Scientific Notation','a × 10ⁿ（1 ≤ a < 10）','n 為整數','n is an integer','45000 = 4.5 × 10⁴','45000 = 4.5 × 10⁴',''],
+[0,'近似與誤差','Approximation & Error','最大誤差 = 量度單位 ÷ 2','真值在量度值 ± 最大誤差之間','True value lies within ± max. error','量得 12 cm（至最接近 cm），最大誤差 0.5 cm','12 cm to nearest cm, max. error 0.5 cm',''],
+[0,'百分誤差','Percentage Error','百分誤差 = |誤差|/真值 × 100%','誤差與真值的比','Error compared with true value','誤差 2、真值 50，百分誤差 4%','Error 2, true 50 → 4%',''],
+[1,'指數定律','Laws of Indices','aᵐ·aⁿ=aᵐ⁺ⁿ；aᵐ÷aⁿ=aᵐ⁻ⁿ；(aᵐ)ⁿ=aᵐⁿ；a⁰=1','a 為底數，m、n 為指數','a base, m and n indices','x³·x⁴=x⁷','x³·x⁴=x⁷',''],
+[1,'負指數','Negative Indices','a⁻ⁿ = 1/aⁿ','負指數表示倒數','Negative index means reciprocal','2⁻³ = 1/8','2⁻³ = 1/8',''],
+[1,'平方恆等式','Square Identities','(a+b)²=a²+2ab+b²；(a−b)²=a²−2ab+b²','中間項為 2ab','Middle term is 2ab','(x+3)²=x²+6x+9','(x+3)²=x²+6x+9',''],
+[1,'平方差','Difference of Squares','a²−b²=(a+b)(a−b)','兩平方相減可因式分解','Factorises into sum × difference','x²−25=(x+5)(x−5)','x²−25=(x+5)(x−5)',''],
+[1,'因式分解（提公因式）','Factorisation (Common Factor)','ab+ac=a(b+c)','a 為公因式','a is the common factor','6x+9=3(2x+3)','6x+9=3(2x+3)',''],
+[1,'十字相乘法','Cross Method','x²+(p+q)x+pq=(x+p)(x+q)','p、q 之和為 x 係數，積為常數','p+q and pq match coefficients','x²+7x+12=(x+3)(x+4)','x²+7x+12=(x+3)(x+4)',''],
+[1,'代數分式','Algebraic Fractions','a/b + c/b = (a+c)/b；約分：ac/bc=a/b','分母相同才可直接相加','Add directly only with same denominator','x/5+2/5=(x+2)/5','x/5+2/5=(x+2)/5',''],
+[1,'代入求值','Substitution','把字母換成數值後計算','注意運算次序','Replace letters by values, mind order','y=3x−2，x=4 ⇒ y=10','y=3x−2, x=4 ⇒ y=10',''],
+[2,'一元一次方程','Linear Equations','ax+b=c ⇒ x=(c−b)/a','移項要變號','Change sign when transposing','3x+5=20 ⇒ x=5','3x+5=20 ⇒ x=5',''],
+[2,'聯立方程（消元法）','Simultaneous Equations','加減消去一個未知數','兩式相加或相減','Add/subtract to eliminate one unknown','x+y=10，x−y=4 ⇒ x=7，y=3','x+y=10, x−y=4 ⇒ x=7, y=3',''],
+[2,'聯立方程（代入法）','Substitution Method','由一式表 x，代入另一式','先孤立一個未知數','Express one unknown, substitute','y=2x，x+y=9 ⇒ x=3，y=6','y=2x, x+y=9 ⇒ x=3, y=6',''],
+[2,'不等式','Inequalities','乘除負數時，不等號方向改變','> 大於，< 小於，≥、≤ 包括等於','Reverse sign when ×/÷ by negative','−2x>6 ⇒ x<−3','−2x>6 ⇒ x<−3',''],
+[2,'主項變換','Changing the Subject','用逆運算孤立目標字母','如移項、開方、取倒數','Use inverse operations','A=πr² ⇒ r=√(A/π)','A=πr² ⇒ r=√(A/π)',''],
+[2,'速率公式','Speed Formula','速率 = 距離 ÷ 時間','距離=速率×時間','Distance = speed × time','120 km ÷ 2 h = 60 km/h','120 km ÷ 2 h = 60 km/h',''],
+[3,'直線上的角','Angles on a Straight Line','x + y = 180°','互補角','Supplementary angles','x=70° ⇒ y=110°','x=70° ⇒ y=110°','angle'],
+[3,'對頂角','Vertically Opposite Angles','對頂角相等','兩直線相交形成','Formed by intersecting lines','a = b','a = b','angle'],
+[3,'平行線的角','Angles & Parallel Lines','同位角相等；內錯角相等；同旁內角互補','截線切割平行線','Transversal cutting parallel lines','同位角 a = a','Corresponding angles equal','parallel'],
+[3,'三角形內角和','Angle Sum of Triangle','∠A+∠B+∠C=180°','外角等於兩內對角之和','Exterior angle = sum of interior opposite','90°+50°+40°=180°','90°+50°+40°=180°','triangle'],
+[3,'多邊形內角和','Interior Angles of Polygon','(n−2)×180°','n 為邊數','n = number of sides','五邊形：540°','Pentagon: 540°',''],
+[3,'多邊形外角和','Exterior Angles of Polygon','外角和 = 360°','正 n 邊形每外角 = 360°/n','Each exterior angle of regular n-gon = 360°/n','正六邊形每外角 60°','Regular hexagon: 60° each',''],
+[3,'全等三角形','Congruent Triangles','SSS、SAS、ASA、AAS、RHS','對應邊角相等','Corresponding sides/angles equal','兩邊夾角相等 ⇒ SAS','Two sides + included angle ⇒ SAS','similar'],
+[3,'相似三角形','Similar Triangles','對應邊成比例；面積比 = 邊比²','對應角相等','Corresponding angles equal','邊比 1:2 ⇒ 面積比 1:4','Side ratio 1:2 ⇒ area ratio 1:4','similar'],
+[4,'長方形面積與周界','Rectangle','面積 = l×w；周界 = 2(l+w)','l 長，w 闊','l length, w width','8×5=40 cm²','8×5=40 cm²','rect'],
+[4,'三角形面積','Area of Triangle','面積 = ½ × b × h','b 底，h 高（垂直）','b base, h perpendicular height','½×10×6=30 cm²','½×10×6=30 cm²','triangle'],
+[4,'平行四邊形面積','Parallelogram','面積 = b × h','h 為垂直高','h perpendicular height','9×4=36 cm²','9×4=36 cm²','para'],
+[4,'梯形面積','Trapezium','面積 = ½(a+b)h','a、b 平行邊，h 高','a, b parallel sides, h height','½(6+10)×4=32 cm²','½(6+10)×4=32 cm²','trap'],
+[4,'圓周與圓面積','Circle','圓周 = 2πr；面積 = πr²','r 半徑，d=2r 直徑','r radius, d=2r diameter','r=7，面積≈154 cm²','r=7, area≈154 cm²','circle'],
+[4,'弧長與扇形面積','Arc & Sector','弧長 = 2πr×θ/360°；扇形 = πr²×θ/360°','θ 為圓心角','θ central angle','θ=90°，r=4，扇形=4π cm²','θ=90°, r=4, sector=4π cm²','sector'],
+[4,'長方體體積','Cuboid Volume','體積 = l×w×h；表面面積=2(lw+lh+wh)','l、w、h 為三邊','l, w, h dimensions','5×4×3=60 cm³','5×4×3=60 cm³','cube'],
+[4,'圓柱體體積','Cylinder Volume','體積 = πr²h；曲面面積 = 2πrh','r 底半徑，h 高','r base radius, h height','r=3，h=5，體積=45π cm³','r=3, h=5, volume=45π cm³','cylinder'],
+[4,'錐體體積','Cone Volume','體積 = ⅓πr²h；曲面面積 = πrl','l 斜高','l slant height','r=3，h=4，體積=12π cm³','r=3, h=4, volume=12π cm³','cone'],
+[4,'球體','Sphere','體積 = 4/3πr³；表面面積 = 4πr²','r 半徑','r radius','r=3，體積=36π cm³','r=3, volume=36π cm³','sphere'],
+[4,'棱柱體體積','Prism Volume','體積 = 橫切面面積 × 長度','橫切面形狀不變','Uniform cross-section','切面 20 cm² × 10 cm = 200 cm³','20 cm² × 10 cm = 200 cm³','prism'],
+[5,'畢氏定理','Pythagoras Theorem','a² + b² = c²','c 為斜邊（最長邊）','c hypotenuse (longest side)','3²+4²=5²','3²+4²=5²','right'],
+[5,'三角比定義','Trigonometric Ratios','sinθ=對/斜；cosθ=鄰/斜；tanθ=對/鄰','對邊、鄰邊相對角 θ','Opposite/adjacent relative to θ','對=3，斜=5 ⇒ sinθ=0.6','Opp=3, hyp=5 ⇒ sinθ=0.6','right'],
+[5,'求邊長','Finding a Side','對邊 = 斜邊 × sinθ','選用包含已知與未知邊的三角比','Choose ratio with known & unknown sides','10×sin30°=5','10×sin30°=5','right'],
+[5,'求角度','Finding an Angle','θ = tan⁻¹(對/鄰)','用逆三角函數','Use inverse trig functions','tanθ=1 ⇒ θ=45°','tanθ=1 ⇒ θ=45°','right'],
+[5,'仰角與俯角','Elevation & Depression','tan(仰角)=垂直高度/水平距離','由水平線量度','Measured from horizontal','高 10 m、距 10 m ⇒ 45°','Height 10 m, distance 10 m ⇒ 45°','right'],
+[5,'特殊角三角比','Special Angles','sin30°=½；cos60°=½；tan45°=1','30°、45°、60° 常用值','Common 30°, 45°, 60° values','sin60°=√3/2','sin60°=√3/2',''],
+[6,'兩點距離','Distance Formula','d=√[(x₂−x₁)²+(y₂−y₁)²]','源自畢氏定理','From Pythagoras theorem','(0,0) 至 (3,4)：d=5','(0,0) to (3,4): d=5','coord'],
+[6,'中點公式','Midpoint','((x₁+x₂)/2，(y₁+y₂)/2)','兩坐標取平均','Average of coordinates','(2,4)、(6,8) 中點 (4,6)','Midpoint of (2,4),(6,8) is (4,6)','coord'],
+[6,'斜率','Slope / Gradient','m=(y₂−y₁)/(x₂−x₁)','上升 ÷ 水平距離','Rise ÷ run','(0,0) 至 (2,6)：m=3','(0,0) to (2,6): m=3','coord'],
+[6,'直線方程','Equation of Line','y=mx+c','m 斜率，c y 截距','m slope, c y-intercept','y=2x+3 斜率 2','y=2x+3 has slope 2','coord'],
+[6,'平行與垂直','Parallel & Perpendicular','平行：m₁=m₂；垂直：m₁m₂=−1','斜率關係','Slope relationships','m=2 與 m=−½ 互相垂直','m=2 ⟂ m=−½','coord'],
+[6,'平移與反射','Translation & Reflection','平移 (x+a，y+b)；x 軸反射 (x，−y)','y 軸反射 (−x，y)','Reflection in y-axis: (−x, y)','(3,2) 向右 1 ⇒ (4,2)','(3,2) right 1 ⇒ (4,2)','coord'],
+[7,'平均數','Mean','平均數 = 總和 ÷ 數據數目','受極端值影響','Affected by extreme values','(4+6+8)/3=6','(4+6+8)/3=6','bar'],
+[7,'中位數與眾數','Median & Mode','中位數=中間值；眾數=出現最多','先把數據排序','Sort data first','2,3,3,7：中位數 3，眾數 3','2,3,3,7: median 3, mode 3','bar'],
+[7,'極差與四分位距','Range & IQR','極差=最大值−最小值；IQR=Q₃−Q₁','量度離差','Measures of spread','Q₁=5，Q₃=12 ⇒ IQR=7','Q₁=5, Q₃=12 ⇒ IQR=7','bar'],
+[7,'概率','Probability','P(事件)=有利結果數/全部結果數','值在 0 與 1 之間','Between 0 and 1','擲骰得 6：P=1/6','Rolling 6: P=1/6',''],
+[7,'互補事件','Complementary Events','P(不發生)=1−P(發生)','兩者概率和為 1','Probabilities sum to 1','P=0.3 ⇒ 不發生 0.7','P=0.3 ⇒ not occurring 0.7',''],
+[7,'圓形圖','Pie Chart','扇形角 = 比例 × 360°','按比例分配圓心角','Share of 360°','25% ⇒ 90°','25% ⇒ 90°','pie'],
+[8,'百分增減','Percentage Change','百分變化=(新−舊)/舊×100%','正數增加，負數減少','Positive increase, negative decrease','80→100：增加 25%','80→100: +25%',''],
+[8,'折扣','Discount','售價=原價×(1−折扣率)','八折即付原價 80%','20% off means pay 80%','$200 八折 ⇒ $160','$200 with 20% off ⇒ $160',''],
+[8,'盈利與虧損','Profit & Loss','盈利=售價−成本；盈利率=盈利/成本×100%','虧損則售價低於成本','Loss when selling below cost','成本 $80、售 $100，盈利率 25%','Cost $80, sell $100, profit 25%',''],
+[8,'單利息','Simple Interest','I=PRT/100','P 本金，R 年利率%，T 年數','P principal, R rate %, T years','$1000，5%，2 年 ⇒ $100','$1000, 5%, 2 years ⇒ $100',''],
+[8,'複利息','Compound Interest','A=P(1+R/100)ⁿ','A 本利和，n 期數','A amount, n periods','$1000，10%，2 年 ⇒ $1210','$1000, 10%, 2 years ⇒ $1210',''],
+[8,'稅項與佣金','Tax & Commission','金額=基數×百分率','按比例計算','Calculated by percentage','佣金 5% × $2000 = $100','5% × $2000 = $100','']
+];
+
+// ---- Question bank: seeded generation, 9 categories x 50 = 450 ----
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const fmt=n=>{let x=Math.round(n*100)/100;return String(x)};
+function Q(zh,en,ans,szh,sen,diagram){return{zh,en,ans:String(ans),szh,sen,diagram}}
+const T=[
+[ // 0 number
+(r,i)=>{let a=ri(r,3,20),b=ri(r,2,15);return Q(`計算 (−${a}) + ${b}。`,`Calculate (−${a}) + ${b}.`,b-a,`−${a}+${b}=${b-a}`,`−${a}+${b}=${b-a}`)},
+(r,i)=>{let a=ri(r,1,5),b=ri(r,2,6),c=ri(r,1,5),d=ri(r,2,6);let v=a/b+c/d;return Q(`計算 ${a}/${b} + ${c}/${d}（以小數表示，準確至兩位小數）。`,`Calculate ${a}/${b} + ${c}/${d} (decimal, 2 d.p.).`,fmt(v),`通分後計算 ≈ ${fmt(v)}`,`Common denominator gives ≈ ${fmt(v)}`)},
+(r,i)=>{let p=[10,20,25,40,50,75][ri(r,0,5)],n=ri(r,4,20)*10;return Q(`${n} 的 ${p}% 是多少？`,`What is ${p}% of ${n}?`,n*p/100,`${n}×${p}% = ${n*p/100}`,`${n}×${p}% = ${n*p/100}`)},
+(r,i)=>{let a=ri(r,1,5),b=ri(r,1,5),u=ri(r,2,12),tot=(a+b)*u;return Q(`把 $${tot} 按 ${a} : ${b} 分給兩人，較多的一份是多少元？`,`Share $${tot} in ratio ${a} : ${b}. Find the larger share ($).`,Math.max(a,b)*u,`每份 $${u}，較多一份 $${Math.max(a,b)*u}`,`Each part $${u}, larger $${Math.max(a,b)*u}`)},
+(r,i)=>{let a=ri(r,2,9),e=ri(r,2,4);return Q(`計算 ${a}^${e}。`,`Calculate ${a}^${e}.`,Math.pow(a,e),`${a} 自乘 ${e} 次 = ${Math.pow(a,e)}`,`${a} multiplied ${e} times = ${Math.pow(a,e)}`)}
+],
+[ //1 algebra
+(r,i)=>{let a=ri(r,2,9),b=ri(r,2,9);return Q(`展開 ${a}(x + ${b})，x 的係數是多少？`,`Expand ${a}(x + ${b}). What is the coefficient of x?`,a,`${a}(x+${b})=${a}x+${a*b}`,`${a}(x+${b})=${a}x+${a*b}`)},
+(r,i)=>{let a=ri(r,2,9),b=ri(r,2,9);return Q(`因式分解 x² + ${a+b}x + ${a*b}，其中一個因式是 x + ?（填較小的數）`,`Factorise x² + ${a+b}x + ${a*b}. One factor is x + ? (smaller number)`,Math.min(a,b),`x²+${a+b}x+${a*b}=(x+${a})(x+${b})`,`x²+${a+b}x+${a*b}=(x+${a})(x+${b})`)},
+(r,i)=>{let a=ri(r,2,8);return Q(`展開 (x + ${a})²，常數項是多少？`,`Expand (x + ${a})². What is the constant term?`,a*a,`(x+${a})²=x²+${2*a}x+${a*a}`,`(x+${a})²=x²+${2*a}x+${a*a}`)},
+(r,i)=>{let m=ri(r,2,6),n=ri(r,2,6);return Q(`化簡 x^${m} · x^${n} = x^?`,`Simplify x^${m} · x^${n} = x^?`,m+n,`指數相加：${m}+${n}=${m+n}`,`Add indices: ${m}+${n}=${m+n}`)},
+(r,i)=>{let a=ri(r,2,6),b=ri(r,1,9),x=ri(r,2,8);return Q(`若 y = ${a}x + ${b}，當 x = ${x} 時 y 是多少？`,`If y = ${a}x + ${b}, find y when x = ${x}.`,a*x+b,`y=${a}×${x}+${b}=${a*x+b}`,`y=${a}×${x}+${b}=${a*x+b}`)}
+],
+[ //2 equations
+(r,i)=>{let a=ri(r,2,9),x=ri(r,2,12),b=ri(r,1,15);return Q(`解方程 ${a}x + ${b} = ${a*x+b}。`,`Solve ${a}x + ${b} = ${a*x+b}.`,x,`${a}x=${a*x}，x=${x}`,`${a}x=${a*x}, x=${x}`)},
+(r,i)=>{let x=ri(r,2,12),y=ri(r,1,10);return Q(`聯立方程 x + y = ${x+y}，x − y = ${x-y}，求 x。`,`Solve x + y = ${x+y}, x − y = ${x-y}. Find x.`,x,`兩式相加 2x=${2*x}，x=${x}`,`Adding: 2x=${2*x}, x=${x}`)},
+(r,i)=>{let a=ri(r,2,6),x=ri(r,2,10);return Q(`解不等式 ${a}x < ${a*x}，x 的最大整數值是多少？`,`Solve ${a}x < ${a*x}. Largest integer value of x?`,x-1,`x<${x}，最大整數 ${x-1}`,`x<${x}, largest integer ${x-1}`)},
+(r,i)=>{let v=ri(r,3,12),t=ri(r,2,6);return Q(`速率 ${v} km/h，行駛 ${t} 小時，距離是多少 km？`,`Speed ${v} km/h for ${t} hours. Distance (km)?`,v*t,`距離=${v}×${t}=${v*t} km`,`Distance=${v}×${t}=${v*t} km`)},
+(r,i)=>{let x=ri(r,3,15),b=ri(r,2,10);return Q(`一個數加 ${b} 後等於 ${x+b}，這個數是多少？`,`A number plus ${b} equals ${x+b}. Find the number.`,x,`設數為 x，x+${b}=${x+b}，x=${x}`,`x+${b}=${x+b}, x=${x}`)}
+],
+[ //3 geometry
+(r,i)=>{let a=ri(r,30,80),b=ri(r,30,70);return Q(`三角形兩內角為 ${a}° 和 ${b}°，第三角是多少度？`,`Two angles of a triangle are ${a}° and ${b}°. Find the third angle.`,180-a-b,`180−${a}−${b}=${180-a-b}°`,`180−${a}−${b}=${180-a-b}°`,'triangle')},
+(r,i)=>{let n=ri(r,5,10);return Q(`正 ${n} 邊形的內角和是多少度？`,`Sum of interior angles of a ${n}-sided polygon?`,(n-2)*180,`(${n}−2)×180=${(n-2)*180}°`,`(${n}−2)×180=${(n-2)*180}°`)},
+(r,i)=>{let a=ri(r,40,140);return Q(`直線上的兩角中一角為 ${a}°，另一角是多少度？`,`One angle on a straight line is ${a}°. Find the other.`,180-a,`180−${a}=${180-a}°`,`180−${a}=${180-a}°`,'angle')},
+(r,i)=>{let a=ri(r,30,80),b=ri(r,30,60);return Q(`三角形外角等於兩內對角 ${a}° 與 ${b}° 之和，外角是多少度？`,`Exterior angle equals ${a}° + ${b}°. Find it.`,a+b,`${a}+${b}=${a+b}°`,`${a}+${b}=${a+b}°`,'triangle')},
+(r,i)=>{let k=ri(r,2,5),s=ri(r,3,9);return Q(`兩相似三角形邊比 1 : ${k}，小三角形邊長 ${s} cm，大三角形對應邊是多少 cm？`,`Similar triangles, side ratio 1 : ${k}. Small side ${s} cm, find corresponding side.`,s*k,`${s}×${k}=${s*k} cm`,`${s}×${k}=${s*k} cm`,'similar')}
+],
+[ //4 measurement
+(r,i)=>{let l=ri(r,4,15),w=ri(r,3,12);return Q(`長方形長 ${l} cm、闊 ${w} cm，面積是多少 cm²？`,`Rectangle ${l} cm by ${w} cm. Area (cm²)?`,l*w,`面積=${l}×${w}=${l*w} cm²`,`Area=${l}×${w}=${l*w} cm²`,'rect')},
+(r,i)=>{let b=ri(r,4,16),h=ri(r,3,12);return Q(`三角形底 ${b} cm、高 ${h} cm，面積是多少 cm²？`,`Triangle base ${b} cm, height ${h} cm. Area (cm²)?`,fmt(b*h/2),`½×${b}×${h}=${fmt(b*h/2)} cm²`,`½×${b}×${h}=${fmt(b*h/2)} cm²`,'triangle')},
+(r,i)=>{let rad=ri(r,2,10);return Q(`圓半徑 ${rad} cm，面積是多少 cm²？（π 取 3.14）`,`Circle radius ${rad} cm. Area (cm²)? (π=3.14)`,fmt(3.14*rad*rad),`π×${rad}²≈${fmt(3.14*rad*rad)} cm²`,`π×${rad}²≈${fmt(3.14*rad*rad)} cm²`,'circle')},
+(r,i)=>{let rad=ri(r,2,7),h=ri(r,3,10);return Q(`圓柱體底半徑 ${rad} cm、高 ${h} cm，體積是多少 cm³？（π 取 3.14）`,`Cylinder radius ${rad} cm, height ${h} cm. Volume (cm³)? (π=3.14)`,fmt(3.14*rad*rad*h),`π×${rad}²×${h}≈${fmt(3.14*rad*rad*h)} cm³`,`π×${rad}²×${h}≈${fmt(3.14*rad*rad*h)} cm³`,'cylinder')},
+(r,i)=>{let a=ri(r,4,10),b=a+ri(r,2,8),h=ri(r,3,9);return Q(`梯形平行邊 ${a} cm 和 ${b} cm、高 ${h} cm，面積是多少 cm²？`,`Trapezium parallel sides ${a} cm, ${b} cm, height ${h} cm. Area (cm²)?`,fmt((a+b)*h/2),`½(${a}+${b})×${h}=${fmt((a+b)*h/2)} cm²`,`½(${a}+${b})×${h}=${fmt((a+b)*h/2)} cm²`,'trap')}
+],
+[ //5 trig
+(r,i)=>{let k=ri(r,1,4),a=3*k,b=4*k;return Q(`直角三角形兩直角邊 ${a} cm 和 ${b} cm，斜邊是多少 cm？`,`Right triangle legs ${a} cm, ${b} cm. Hypotenuse (cm)?`,5*k,`√(${a}²+${b}²)=${5*k} cm`,`√(${a}²+${b}²)=${5*k} cm`,'right')},
+(r,i)=>{let h=ri(r,2,30)*2;return Q(`直角三角形斜邊 ${h} cm，一角 30°，其對邊是多少 cm？`,`Hypotenuse ${h} cm, angle 30°. Opposite side (cm)?`,h/2,`對邊=${h}×sin30°=${h/2} cm`,`Opposite=${h}×sin30°=${h/2} cm`,'right')},
+(r,i)=>{let a=ri(r,3,12);return Q(`直角三角形對邊與鄰邊同為 ${a} cm，該角是多少度？`,`Opposite and adjacent both ${a} cm. Find the angle.`,45,`tanθ=1，θ=45°`,`tanθ=1, θ=45°`,'right')},
+(r,i)=>{let d=ri(r,5,40);return Q(`仰角 45°，水平距離 ${d} m，物體高是多少 m？`,`Angle of elevation 45°, horizontal distance ${d} m. Height (m)?`,d,`高=${d}×tan45°=${d} m`,`Height=${d}×tan45°=${d} m`,'right')},
+(r,i)=>{let o=ri(r,3,9),h=o+ri(r,2,6);return Q(`sinθ = ${o}/${h}，以小數表示（準確至兩位小數）。`,`sinθ = ${o}/${h}. Give as decimal (2 d.p.).`,fmt(o/h),`${o}÷${h}≈${fmt(o/h)}`,`${o}÷${h}≈${fmt(o/h)}`,'right')}
+],
+[ //6 coord
+(r,i)=>{let a=ri(r,3,9),b=ri(r,4,12);return Q(`點 (0,0) 與 (${a},${b}) 的距離是多少？（準確至一位小數）`,`Distance between (0,0) and (${a},${b})? (1 d.p.)`,fmt(Math.sqrt(a*a+b*b)),`√(${a}²+${b}²)≈${fmt(Math.sqrt(a*a+b*b))}`,`√(${a}²+${b}²)≈${fmt(Math.sqrt(a*a+b*b))}`,'coord')},
+(r,i)=>{let x1=ri(r,0,8),x2=x1+ri(r,2,8)*2,y1=ri(r,0,8),y2=y1+ri(r,2,8)*2;return Q(`(${x1},${y1}) 與 (${x2},${y2}) 中點的 x 坐標是多少？`,`Midpoint of (${x1},${y1}) and (${x2},${y2}): x-coordinate?`,(x1+x2)/2,`(${x1}+${x2})/2=${(x1+x2)/2}`,`(${x1}+${x2})/2=${(x1+x2)/2}`,'coord')},
+(r,i)=>{let m=ri(r,1,6),dx=ri(r,1,5);return Q(`直線經過 (0,0) 與 (${dx},${m*dx})，斜率是多少？`,`Line through (0,0) and (${dx},${m*dx}). Slope?`,m,`斜率=${m*dx}/${dx}=${m}`,`Slope=${m*dx}/${dx}=${m}`,'coord')},
+(r,i)=>{let m=ri(r,1,6),c=ri(r,1,9),x=ri(r,1,6);return Q(`直線 y = ${m}x + ${c}，當 x = ${x} 時 y 是多少？`,`Line y = ${m}x + ${c}. Find y when x = ${x}.`,m*x+c,`y=${m}×${x}+${c}=${m*x+c}`,`y=${m}×${x}+${c}=${m*x+c}`,'coord')},
+(r,i)=>{let x=ri(r,2,9),y=ri(r,2,9);return Q(`點 (${x},${y}) 沿 x 軸反射後，y 坐標是多少？`,`Point (${x},${y}) reflected in x-axis. New y-coordinate?`,-y,`x 軸反射：y 變號，得 ${-y}`,`Reflection in x-axis negates y: ${-y}`,'coord')}
+],
+[ //7 stats
+(r,i)=>{let a=ri(r,2,15),b=ri(r,2,15),c=ri(r,2,15);return Q(`數據 ${a}, ${b}, ${c} 的平均數是多少？（準確至一位小數）`,`Mean of ${a}, ${b}, ${c}? (1 d.p.)`,fmt((a+b+c)/3),`(${a}+${b}+${c})/3≈${fmt((a+b+c)/3)}`,`(${a}+${b}+${c})/3≈${fmt((a+b+c)/3)}`,'bar')},
+(r,i)=>{let a=ri(r,1,8),b=a+ri(r,1,5),c=b+ri(r,1,5),d=c+ri(r,1,5),e=d+ri(r,1,5);return Q(`數據 ${a}, ${b}, ${c}, ${d}, ${e} 的中位數是多少？`,`Median of ${a}, ${b}, ${c}, ${d}, ${e}?`,c,`排序後中間值為 ${c}`,`Middle value is ${c}`,'bar')},
+(r,i)=>{let a=ri(r,1,10),b=a+ri(r,5,20);return Q(`數據最小值 ${a}、最大值 ${b}，極差是多少？`,`Min ${a}, max ${b}. Range?`,b-a,`${b}−${a}=${b-a}`,`${b}−${a}=${b-a}`,'bar')},
+(r,i)=>{let tot=[10,20,25,50][ri(r,0,3)],n=ri(r,1,tot-1);return Q(`袋中有 ${n} 個紅球和 ${tot-n} 個藍球，隨機抽一球是紅球的概率是多少？（小數）`,`Bag: ${n} red, ${tot-n} blue balls. P(red) as decimal?`,fmt(n/tot),`P=${n}/${tot}=${fmt(n/tot)}`,`P=${n}/${tot}=${fmt(n/tot)}`)},
+(r,i)=>{let p=ri(r,1,19)*5;return Q(`圓形圖中某部分佔 ${p}%，扇形角是多少度？`,`Pie chart sector is ${p}%. Sector angle?`,p*3.6,`${p}%×360°=${p*3.6}°`,`${p}%×360°=${p*3.6}°`,'pie')}
+],
+[ //8 percent commercial
+(r,i)=>{let old=ri(r,4,20)*10,p=[10,20,25,50][ri(r,0,3)];return Q(`價格由 $${old} 增加 ${p}%，新價是多少元？`,`Price $${old} increases by ${p}%. New price ($)?`,old*(1+p/100),`$${old}×(1+${p}%)=$${old*(1+p/100)}`,`$${old}×(1+${p}%)=$${old*(1+p/100)}`)},
+(r,i)=>{let price=ri(r,5,30)*10,p=[10,20,30,50][ri(r,0,3)];return Q(`原價 $${price}，${p}% 折扣後售價是多少元？`,`Original $${price}, ${p}% off. Selling price ($)?`,price*(1-p/100),`$${price}×(1−${p}%)=$${price*(1-p/100)}`,`$${price}×(1−${p}%)=$${price*(1-p/100)}`)},
+(r,i)=>{let cost=ri(r,4,20)*10,p=[10,20,25,50][ri(r,0,3)];return Q(`成本 $${cost}，盈利率 ${p}%，售價是多少元？`,`Cost $${cost}, profit ${p}%. Selling price ($)?`,cost*(1+p/100),`$${cost}×(1+${p}%)=$${cost*(1+p/100)}`,`$${cost}×(1+${p}%)=$${cost*(1+p/100)}`)},
+(r,i)=>{let P=ri(r,5,30)*100,R=[2,3,4,5,6][ri(r,0,4)],y=ri(r,1,4);return Q(`本金 $${P}，年利率 ${R}%，單利息 ${y} 年是多少元？`,`Principal $${P}, ${R}% p.a. simple interest for ${y} years ($)?`,P*R*y/100,`I=${P}×${R}%×${y}=$${P*R*y/100}`,`I=${P}×${R}%×${y}=$${P*R*y/100}`)},
+(r,i)=>{let old=ri(r,4,20)*10,chg=[10,20,25][ri(r,0,2)],nw=old*(1+chg/100);return Q(`數值由 ${old} 增至 ${nw}，百分增加是多少？`,`Value rises from ${old} to ${nw}. Percentage increase?`,chg,`(${nw}−${old})/${old}×100%=${chg}%`,`(${nw}−${old})/${old}×100%=${chg}%`)}
+]
+];
+const BANK=[];
+T.forEach((temps,cat)=>{
+ const r=mulberry32(20261219+cat*997);
+ const seen=new Set();
+ for(let i=0;i<50;i++){
+  let q=temps[i%5](r,i),guard=0;
+  while(seen.has(q.zh)&&guard++<200)q=temps[i%5](r,i);
+  seen.add(q.zh); q.cat=cat; q.id=cat*50+i+1;
+  q.mcq=(i%2===0);
+  if(q.mcq){
+   const a=parseFloat(q.ans);
+   let ds=[a+1,a-1,a+2].map(fmt);
+   if(a!==0&&Math.abs(a)>=10)ds=[fmt(a*1.1),fmt(a*0.9),fmt(a+5)];
+   ds=[...new Set(ds.filter(d=>d!==q.ans))];let k=3;while(ds.length<3)ds.push(fmt(a+k++));q.opts=[q.ans,...ds.slice(0,3)].sort(()=>r()-0.5);
+  }
+  BANK.push(q);
+ }
+});
+
+// ---- Rendering ----
+function renderAll(){
+ document.getElementById('tabF').innerHTML=t('公式','Formulas');
+ document.getElementById('tabQ').innerHTML=t('題庫','Question Bank');
+ document.getElementById('tabA').innerHTML=t('管理員','Admin');
+ document.getElementById('logoutBtn').innerHTML=t('登出','Logout');
+ document.getElementById('fTitle').innerHTML=t('公式（中一至中二）','Formulas (S1–S2)');
+ document.getElementById('qTitle').innerHTML=t('題庫練習','Question Bank Practice');
+ document.getElementById('qTotal').innerHTML=t(`題目總量：${BANK.length} 題（9 範疇 × 50 題）；每次練習隨機 10 題。`,`Total questions: ${BANK.length} (9 categories × 50); 10 random questions per practice.`);
+ document.getElementById('qCatLabel').innerHTML=t('範疇：','Category: ');
+ document.getElementById('startBtn').innerHTML=t('開始練習','Start');
+ document.getElementById('aTitle').innerHTML=t(`管理員：全部題目與答案（${BANK.length} 題）`,`Admin: All Questions & Answers (${BANK.length})`);
+ const qc=document.getElementById('qCat'); const cur=qc.value;
+ qc.innerHTML=`<option value="-1">${LANG==='en'?'All categories':'全部範疇'}</option>`+CATS.map((c,i)=>`<option value="${i}">${LANG==='en'?c[1]:c[0]}</option>`).join('');
+ qc.value=cur||'-1';
+ renderFormulas(); renderAdmin();
+}
+function catBtns(el,cur,fn){
+ el.innerHTML=CATS.map((c,i)=>`<button class="${i===cur?'active':''}" onclick="${fn}(${i})">${t(c[0],c[1])}</button>`).join('');
+}
+function setFCat(i){FCAT=i;renderFormulas()}
+function setACat(i){ACAT=i;renderAdmin()}
+function renderFormulas(){
+ catBtns(document.getElementById('fCats'),FCAT,'setFCat');
+ document.getElementById('fGrid').innerHTML=F.filter(f=>f[0]===FCAT).map(f=>`
+  <div class="card"><h3>${t(f[1],f[2])}</h3>${svg(f[8])}
+  <div class="formula">${f[3]}</div>
+  <div class="sym">${t('符號：'+f[4],'Symbols: '+f[5])}</div>
+  <div class="ex">${t('例：'+f[6],'Example: '+f[7])}</div></div>`).join('');
+}
+function startQuiz(){
+ const cat=parseInt(document.getElementById('qCat').value);
+ let pool=cat<0?[...BANK]:BANK.filter(q=>q.cat===cat);
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ QUIZ=pool.slice(0,10);
+ document.getElementById('quiz').innerHTML=QUIZ.map((q,i)=>`
+  <div class="q"><b>${i+1}.</b> <span class="small">[${t(CATS[q.cat][0],CATS[q.cat][1])}]</span><br>${t(q.zh,q.en)}${svg(q.diagram)}
+  ${q.mcq?q.opts.map(o=>`<label class="opt"><input type="radio" name="q${i}" value="${o}"> ${o}</label>`).join('')
+         :`<br><input type="text" id="q${i}" placeholder="${LANG==='en'?'Your answer':'你的答案'}">`}
+  <div id="ans${i}"></div></div>`).join('')
+  +`<button class="primary" onclick="submitQuiz()">${t('提交答案','Submit')}</button> <span id="score"></span>`;
+}
+function submitQuiz(){
+ let score=0;
+ QUIZ.forEach((q,i)=>{
+  let v='';
+  if(q.mcq){const el=document.querySelector(`input[name=q${i}]:checked`);v=el?el.value:''}
+  else v=document.getElementById('q'+i).value.trim();
+  const ok=v!==''&&Math.abs(parseFloat(v)-parseFloat(q.ans))<0.011;
+  if(ok)score++;
+  document.getElementById('ans'+i).innerHTML=`<div class="ans ${ok?'':'wrong'}">${ok?t('正確','Correct'):t('不正確','Incorrect')}。${t('答案：'+q.ans,'Answer: '+q.ans)}<br>${t(q.szh,q.sen)}</div>`;
+ });
+ document.getElementById('score').innerHTML=t(`得分：${score} / 10`,`Score: ${score} / 10`);
+}
+function renderAdmin(){
+ if(ROLE!=='admin')return;
+ catBtns(document.getElementById('aCats'),ACAT,'setACat');
+ document.getElementById('adminList').innerHTML=BANK.filter(q=>q.cat===ACAT).map(q=>`
+  <div class="q"><b>#${q.id}</b> ${t(q.zh,q.en)}${svg(q.diagram)}
+  <div class="ans">${t('答案：'+q.ans,'Answer: '+q.ans)}<br>${t(q.szh,q.sen)}</div></div>`).join('');
+}
+
+</script>
+</body>
+</html>
