@@ -38,11 +38,11 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
 .lcd{background:#cfd8c3;border:3px solid #111;border-radius:8px;padding:8px 12px 10px;color:#111;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
 #calcInd{display:flex;gap:14px;font-size:12px;font-weight:700;min-height:16px;color:#555}
 #calcInd .indOn{color:#b8860b}#calcInd .indOnA{color:#c0392b}
-.calcDisplay{width:100%;font-size:26px;padding:4px 2px;border:none;background:transparent;text-align:right;font-variant-numeric:tabular-nums;font-family:"Courier New",monospace}
-.calcDisplay:focus{outline:none}
+.calcDisplay{width:100%;min-height:38px;box-sizing:border-box;font-size:26px;padding:4px 2px;border:none;background:transparent;text-align:right;font-variant-numeric:tabular-nums;font-family:"Courier New",monospace;white-space:nowrap;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.calcCursor{display:inline-block;width:2px;height:1em;background:#111;vertical-align:-.12em;margin:0 1px;animation:calcBlink 1.1s steps(1) infinite}@keyframes calcBlink{50%{opacity:0}}
 .calcResult{min-height:34px;text-align:right;font-size:26px;font-weight:800;font-family:"Courier New",monospace;word-break:break-all}
 .calcGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:14px}
-.calcKey{position:relative;border:1px solid #111;background:linear-gradient(#5a6066,#3c4147);color:#fff;border-radius:8px;padding:16px 2px 9px;font-size:15px;font-weight:700;box-shadow:0 3px 0 #111}
+.calcKey{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;position:relative;border:1px solid #111;background:linear-gradient(#5a6066,#3c4147);color:#fff;border-radius:8px;padding:16px 2px 9px;font-size:15px;font-weight:700;box-shadow:0 3px 0 #111}
 .calcKey:active{transform:translateY(2px);box-shadow:0 1px 0 #111}
 .calcKey .shiftLab{position:absolute;top:2px;left:4px;font-size:9px;color:#f5c542;font-weight:700}
 .calcKey .alphaLab{position:absolute;top:2px;right:4px;font-size:9px;color:#ff7b72;font-weight:700}
@@ -177,7 +177,7 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
       <div class="calcSub">SUPER-FX PLUS · H.K.E.A.A. APPROVED</div>
       <div class="lcd">
         <div id="calcInd"></div>
-        <input class="calcDisplay" id="calcDisplay" type="text" inputmode="decimal" autocomplete="off" aria-label="Calculator display">
+        <div class="calcDisplay" id="calcDisplay" role="textbox" aria-readonly="true" aria-label="Calculator display"></div>
         <div class="calcResult" id="calcResult"></div>
       </div>
       <div class="calcGrid" id="calcGrid"></div>
@@ -1049,7 +1049,7 @@ function timerTestAlert(){
 }
 
 // ---- Rendering ----
-const VERSION='v3.4', VDATE='2026-12-20'; // 每次更新遞增 version
+const VERSION='v3.5', VDATE='2026-12-20'; // 每次更新遞增 version
 function renderAll(){
  document.getElementById('langSel').value=LANG;
  document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。<br>聯絡電郵：<a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">免責聲明：本網站內容（包括公式、圖表、題目、答案及數據）僅供學習及參考之用，並不保證其準確性、完整性或適用於任何特定用途；圖表未必按比例繪製，數據及答案可能存在錯誤或遺漏。使用者應自行核實內容，並以學校課程、教科書及公開考試官方資料為準。本網站不就因使用或依賴本內容而引致的任何損失或損害承擔責任。</div>`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.<br>Contact email: <a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">Disclaimer: The content of this website (including formulas, diagrams, questions, answers and data) is provided for learning and reference purposes only, with no guarantee of accuracy, completeness or fitness for any particular purpose. Diagrams may not be drawn to scale, and data and answers may contain errors or omissions. Users should verify the content independently and rely on their school curriculum, textbooks and official public examination materials. This website accepts no liability for any loss or damage arising from the use of, or reliance on, this content.</div>`);
@@ -1388,6 +1388,7 @@ function submitDaily(){
 // ---- Scientific calculator (fx-50FH II style) ----
 let CALC_ANS=0, CALC_SHIFT=false, CALC_ALPHA=false, CALC_HYP=false, CALC_MODE='COMP';
 let CALC_ENG=false, CALC_FRAC=false, CALC_PENDING=null, CALC_LAST=null, CALC_PANEL=null;
+let CALC_EXPR='', CALC_CURSOR=0;
 const CALC_VARS={A:0,B:0,C:0,D:0,E:0,F:0,X:0,Y:0,M:0};
 // [label, action, shiftLabel, shiftAction, alphaLabel, alphaAction, class]
 const CALC_KEYS=[
@@ -1404,22 +1405,38 @@ const CALC_KEYS=[
 function calcEl(id){return document.getElementById(id)}
 function renderCalculator(){
  const grid=calcEl('calcGrid'); if(!grid)return;
- grid.innerHTML=CALC_KEYS.map((k,i)=>`<button class="calcKey ${k[6]||''}" onclick="calcKey(${i})">${k[2]?`<span class="shiftLab">${k[2]}</span>`:''}${k[4]?`<span class="alphaLab">${k[4]}</span>`:''}<span class="keyLab">${k[0]}</span></button>`).join('');
- const d=calcEl('calcDisplay');
- if(d&&!d.dataset.bound){d.dataset.bound='1';d.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calcEquals()}})}
- calcIndicators(); renderCalcPanel();
+ grid.innerHTML=CALC_KEYS.map((k,i)=>`<button type="button" tabindex="-1" class="calcKey ${k[6]||''}" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="calcKey(${i})">${k[2]?`<span class="shiftLab">${k[2]}</span>`:''}${k[4]?`<span class="alphaLab">${k[4]}</span>`:''}<span class="keyLab">${k[0]}</span></button>`).join('');
+ if(!renderCalculator.bound){renderCalculator.bound=true;document.addEventListener('keydown',e=>{
+  const sec=calcEl('secC'); if(!sec||sec.classList.contains('hidden'))return;
+  if(/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;
+  if(e.key==='Enter'){e.preventDefault();calcEquals()}
+  else if(e.key==='Backspace'){e.preventDefault();calcPress('back')}
+  else if(e.key==='ArrowLeft'){e.preventDefault();calcPress('left')}
+  else if(e.key==='ArrowRight'){e.preventDefault();calcPress('right')}
+  else if(e.key==='Escape'){e.preventDefault();calcPress('clear')}
+  else if(!e.ctrlKey&&!e.metaKey&&/^[0-9.+\-*/()^,%!]$/.test(e.key)){e.preventDefault();calcInsert(e.key)}
+  else if(e.key==='='){e.preventDefault();calcEquals()}
+ })}
+ calcRenderDisplay(); calcIndicators(); renderCalcPanel();
+}
+function calcRenderDisplay(){
+ const d=calcEl('calcDisplay'); if(!d)return;
+ CALC_CURSOR=Math.max(0,Math.min(CALC_EXPR.length,CALC_CURSOR));
+ const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ d.innerHTML=esc(CALC_EXPR.slice(0,CALC_CURSOR))+'<span class="calcCursor"></span>'+esc(CALC_EXPR.slice(CALC_CURSOR));
+ d.setAttribute('aria-label','Calculator display: '+(CALC_EXPR||'0'));
 }
 function calcIndicators(){
  const el=calcEl('calcInd'); if(!el)return;
  el.innerHTML=`<span class="${CALC_SHIFT?'indOn':''}">SHIFT</span><span class="${CALC_ALPHA?'indOnA':''}">ALPHA</span><span>${CALC_DEG?'DEG':'RAD'}</span><span>${CALC_MODE}</span><span>${CALC_ENG?'ENG':''}</span><span>${CALC_HYP?'hyp':''}</span>`;
 }
 function calcInsert(text){
- const d=calcEl('calcDisplay'); if(!d)return;
- const a=d.selectionStart??d.value.length, b=d.selectionEnd??d.value.length;
- d.value=d.value.slice(0,a)+text+d.value.slice(b);
- const p=a+text.length; d.focus(); try{d.setSelectionRange(p,p)}catch(e){}
+ CALC_EXPR=CALC_EXPR.slice(0,CALC_CURSOR)+text+CALC_EXPR.slice(CALC_CURSOR);
+ CALC_CURSOR+=text.length;
+ calcRenderDisplay();
 }
 function calcKey(i){
+ if(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))document.activeElement.blur();
  const k=CALC_KEYS[i]; let action=k[1];
  if(CALC_SHIFT&&k[3])action=k[3];
  else if(CALC_ALPHA&&k[5])action=k[5];
@@ -1428,15 +1445,15 @@ function calcKey(i){
  calcPress(action); calcIndicators();
 }
 function calcPress(v){
- const d=calcEl('calcDisplay'), out=calcEl('calcResult'); if(!d)return;
+ const out=calcEl('calcResult'); if(!out)return;
  const ins={inv:'^-1',sq:'^2',pow:'^',frac:'/',sqrt:'sqrt(',cbrt:'cbrt(',root:'root(',log:'log(',pow10:'10^(',ln:'ln(',powE:'e^(',sin:CALC_HYP?'sinh(':'sin(',cos:CALC_HYP?'cosh(':'cos(',tan:CALC_HYP?'tanh(':'tan(',asin:'asin(',acos:'acos(',atan:'atan(',ncr:'nCr(',npr:'nPr(',ran:'Ran#',ranint:'RanInt(1,6)',pol:'Pol(',rec:'Rec(',ee:'×10^'};
  if(v==='shift'){CALC_SHIFT=!CALC_SHIFT;CALC_ALPHA=false;return}
  if(v==='alpha'){CALC_ALPHA=!CALC_ALPHA;CALC_SHIFT=false;return}
  if(v==='hyp'){CALC_HYP=!CALC_HYP;return}
  if(v==='mode'){const modes=['COMP','CMPLX','BASE','SD','REG','PRGM'];CALC_MODE=modes[(modes.indexOf(CALC_MODE)+1)%modes.length];CALC_PANEL=null;renderCalcPanel();return}
- if(v==='on'||v==='clear'){d.value='';out.textContent='';CALC_LAST=null;return}
- if(v==='back'){const a=d.selectionStart??d.value.length;if(a>0){d.value=d.value.slice(0,a-1)+d.value.slice(a);d.focus();try{d.setSelectionRange(a-1,a-1)}catch(e){}}return}
- if(v==='left'||v==='right'){d.focus();const p=Math.max(0,Math.min(d.value.length,(d.selectionStart??d.value.length)+(v==='left'?-1:1)));try{d.setSelectionRange(p,p)}catch(e){}return}
+ if(v==='on'||v==='clear'){CALC_EXPR='';CALC_CURSOR=0;calcRenderDisplay();out.textContent='';CALC_LAST=null;return}
+ if(v==='back'){if(CALC_CURSOR>0){CALC_EXPR=CALC_EXPR.slice(0,CALC_CURSOR-1)+CALC_EXPR.slice(CALC_CURSOR);CALC_CURSOR--;calcRenderDisplay()}return}
+ if(v==='left'||v==='right'){CALC_CURSOR=Math.max(0,Math.min(CALC_EXPR.length,CALC_CURSOR+(v==='left'?-1:1)));calcRenderDisplay();return}
  if(v==='eq'){calcEquals();return}
  if(v==='prog'){CALC_MODE='PRGM';CALC_PANEL=null;renderCalcPanel();calcIndicators();return}
  if(v==='fmla'){CALC_PANEL='FMLA';renderCalcPanel();return}
@@ -1447,7 +1464,7 @@ function calcPress(v){
  if(v==='rcl'){CALC_PENDING='rcl';out.textContent='RCL → '+t('按 ALPHA 字母鍵','press an ALPHA letter');return}
  if(v==='eng'){CALC_ENG=!CALC_ENG;if(CALC_LAST!==null)out.textContent='= '+calcFormat(CALC_LAST);return}
  if(v==='sd'){CALC_FRAC=!CALC_FRAC;if(CALC_LAST!==null)out.textContent='= '+calcFormat(CALC_LAST);return}
- if(v==='dms'){if(CALC_LAST!==null&&d.value===''){out.textContent='= '+calcDMS(CALC_LAST)}else calcInsert('°');return}
+ if(v==='dms'){if(CALC_LAST!==null&&CALC_EXPR===''){out.textContent='= '+calcDMS(CALC_LAST)}else calcInsert('°');return}
  if(v==='fact'){calcInsert('!');return}
  if(v==='neg'){calcInsert('-');return}
  if(/^var[A-FXYM]$/.test(v)){
@@ -1464,8 +1481,7 @@ function calcShow(val){
  calcEl('calcResult').textContent='= '+calcFormat(val);
 }
 function calcEquals(){
- const d=calcEl('calcDisplay');
- try{const val=calcEval(d.value);if(!isFinite(val))throw new Error('range');calcShow(val)}
+ try{const val=calcEval(CALC_EXPR);if(!isFinite(val))throw new Error('range');calcShow(val)}
  catch(e){calcEl('calcResult').textContent=t('計算錯誤','Error')}
 }
 function calcSolveEquation(expr){
