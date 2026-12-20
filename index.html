@@ -529,7 +529,7 @@ const ST=[
 const BANK2=buildBank(ET,987654321,2);
 const BANK1=buildBank(ST,20261220,1);
 
-// ---- TSA (S3) adapted questions: 200 unique templates, each diagram drawn
+// ---- TSA-type questions: 200 unique templates, each diagram drawn
 // from its own parameters so no two figures are identical ----
 function tsaSvg(kind,a,b,c){
  const u=c*3; // per-question offset guarantees a distinct figure
@@ -842,7 +842,7 @@ function timerTestAlert(){
 }
 
 // ---- Rendering ----
-const VERSION='v3.0', VDATE='2026-12-20'; // 每次更新遞增 version
+const VERSION='v3.1', VDATE='2026-12-20'; // 每次更新遞增 version
 function renderAll(){
  document.getElementById('langSel').value=LANG;
  document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。<br>聯絡電郵：<a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">免責聲明：本網站內容（包括公式、圖表、題目、答案及數據）僅供學習及參考之用，並不保證其準確性、完整性或適用於任何特定用途；圖表未必按比例繪製，數據及答案可能存在錯誤或遺漏。使用者應自行核實內容，並以學校課程、教科書及公開考試官方資料為準。本網站不就因使用或依賴本內容而引致的任何損失或損害承擔責任。</div>`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.<br>Contact email: <a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">Disclaimer: The content of this website (including formulas, diagrams, questions, answers and data) is provided for learning and reference purposes only, with no guarantee of accuracy, completeness or fitness for any particular purpose. Diagrams may not be drawn to scale, and data and answers may contain errors or omissions. Users should verify the content independently and rely on their school curriculum, textbooks and official public examination materials. This website accepts no liability for any loss or damage arising from the use of, or reliance on, this content.</div>`);
@@ -855,9 +855,9 @@ function renderAll(){
  document.getElementById('logoutBtn').innerHTML=tb('登出','Logout');
  document.getElementById('fTitle').innerHTML=t('公式（中一至中二）','Formulas (S1–S2)');
  document.getElementById('qTitle').innerHTML=t('題庫練習','Question Bank Practice');
- document.getElementById('qTotal').innerHTML=t(`題目總量：3200 題（中一 ${BANK1.length} 題＋中二 ${BANK2.length} 題＋TSA 中三改編 ${BANK3.length} 題，全部困難／極難）；每次練習隨機 10 題。`,`Total: 3200 questions (S1 ${BANK1.length} + S2 ${BANK2.length} + TSA S3 adapted ${BANK3.length}, all hard / extremely hard); 10 random questions per practice.`);
+ document.getElementById('qTotal').innerHTML=t(`題目總量：3200 題（中一 ${BANK1.length} 題＋中二 ${BANK2.length} 題＋TSA 類型題目 ${BANK3.length} 題，全部困難／極難）；每次練習隨機 10 題。`,`Total: 3200 questions (S1 ${BANK1.length} + S2 ${BANK2.length} + TSA-type Questions ${BANK3.length}, all hard / extremely hard); 10 random questions per practice.`);
  document.getElementById('qFormLabel').innerHTML=t('年級：','Form: ');
- const qd=document.getElementById('qForm'); qd.options[0].text=LANG==='en'?'Secondary 1 (1500)':LANG==='zh'?'中一（1500題）':'中一 Secondary 1（1500題）'; qd.options[1].text=LANG==='en'?'Secondary 2 (1500)':LANG==='zh'?'中二（1500題）':'中二 Secondary 2（1500題）'; qd.options[2].text=LANG==='en'?'TSA S3 Adapted (200)':LANG==='zh'?'TSA 中三改編（200題）':'TSA 中三改編 TSA S3 Adapted（200題）';
+ const qd=document.getElementById('qForm'); qd.options[0].text=LANG==='en'?'Secondary 1 (1500)':LANG==='zh'?'中一（1500題）':'中一 Secondary 1（1500題）'; qd.options[1].text=LANG==='en'?'Secondary 2 (1500)':LANG==='zh'?'中二（1500題）':'中二 Secondary 2（1500題）'; qd.options[2].text=LANG==='en'?'TSA-type Questions (200)':LANG==='zh'?'TSA 類型題目（200題）':'TSA 類型題目 TSA-type Questions（200題）';
  document.getElementById('qCatLabel').innerHTML=t('範疇：','Category: ');
  document.getElementById('showAnswersLabel').innerHTML=t('答案步驟：','Answer steps: ');
  const sad=document.getElementById('showAnswers');
@@ -868,7 +868,7 @@ function renderAll(){
  document.getElementById('wTitle').innerHTML=t('錯題記錄','Wrong Question Records');
  document.getElementById('wNotice').innerHTML=t('登出後或網頁資料被清除後，記錄將會全部刪除，因為只能儲存在本地裝置。','After logging out or clearing website data, all records will be deleted because they can only be stored on this local device.');
  document.getElementById('clearWrongBtn').innerHTML=tb('清除全部錯題記錄','Clear all wrong-question records');
- document.getElementById('aTitle').innerHTML=t(`管理員：全部題目與答案（總量 3200 題：中一 ${BANK1.length}＋中二 ${BANK2.length}＋TSA 中三改編 ${BANK3.length}）`,`Admin: All Questions & Answers (Total 3200: S1 ${BANK1.length} + S2 ${BANK2.length} + TSA S3 adapted ${BANK3.length})`);
+ document.getElementById('aTitle').innerHTML=t(`管理員：全部題目與答案（總量 3200 題：中一 ${BANK1.length}＋中二 ${BANK2.length}＋TSA 類型題目 ${BANK3.length}）`,`Admin: All Questions & Answers (Total 3200: S1 ${BANK1.length} + S2 ${BANK2.length} + TSA-type Questions ${BANK3.length})`);
  const qc=document.getElementById('qCat'); const cur=qc.value;
  qc.innerHTML=`<option value="-1">${LANG==='en'?'All categories':LANG==='zh'?'全部範疇':'全部範疇 All categories'}</option>`+CATS.map((c,i)=>`<option value="${i}">${LANG==='en'?c[1]:LANG==='zh'?c[0]:c[0]+' '+c[1]}</option>`).join('');
  qc.value=cur||'-1';
@@ -932,7 +932,7 @@ function renderWrongQuestions(){
  listEl.innerHTML=list.map((q,i)=>{
   const when=new Date(q.time);
   const whenText=isNaN(when)?'':when.toLocaleString(LANG==='en'?'en-HK':'zh-HK');
-  const formText=q.form===3?t('TSA 中三改編','TSA S3 Adapted'):q.form===2?t('中二','Secondary 2'):t('中一','Secondary 1');
+  const formText=q.form===3?t('TSA 類型題目','TSA-type Questions'):q.form===2?t('中二','Secondary 2'):t('中一','Secondary 1');
   const cat=CATS[q.cat]||['',''];
   const catText=LANG==='zh'?cat[0]:LANG==='en'?cat[1]:cat[0]+' / '+cat[1];
   const rows=(q.parts||[]).map(p=>`<div>${escHtml(partLabel(p.label))}：${p.ok?t('正確','Correct'):t('不正確','Incorrect')}；${t('你的答案：','Your answer: ')}${escHtml(p.user)}；${t('正確答案：','Correct answer: ')}${escHtml(p.correct)}</div>`).join('');
@@ -1016,7 +1016,7 @@ function submitQuiz(){
 function setAForm(d){AFORM=d;renderAdmin()}
 function renderAdmin(){
  if(ROLE!=='admin')return;
- document.getElementById('aForms').innerHTML=[1,2,3].map(d=>`<button class="${d===AFORM?'active':''}" onclick="setAForm(${d})">${d===1?tb('中一','S1'):d===2?tb('中二','S2'):tb('TSA 中三改編','TSA S3')}</button>`).join('');
+ document.getElementById('aForms').innerHTML=[1,2,3].map(d=>`<button class="${d===AFORM?'active':''}" onclick="setAForm(${d})">${d===1?tb('中一','S1'):d===2?tb('中二','S2'):tb('TSA 類型題目','TSA-type Questions')}</button>`).join('');
  catBtns(document.getElementById('aCats'),ACAT,'setACat');
  document.getElementById('adminList').innerHTML=(AFORM===3?BANK3:AFORM===2?BANK2:BANK1).filter(q=>q.cat===ACAT).map(q=>`
   <div class="q"><b>#${q.id}</b> ${t(q.zh,q.en)}${qsvg(q.diagram)}
