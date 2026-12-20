@@ -30,6 +30,9 @@ select{font-size:16px;padding:8px;border-radius:8px}
 .small{color:#666}.hidden{display:none}.notice{background:#fff8e6;border:1px solid #e6cf8a;border-radius:10px;padding:12px 14px;line-height:1.7}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wrongMeta{color:#555}
 footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;padding:18px 20px;font-size:14px;line-height:1.7}footer a{color:#111}.disclaimer{max-width:820px;margin:10px auto 0;font-size:12.5px;color:#777;text-align:justify}
 .timerBox{max-width:560px;margin:24px auto;background:#fff;border:1px solid #ddd;border-radius:16px;padding:28px;text-align:center}.timerDisplay{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:18px 0}.timerBox input[type=number]{font-size:20px;width:110px;padding:10px;border:1px solid #999;border-radius:10px;text-align:center}.timerBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.timerPresets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.timerModes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}.timerModes button.on{background:#111;color:#fff}.timerMsg{font-size:22px;font-weight:800;color:#b00020;min-height:32px;margin-top:14px}@keyframes timerFlash{0%,100%{background:#fff}50%{background:#fbeaea}}.timerDone{animation:timerFlash 1s infinite;border-color:#b00020}
+.sheet{background:#fff;border:1px solid #ccc;border-radius:8px;padding:34px 38px;margin:18px auto;max-width:850px;line-height:1.7;color:#000}.sheetHead{text-align:center;border-bottom:2px solid #111;padding-bottom:14px;margin-bottom:16px}.sheetHead h2{margin:4px 0}.sheetMeta{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;margin:14px 0}.blankLine{display:inline-block;min-width:150px;border-bottom:1px solid #111;height:1.2em;vertical-align:bottom}.wsQ{padding:16px 0;border-bottom:1px solid #ddd;break-inside:avoid}.wsWork{margin:10px 0 4px 18px}.wsLine{height:34px;border-bottom:1px solid #bbb}.wsAnsPart{margin:8px 0}.wsAnswerPage{break-before:page}.wsAnswer{padding:12px 0;border-bottom:1px solid #ddd;break-inside:avoid}
+.calcBox{max-width:520px;margin:24px auto;background:#fff;border:1px solid #ddd;border-radius:16px;padding:22px}.calcDisplay{width:100%;font-size:28px;padding:14px;border:1px solid #999;border-radius:10px;text-align:right;font-variant-numeric:tabular-nums}.calcResult{min-height:34px;text-align:right;font-size:24px;font-weight:800;margin:8px 2px;word-break:break-all}.calcGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.calcGrid button{padding:13px 4px;border-radius:10px;font-size:17px}.calcGrid button.eq{background:#111;color:#fff}.recordGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.recordCard{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;text-align:center}.recordNum{font-size:34px;font-weight:800}
+@media print{@page{size:A4;margin:15mm}body{background:#fff}header,footer,#login,.noPrint{display:none!important}main{max-width:none;padding:0}main>section{display:none!important}#secP{display:block!important}.sheet{border:none;border-radius:0;padding:0;margin:0;max-width:none}.diagram svg{max-width:300px}.wsQ{break-inside:avoid}.wsAnswerPage{break-before:page}}
 @media(max-width:900px){header{position:static}}@media(max-width:640px){.grid{grid-template-columns:1fr}main{padding:12px}.q input[type=text]{width:min(200px,55vw)}}
 </style>
 </head>
@@ -58,6 +61,9 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
     <button id="tabQ" onclick="showTab('q')"></button>
     <button id="tabW" onclick="showTab('w')"></button>
     <button id="tabT" onclick="showTab('t')"></button>
+    <button id="tabP" onclick="showTab('p')"></button>
+    <button id="tabD" onclick="showTab('d')"></button>
+    <button id="tabC" onclick="showTab('c')"></button>
     <button id="tabA" class="hidden" onclick="showTab('a')"></button>
     <button onclick="logout()" id="logoutBtn"></button>
   </nav>
@@ -109,6 +115,41 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
       <p class="notice" id="timerTestMsg"></p>
     </div>
   </section>
+  <section id="secP" class="hidden">
+    <h2 id="pTitle" class="noPrint"></h2>
+    <p id="pHint" class="noPrint"></p>
+    <div class="controls noPrint">
+      <label id="pFormLabel" for="pForm"></label>
+      <select id="pForm"><option value="1"></option><option value="2"></option><option value="3"></option></select>
+      <label id="pCatLabel" for="pCat"></label>
+      <select id="pCat"></select>
+      <label id="pCountLabel" for="pCount"></label>
+      <select id="pCount"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option></select>
+      <label id="pAnswersLabel" for="pAnswers"></label>
+      <select id="pAnswers"><option value="hide" selected></option><option value="show"></option></select>
+      <button class="primary" id="genSheetBtn" onclick="generateWorksheet()"></button>
+      <button id="printSheetBtn" onclick="printWorksheet()"></button>
+    </div>
+    <div id="worksheetPreview"></div>
+  </section>
+  <section id="secD" class="hidden">
+    <h2 id="dTitle"></h2>
+    <p class="notice" id="dNotice"></p>
+    <div id="dailyBox"></div>
+    <h2 id="recordTitle"></h2>
+    <p class="notice" id="recordNotice"></p>
+    <div id="recordBox"></div>
+    <button id="clearRecordBtn" onclick="clearLearningRecords()"></button>
+  </section>
+  <section id="secC" class="hidden">
+    <h2 id="cTitle"></h2>
+    <div class="calcBox">
+      <input class="calcDisplay" id="calcDisplay" type="text" inputmode="decimal" autocomplete="off" aria-label="Calculator display">
+      <div class="calcResult" id="calcResult"></div>
+      <div class="calcGrid" id="calcGrid"></div>
+      <p class="small" id="calcHint"></p>
+    </div>
+  </section>
   <section id="secA" class="hidden">
     <h2 id="aTitle"></h2>
     <div class="cats" id="aForms"></div>
@@ -124,7 +165,9 @@ const LOGO=`<svg width="44" height="44" viewBox="0 0 100 100"><polygon points="5
 document.getElementById('logo').innerHTML=LOGO;
 document.getElementById('loginLogo').innerHTML=LOGO.replace('44','72').replace('44','72');
 let LANG='zh', ROLE=null, FCAT=0, ACAT=0, AFORM=1, QUIZ=[], QUIZ_DONE=false, QUIZ_SCORE=null, SHOW_ANSWERS=false;
+let WORKSHEET=[], WS_META=null, DAILY_VALUES=null, CALC_DEG=true;
 const WRONG_KEY='apMathematicsWrongQuestionsV1';
+const LEARN_KEY='apMathematicsLearningRecordsV1';
 const CATS=[
  ['數與運算','Number & Operations'],['代數','Algebra'],['方程與不等式','Equations & Inequalities'],
  ['幾何與角','Geometry & Angles'],['量度','Measurement'],['三角學','Trigonometry'],
@@ -140,15 +183,17 @@ function login(){
  if(ROLE==='admin')document.getElementById('tabA').classList.remove('hidden');
  renderAll();
 }
-function logout(){const msg=LANG==='en'?'Are you sure you want to log out? All wrong-question records will be deleted.':LANG==='zh'?'是否確認登出？登出後錯題記錄將會全部刪除。':'是否確認登出？登出後錯題記錄將會全部刪除。\nAre you sure you want to log out? All wrong-question records will be deleted.';if(!confirm(msg))return;try{localStorage.removeItem(WRONG_KEY)}catch(e){} location.reload()}
+function logout(){const msg=LANG==='en'?'Are you sure you want to log out? All wrong-question and learning records will be deleted.':LANG==='zh'?'是否確認登出？登出後錯題及學習記錄將會全部刪除。':'是否確認登出？登出後錯題及學習記錄將會全部刪除。\nAre you sure you want to log out? All wrong-question records will be deleted.';if(!confirm(msg))return;try{localStorage.removeItem(WRONG_KEY);localStorage.removeItem(LEARN_KEY)}catch(e){} location.reload()}
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 function setLang(l){LANG=l;document.body.className=l==='both'?'both':'';renderAll()}
 function showTab(x){
- ['f','q','w','t','a'].forEach(k=>{
+ ['f','q','w','t','p','d','c','a'].forEach(k=>{
   document.getElementById('sec'+k.toUpperCase()).classList.toggle('hidden',k!==x);
   document.getElementById('tab'+k.toUpperCase()).classList.toggle('active',k===x);
  });
  if(x==='w')renderWrongQuestions();
+ if(x==='d'){renderDaily();renderLearningRecords()}
+ if(x==='p')renderWorksheet();
 }
 // ---- Diagrams (inline SVG) ----
 function svg(k){
@@ -969,7 +1014,7 @@ function timerTestAlert(){
 }
 
 // ---- Rendering ----
-const VERSION='v3.2', VDATE='2026-12-20'; // 每次更新遞增 version
+const VERSION='v3.3', VDATE='2026-12-20'; // 每次更新遞增 version
 function renderAll(){
  document.getElementById('langSel').value=LANG;
  document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。<br>聯絡電郵：<a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">免責聲明：本網站內容（包括公式、圖表、題目、答案及數據）僅供學習及參考之用，並不保證其準確性、完整性或適用於任何特定用途；圖表未必按比例繪製，數據及答案可能存在錯誤或遺漏。使用者應自行核實內容，並以學校課程、教科書及公開考試官方資料為準。本網站不就因使用或依賴本內容而引致的任何損失或損害承擔責任。</div>`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.<br>Contact email: <a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">Disclaimer: The content of this website (including formulas, diagrams, questions, answers and data) is provided for learning and reference purposes only, with no guarantee of accuracy, completeness or fitness for any particular purpose. Diagrams may not be drawn to scale, and data and answers may contain errors or omissions. Users should verify the content independently and rely on their school curriculum, textbooks and official public examination materials. This website accepts no liability for any loss or damage arising from the use of, or reliance on, this content.</div>`);
@@ -999,6 +1044,30 @@ function renderAll(){
  const qc=document.getElementById('qCat'); const cur=qc.value;
  qc.innerHTML=`<option value="-1">${LANG==='en'?'All categories':LANG==='zh'?'全部範疇':'全部範疇 All categories'}</option>`+CATS.map((c,i)=>`<option value="${i}">${LANG==='en'?c[1]:LANG==='zh'?c[0]:c[0]+' '+c[1]}</option>`).join('');
  qc.value=cur||'-1';
+ document.getElementById('tabP').innerHTML=tb('工作紙','Worksheet');
+ document.getElementById('tabD').innerHTML=tb('每日一題','Daily Question');
+ document.getElementById('tabC').innerHTML=tb('計算機','Calculator');
+ document.getElementById('pTitle').innerHTML=t('工作紙列印和匯出','Worksheet Printing & Export');
+ document.getElementById('pHint').innerHTML=t('選擇年級、範疇和題數生成工作紙；列印時可在列印對話框選擇儲存為 PDF。','Choose a form, category and number of questions to generate a worksheet. In the print dialog, choose Save as PDF to export.');
+ document.getElementById('pFormLabel').innerHTML=t('年級：','Form: ');
+ const pd=document.getElementById('pForm'); pd.options[0].text=LANG==='en'?'Secondary 1':LANG==='zh'?'中一':'中一 Secondary 1'; pd.options[1].text=LANG==='en'?'Secondary 2':LANG==='zh'?'中二':'中二 Secondary 2'; pd.options[2].text=LANG==='en'?'TSA-type Questions':LANG==='zh'?'TSA 類型題目':'TSA 類型題目 TSA-type Questions';
+ document.getElementById('pCatLabel').innerHTML=t('範疇：','Category: ');
+ const pc=document.getElementById('pCat'); const pcur=pc.value;
+ pc.innerHTML=`<option value="-1">${LANG==='en'?'All categories':LANG==='zh'?'全部範疇':'全部範疇 All categories'}</option>`+CATS.map((c,i)=>`<option value="${i}">${LANG==='en'?c[1]:LANG==='zh'?c[0]:c[0]+' '+c[1]}</option>`).join('');
+ pc.value=pcur||'-1';
+ document.getElementById('pCountLabel').innerHTML=t('題數：','Questions: ');
+ document.getElementById('pAnswersLabel').innerHTML=t('答案頁：','Answer page: ');
+ const pa=document.getElementById('pAnswers'); pa.options[0].text=LANG==='en'?'Do not include':LANG==='zh'?'不附答案':'不附答案 No answers'; pa.options[1].text=LANG==='en'?'Include answers':LANG==='zh'?'附答案頁':'附答案頁 Include answers';
+ document.getElementById('genSheetBtn').innerHTML=tb('生成工作紙','Generate');
+ document.getElementById('printSheetBtn').innerHTML=tb('列印／匯出 PDF','Print / Export PDF');
+ document.getElementById('dTitle').innerHTML=t('每日一題','Daily Question');
+ document.getElementById('dNotice').innerHTML=t('每日按日期固定一題，同一天重新開啟仍是同一題。學習記錄只儲存在本地裝置；登出後或網頁資料被清除後，記錄將會全部刪除。','One fixed question is set by date each day. Learning records are stored only on this local device and will all be deleted after logging out or clearing website data.');
+ document.getElementById('recordTitle').innerHTML=t('學習記錄','Learning Records');
+ document.getElementById('recordNotice').innerHTML=t('學習記錄只儲存在本地裝置；登出後或網頁資料被清除後，記錄將會全部刪除。','Learning records are stored only on this local device and will all be deleted after logging out or clearing website data.');
+ document.getElementById('clearRecordBtn').innerHTML=tb('清除全部學習記錄','Clear all learning records');
+ document.getElementById('cTitle').innerHTML=t('科學計算機','Scientific Calculator');
+ document.getElementById('calcHint').innerHTML=t('三角函數按 DEG／RAD 模式計算；log 為常用對數，ln 為自然對數。','Trigonometric functions follow the DEG/RAD mode; log is base 10 and ln is natural log.');
+ renderCalculator(); renderWorksheet(); renderDaily(); renderLearningRecords();
  renderFormulas(); renderAdmin(); renderWrongQuestions(); if(QUIZ.length)renderQuiz(collectQuizValues());
 }
 function catBtns(el,cur,fn){
@@ -1138,6 +1207,7 @@ function submitQuiz(){
  QUIZ.forEach((q,i)=>q.parts.forEach((p,j)=>{document.getElementById(`q${i}p${j}`).disabled=true}));
  document.getElementById('submitBtn').disabled=true;
  recordWrongQuestions(values);
+ recordPractice(score,total);
  showQuizAnswers(score,total,values);
 }
 function setAForm(d){AFORM=d;renderAdmin()}
@@ -1148,6 +1218,232 @@ function renderAdmin(){
  document.getElementById('adminList').innerHTML=(AFORM===3?BANK3:AFORM===2?BANK2:BANK1).filter(q=>q.cat===ACAT).map(q=>`
   <div class="q"><b>#${q.id}</b> ${t(q.zh,q.en)}${qsvg(q.diagram)}
   <div class="ans">${q.parts.map(p=>partLabel(p[0])+'：'+p[1]).join('；')}<br>${t(q.szh,q.sen)}</div></div>`).join('');
+}
+
+// ---- Worksheet printing / export ----
+function sampleQuestions(src,cat,count){
+ let pool=cat<0?[...src]:src.filter(q=>q.cat===cat);
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ const groups=new Map();
+ pool.forEach(q=>{if(!groups.has(q.tpl))groups.set(q.tpl,[]);groups.get(q.tpl).push(q)});
+ const keys=[...groups.keys()];
+ for(let i=keys.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[keys[i],keys[j]]=[keys[j],keys[i]]}
+ const out=[];
+ for(let round=0;out.length<Math.min(count,pool.length);round++){
+  for(const k of keys){if(groups.get(k)[round])out.push(groups.get(k)[round]);if(out.length>=count)break}
+ }
+ return out;
+}
+function formName(f){return f===3?t('TSA 類型題目','TSA-type Questions'):f===2?t('中二','Secondary 2'):t('中一','Secondary 1')}
+function generateWorksheet(){
+ const form=parseInt(document.getElementById('pForm').value);
+ const cat=parseInt(document.getElementById('pCat').value);
+ const count=parseInt(document.getElementById('pCount').value);
+ const withAnswers=document.getElementById('pAnswers').value==='show';
+ const src=form===3?BANK3:form===2?BANK2:BANK1;
+ WORKSHEET=sampleQuestions(src,cat,count);
+ WS_META={form,cat,count:WORKSHEET.length,withAnswers,date:new Date().toLocaleDateString(LANG==='en'?'en-HK':'zh-HK')};
+ const rec=loadLearningRecords(); rec.worksheets=(rec.worksheets||0)+1; saveLearningRecords(rec);
+ renderWorksheet(); renderLearningRecords();
+ document.getElementById('worksheetPreview').scrollIntoView({block:'start'});
+}
+function renderWorksheet(){
+ const box=document.getElementById('worksheetPreview'); if(!box)return;
+ if(!WORKSHEET.length){box.innerHTML=`<div class="q noPrint">${t('尚未生成工作紙。請選擇年級、範疇和題數，然後按「生成工作紙」。','No worksheet yet. Choose a form, category and number of questions, then select Generate.')}</div>`;return}
+ const catText=WS_META.cat<0?t('全部範疇','All categories'):(LANG==='zh'?CATS[WS_META.cat][0]:LANG==='en'?CATS[WS_META.cat][1]:CATS[WS_META.cat][0]+' / '+CATS[WS_META.cat][1]);
+ const qs=WORKSHEET.map((q,i)=>`<div class="wsQ"><b>${i+1}.</b> <span class="small">[${LANG==='zh'?CATS[q.cat][0]:LANG==='en'?CATS[q.cat][1]:CATS[q.cat][0]+' / '+CATS[q.cat][1]}]</span><br>${t(q.zh,q.en)}${qsvg(q.diagram)}${q.parts.map(p=>`<div class="wsWork"><b>${partLabel(p[0])}</b><div class="wsLine"></div><div class="wsLine"></div></div>`).join('')}</div>`).join('');
+ const ans=WS_META.withAnswers?`<div class="wsAnswerPage"><div class="sheetHead"><h2>${t('答案頁','Answer Page')}</h2><div>AP Mathematics</div></div>${WORKSHEET.map((q,i)=>`<div class="wsAnswer"><b>${i+1}.</b> ${q.parts.map(p=>partLabel(p[0])+'：'+escHtml(p[1])).join('；')}<br>${t('答案步驟：','Worked steps: ')}${t(q.szh,q.sen)}</div>`).join('')}</div>`:'';
+ box.innerHTML=`<div class="sheet"><div class="sheetHead"><div>${LOGO}</div><h2>AP Mathematics ${t('工作紙','Worksheet')}</h2><div>${formName(WS_META.form)} · ${catText} · ${WS_META.count} ${t('題','questions')}</div></div>
+ <div class="sheetMeta"><span>${t('姓名：','Name: ')}<span class="blankLine"></span></span><span>${t('班別：','Class: ')}<span class="blankLine" style="min-width:90px"></span></span><span>${t('日期：','Date: ')}<span class="blankLine" style="min-width:110px"></span></span></div>
+ <p>${t('請在每題下方作答空間寫出計算步驟和答案。','Write your working and answers in the space below each question.')}</p>${qs}${ans}
+ <p class="small" style="text-align:center">© 2026 AP Mathematics · ${VERSION}</p></div>`;
+}
+function printWorksheet(){
+ if(!WORKSHEET.length)generateWorksheet();
+ else{WS_META.withAnswers=document.getElementById('pAnswers').value==='show';renderWorksheet()}
+ setTimeout(()=>window.print(),50);
+}
+
+// ---- Learning records (local only) ----
+function loadLearningRecords(){
+ try{const d=JSON.parse(localStorage.getItem(LEARN_KEY)||'{}');return {practice:Array.isArray(d.practice)?d.practice:[],daily:d.daily&&typeof d.daily==='object'?d.daily:{},worksheets:d.worksheets||0}}catch(e){return{practice:[],daily:{},worksheets:0}}
+}
+function saveLearningRecords(rec){try{localStorage.setItem(LEARN_KEY,JSON.stringify(rec))}catch(e){}}
+function recordPractice(score,total){
+ const rec=loadLearningRecords();
+ rec.practice.unshift({time:new Date().toISOString(),form:parseInt(document.getElementById('qForm').value),cat:parseInt(document.getElementById('qCat').value),score,total});
+ rec.practice=rec.practice.slice(0,200); saveLearningRecords(rec); renderLearningRecords();
+}
+function dateKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dailyStreak(rec){
+ let streak=0; const d=new Date();
+ if(!rec.daily[dateKey(d)])d.setDate(d.getDate()-1);
+ while(rec.daily[dateKey(d)]){streak++;d.setDate(d.getDate()-1)}
+ return streak;
+}
+function renderLearningRecords(){
+ const box=document.getElementById('recordBox'); if(!box)return;
+ const rec=loadLearningRecords();
+ const pScore=rec.practice.reduce((a,x)=>a+x.score,0), pTotal=rec.practice.reduce((a,x)=>a+x.total,0);
+ const dailyDone=Object.keys(rec.daily).length;
+ const recent=rec.practice.slice(0,5).map(x=>{
+  const when=new Date(x.time).toLocaleString(LANG==='en'?'en-HK':'zh-HK');
+  const cat=x.cat<0?t('全部範疇','All categories'):(LANG==='zh'?CATS[x.cat][0]:LANG==='en'?CATS[x.cat][1]:CATS[x.cat][0]+' / '+CATS[x.cat][1]);
+  return `<div>${escHtml(when)} · ${formName(x.form)} · ${cat} · ${x.score}/${x.total}</div>`;
+ }).join('');
+ box.innerHTML=`<div class="recordGrid">
+  <div class="recordCard"><div class="recordNum">${dailyStreak(rec)}</div><div>${t('每日一題連續日數','Daily-question streak (days)')}</div></div>
+  <div class="recordCard"><div class="recordNum">${dailyDone}</div><div>${t('已完成每日一題','Daily questions completed')}</div></div>
+  <div class="recordCard"><div class="recordNum">${rec.practice.length}</div><div>${t('練習次數','Practice sessions')}</div></div>
+  <div class="recordCard"><div class="recordNum">${pTotal?Math.round(pScore/pTotal*100)+'%':'—'}</div><div>${t('練習總正確率','Overall practice accuracy')}</div></div>
+  <div class="recordCard"><div class="recordNum">${rec.worksheets||0}</div><div>${t('已生成工作紙','Worksheets generated')}</div></div>
+ </div>${recent?`<div class="q"><b>${t('最近練習','Recent practice')}</b>${recent}</div>`:''}`;
+ const btn=document.getElementById('clearRecordBtn'); if(btn)btn.disabled=!(rec.practice.length||dailyDone||rec.worksheets);
+}
+function clearLearningRecords(){
+ const msg=LANG==='en'?'Clear all learning records on this device?':LANG==='zh'?'是否清除此裝置上的全部學習記錄？':'是否清除此裝置上的全部學習記錄？\nClear all learning records on this device?';
+ if(!confirm(msg))return;
+ try{localStorage.removeItem(LEARN_KEY)}catch(e){}
+ DAILY_VALUES=null; renderDaily(); renderLearningRecords();
+}
+
+// ---- Daily question (fixed by date) ----
+function dailyQuestion(){
+ const key=dateKey(); let h=2166136261;
+ for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}
+ return {key,q:ALLBANK[Math.abs(h)%ALLBANK.length]};
+}
+function renderDaily(){
+ const box=document.getElementById('dailyBox'); if(!box)return;
+ const {key,q}=dailyQuestion();
+ const rec=loadLearningRecords(); const done=rec.daily[key];
+ let values=done?done.values:(DAILY_VALUES&&DAILY_VALUES.key===key?DAILY_VALUES.values:q.parts.map(()=>''));
+ if(!done){const typed=q.parts.map((p,j)=>{const el=document.getElementById('dailyP'+j);return el?el.value:''});if(typed.some(v=>v))values=typed}
+ const cat=LANG==='zh'?CATS[q.cat][0]:LANG==='en'?CATS[q.cat][1]:CATS[q.cat][0]+' / '+CATS[q.cat][1];
+ let result='';
+ if(done){
+  const rows=q.parts.map((p,j)=>{
+   const v=String(values[j]||'').trim(); const num=parseAnswer(v), tol=p[2]!==undefined?p[2]:0.011;
+   const ok=v!==''&&isFinite(num)&&Math.abs(num-parseFloat(p[1]))<=tol;
+   return `<div>${partLabel(p[0])}：${ok?t('正確','Correct'):t('不正確','Incorrect')}。${t('答案：'+p[1],'Answer: '+p[1])}</div>`;
+  }).join('');
+  result=`<div class="ans">${rows}${t('答案步驟：','Worked steps: ')}${t(q.szh,q.sen)}<br><b>${t('今日得分：','Today’s score: ')}${done.score} / ${done.total}</b></div>`;
+ }
+ box.innerHTML=`<div class="q"><b>${key}</b> <span class="small">[${formName(q.form)} · ${cat}]</span><br>${t(q.zh,q.en)}${qsvg(q.diagram)}
+ ${q.parts.map((p,j)=>`<div class="part"><label for="dailyP${j}">${partLabel(p[0])}：</label><input type="text" inputmode="decimal" id="dailyP${j}" value="${escHtml(values[j]||'')}" ${done?'disabled':''}></div>`).join('')}
+ <div id="dailyWarn" class="warn" role="alert"></div>
+ ${done?result:`<button class="primary" onclick="submitDaily()">${tb('提交今日答案','Submit Today’s Answer')}</button>`}</div>`;
+}
+function submitDaily(){
+ const {key,q}=dailyQuestion();
+ const values=q.parts.map((p,j)=>document.getElementById('dailyP'+j).value);
+ DAILY_VALUES={key,values};
+ const blank=values.findIndex(v=>!v.trim());
+ if(blank>=0){
+  document.getElementById('dailyWarn').innerHTML=t('尚有部分未填寫，請完成全部答案後才提交。','Some parts are blank. Please complete all answers before submitting.');
+  document.getElementById('dailyP'+blank).focus(); return;
+ }
+ let score=0;
+ q.parts.forEach((p,j)=>{const num=parseAnswer(values[j]),tol=p[2]!==undefined?p[2]:0.011;if(isFinite(num)&&Math.abs(num-parseFloat(p[1]))<=tol)score++});
+ const rec=loadLearningRecords();
+ rec.daily[key]={time:new Date().toISOString(),qid:q.id,score,total:q.parts.length,values};
+ saveLearningRecords(rec); renderDaily(); renderLearningRecords();
+}
+
+// ---- Scientific calculator ----
+const CALC_BUTTONS=[
+ ['DEG','mode'],['(', '('],[')',')'],['C','clear'],['⌫','back'],
+ ['sin','sin('],['cos','cos('],['tan','tan('],['π','π'],['e','e'],
+ ['sin⁻¹','asin('],['cos⁻¹','acos('],['tan⁻¹','atan('],['x²','^2'],['xʸ','^'],
+ ['log','log('],['ln','ln('],['√','sqrt('],['|x|','abs('],['x!','!'],
+ ['7','7'],['8','8'],['9','9'],['÷','/'],['%','%'],
+ ['4','4'],['5','5'],['6','6'],['×','*'],['−','-'],
+ ['1','1'],['2','2'],['3','3'],['+','+'],['=','eq'],
+ ['0','0'],['.','.'],['Ans','Ans'],['EE','*10^'],['+/-','neg']
+];
+let CALC_ANS=0;
+function renderCalculator(){
+ const grid=document.getElementById('calcGrid'); if(!grid)return;
+ grid.innerHTML=CALC_BUTTONS.map(b=>`<button class="${b[1]==='eq'?'eq':''}" onclick="calcPress('${b[1]}')">${b[0]==='DEG'?(CALC_DEG?'DEG':'RAD'):b[0]}</button>`).join('');
+ const d=document.getElementById('calcDisplay');
+ if(d&&!d.dataset.bound){d.dataset.bound='1';d.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calcEquals()}})}
+}
+function calcPress(v){
+ const d=document.getElementById('calcDisplay');
+ if(v==='clear'){d.value='';document.getElementById('calcResult').textContent='';return}
+ if(v==='back'){d.value=d.value.slice(0,-1);return}
+ if(v==='mode'){CALC_DEG=!CALC_DEG;renderCalculator();return}
+ if(v==='eq'){calcEquals();return}
+ if(v==='neg'){d.value=d.value?'-('+d.value+')':'-';return}
+ d.value+=v; d.focus();
+}
+function calcEquals(){
+ const d=document.getElementById('calcDisplay'), out=document.getElementById('calcResult');
+ try{
+  const val=calcEval(d.value);
+  if(!isFinite(val))throw new Error('range');
+  CALC_ANS=val;
+  out.textContent='= '+(Math.abs(val)<1e-12?'0':String(Math.round(val*1e10)/1e10));
+ }catch(e){out.textContent=t('計算錯誤','Error')}
+}
+function calcEval(expr){
+ const s=String(expr).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/\s+/g,'');
+ if(!s)throw new Error('empty');
+ const toks=[]; let i=0;
+ while(i<s.length){
+  const c=s[i];
+  if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const n=parseFloat(s.slice(i,j));if(!isFinite(n))throw new Error('num');toks.push({t:'n',v:n});i=j;continue}
+  if(/[A-Za-z]/.test(c)){let j=i;while(j<s.length&&/[A-Za-z]/.test(s[j]))j++;toks.push({t:'id',v:s.slice(i,j)});i=j;continue}
+  if('+-*/^()%!'.includes(c)){toks.push({t:c});i++;continue}
+  throw new Error('char');
+ }
+ let pos=0; const peek=()=>toks[pos], next=()=>toks[pos++];
+ const angle=x=>CALC_DEG?x*Math.PI/180:x, unangle=x=>CALC_DEG?x*180/Math.PI:x;
+ function parseExpr(){let v=parseTerm();while(peek()&&(peek().t==='+'||peek().t==='-')){const op=next().t;const r=parseTerm();v=op==='+'?v+r:v-r}return v}
+ function parseTerm(){
+  let v=parseFactor();
+  while(peek()){
+   if(peek().t==='*'||peek().t==='/'){const op=next().t;const r=parseFactor();v=op==='*'?v*r:v/r}
+   else if(peek().t==='n'||peek().t==='id'||peek().t==='('){v*=parseFactor()} // implicit multiplication
+   else break;
+  }
+  return v;
+ }
+ function parseFactor(){
+  if(peek()&&peek().t==='-'){next();return -parseFactor()}
+  if(peek()&&peek().t==='+'){next();return parseFactor()}
+  let v=parsePostfix();
+  if(peek()&&peek().t==='^'){next();v=Math.pow(v,parseFactor())}
+  return v;
+ }
+ function parsePostfix(){
+  let v=parsePrimary();
+  while(peek()&&(peek().t==='!'||peek().t==='%')){
+   const op=next().t;
+   if(op==='%')v/=100;
+   else{const n=Math.round(v);if(v<0||Math.abs(v-n)>1e-9)throw new Error('fact');let f=1;for(let k=2;k<=n;k++)f*=k;v=f}
+  }
+  return v;
+ }
+ function parsePrimary(){
+  const tk=next(); if(!tk)throw new Error('end');
+  if(tk.t==='n')return tk.v;
+  if(tk.t==='('){const v=parseExpr();if(!peek()||peek().t!==')')throw new Error('paren');next();return v}
+  if(tk.t==='id'){
+   if(tk.v==='pi')return Math.PI;
+   if(tk.v==='e')return Math.E;
+   if(tk.v==='Ans')return CALC_ANS;
+   const fns={sin:x=>Math.sin(angle(x)),cos:x=>Math.cos(angle(x)),tan:x=>Math.tan(angle(x)),asin:x=>unangle(Math.asin(x)),acos:x=>unangle(Math.acos(x)),atan:x=>unangle(Math.atan(x)),log:x=>Math.log10(x),ln:x=>Math.log(x),sqrt:x=>Math.sqrt(x),abs:x=>Math.abs(x)};
+   if(!fns[tk.v])throw new Error('fn');
+   if(!peek()||peek().t!=='(')throw new Error('fnparen');
+   next();const arg=parseExpr();if(!peek()||peek().t!==')')throw new Error('paren');next();
+   return fns[tk.v](arg);
+  }
+  throw new Error('primary');
+ }
+ const val=parseExpr();
+ if(pos!==toks.length)throw new Error('trailing');
+ return val;
 }
 
 </script>
