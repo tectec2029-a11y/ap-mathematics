@@ -532,7 +532,7 @@ const ALLBANK=[...BANK1,...BANK2];
 
 
 // ---- Exam Timer ----
-let TIMER={total:30*60,remain:30*60,running:false,endAt:0,interval:null,done:false,mode:(function(){try{return localStorage.getItem('apTimerMode')||'alarm'}catch(e){return 'alarm'}})()};
+let TIMER={total:30*60,remain:30*60,running:false,endAt:0,interval:null,done:false,mode:(function(){try{return localStorage.getItem('apTimerMode')==='silent'?'silent':'alarm'}catch(e){return 'alarm'}})()};
 function timerFmt(sec){sec=Math.max(0,Math.ceil(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;const mm=String(m).padStart(2,'0'),ss=String(s).padStart(2,'0');return h>0?h+':'+mm+':'+ss:mm+':'+ss}
 function renderTimerLabels(){
  const el=id=>document.getElementById(id); if(!el('tTitle'))return;
@@ -541,8 +541,8 @@ function renderTimerLabels(){
  el('timerPresets').innerHTML=[15,30,45,60,90].map(m=>`<button onclick="timerPreset(${m})">${m}${LANG==='en'?' min':' 分鐘'}</button>`).join('');
  el('timerStartBtn').innerHTML=TIMER.running?tb('暫停','Pause'):tb('開始','Start');
  el('timerResetBtn').innerHTML=tb('重置','Reset');
- el('timerTestBtn').innerHTML=tb('測試聲音／震動','Test Sound / Vibration');
- el('timerModes').innerHTML=[['silent','靜音模式','Silent'],['vibrate','震動模式','Vibrate'],['alarm','正常響鬧模式','Alarm']].map(m=>`<button class="${TIMER.mode===m[0]?'on':''}" onclick="timerSetMode('${m[0]}')" aria-pressed="${TIMER.mode===m[0]}">${tb(m[1],m[2])}</button>`).join('');
+ el('timerTestBtn').innerHTML=tb('測試聲音','Test Sound');
+ el('timerModes').innerHTML=[['silent','靜音模式','Silent'],['alarm','正常響鬧模式','Alarm']].map(m=>`<button class="${TIMER.mode===m[0]?'on':''}" onclick="timerSetMode('${m[0]}')" aria-pressed="${TIMER.mode===m[0]}">${tb(m[1],m[2])}</button>`).join('');
  el('timerMsg').innerHTML=TIMER.done?t('時間到！請停筆。','Time is up! Please stop writing.'):'';
  timerDraw();
 }
@@ -564,7 +564,7 @@ function timerTick(){
  timerDraw();
  if(TIMER.remain<=0){TIMER.running=false;TIMER.done=true;clearInterval(TIMER.interval);TIMER.interval=null;timerAlert();renderTimerLabels()}
 }
-function timerReset(){try{if(navigator.vibrate)navigator.vibrate(0)}catch(e){} clearInterval(TIMER.interval);TIMER.interval=null;TIMER.running=false;TIMER.done=false;timerSetFromInput();renderTimerLabels()}
+function timerReset(){clearInterval(TIMER.interval);TIMER.interval=null;TIMER.running=false;TIMER.done=false;timerSetFromInput();renderTimerLabels()}
 let TIMER_AUDIO=null;
 function timerUnlockAudio(){
  try{
@@ -598,34 +598,25 @@ function timerBeepSeq(count){
   return true;
  }catch(e){return false}
 }
-function timerVibrate(){
- try{
-  if(!navigator.vibrate)return false;
-  return navigator.vibrate([500,200,500,200,500,200,900,300,500,200,900]);
- }catch(e){return false}
-}
 function timerSetMode(m){TIMER.mode=m;try{localStorage.setItem('apTimerMode',m)}catch(e){} if(m!=='silent')timerUnlockAudio(); renderTimerLabels()}
 function timerAlert(){
- if(TIMER.mode==='silent')return; // 畫面閃爍及訊息仍顯示
- if(TIMER.mode==='vibrate'){timerVibrate();return}
- timerBeepSeq(6);timerVibrate(); // 正常響鬧：聲音＋震動
+ if(TIMER.mode==='silent')return; // 靜音：只顯示訊息及畫面閃爍
+ timerBeepSeq(6); // 正常響鬧：聲音＋畫面閃爍
 }
 function timerTestAlert(){
+ const el=document.getElementById('timerTestMsg');
  if(TIMER.mode==='silent'){
-  const el0=document.getElementById('timerTestMsg');
-  if(el0)el0.innerHTML=t('現時為靜音模式：時間到只會顯示訊息和畫面閃爍，沒有聲音和震動。如需聲音或震動，請先選擇震動模式或正常響鬧模式。','Silent mode is selected: when time is up there will only be an on-screen message and flashing, with no sound or vibration. Choose Vibrate or Alarm mode first if you want sound or vibration.');
+  if(el)el.innerHTML=t('現時為靜音模式：時間到只會顯示訊息和畫面閃爍，沒有聲音。如需聲音，請先選擇正常響鬧模式。','Silent mode is selected: when time is up there will only be an on-screen message and flashing, with no sound. Choose Alarm mode first if you want sound.');
   return;
  }
- const audioOk=TIMER.mode==='alarm'?timerBeepSeq(3):false;
- const vibOk=timerVibrate();
- const el=document.getElementById('timerTestMsg');
+ const audioOk=timerBeepSeq(3);
  if(el)el.innerHTML=t(
-   '測試中：'+(TIMER.mode==='vibrate'?'震動模式不會播放聲音。':(audioOk?'已播放提示音（請確認裝置沒有靜音、音量已開啟）。':'此瀏覽器不支援提示音。'))+(vibOk?'已發出震動。':'此裝置／瀏覽器不支援震動（例如 iPhone Safari），時間到時仍會有畫面閃爍提示'+(TIMER.mode==='alarm'?'和聲音':'')+'。'),
-   'Testing: '+(TIMER.mode==='vibrate'?'Vibrate mode plays no sound. ':(audioOk?'Alert sound played (check the device is not muted and volume is on). ':'Alert sound is not supported in this browser. '))+(vibOk?'Vibration sent.':'Vibration is not supported on this device/browser (e.g. iPhone Safari); the flashing on-screen alert will still be used.'));
+   '測試中：'+(audioOk?'已播放提示音（請確認裝置沒有靜音、音量已開啟）。時間到時亦會有畫面閃爍提示。':'此瀏覽器不支援提示音，時間到時仍會有畫面閃爍提示。'),
+   'Testing: '+(audioOk?'Alert sound played (check the device is not muted and volume is on). The screen will also flash when time is up.':'Alert sound is not supported in this browser; the flashing on-screen alert will still be used.'));
 }
 
 // ---- Rendering ----
-const VERSION='v2.8', VDATE='2026-12-20'; // 每次更新遞增 version
+const VERSION='v2.9', VDATE='2026-12-20'; // 每次更新遞增 version
 function renderAll(){
  document.getElementById('langSel').value=LANG;
  document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。<br>聯絡電郵：<a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">免責聲明：本網站內容（包括公式、圖表、題目、答案及數據）僅供學習及參考之用，並不保證其準確性、完整性或適用於任何特定用途；圖表未必按比例繪製，數據及答案可能存在錯誤或遺漏。使用者應自行核實內容，並以學校課程、教科書及公開考試官方資料為準。本網站不就因使用或依賴本內容而引致的任何損失或損害承擔責任。</div>`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.<br>Contact email: <a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">Disclaimer: The content of this website (including formulas, diagrams, questions, answers and data) is provided for learning and reference purposes only, with no guarantee of accuracy, completeness or fitness for any particular purpose. Diagrams may not be drawn to scale, and data and answers may contain errors or omissions. Users should verify the content independently and rely on their school curriculum, textbooks and official public examination materials. This website accepts no liability for any loss or damage arising from the use of, or reliance on, this content.</div>`);
