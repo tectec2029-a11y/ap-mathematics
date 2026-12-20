@@ -31,7 +31,36 @@ select{font-size:16px;padding:8px;border-radius:8px}
 footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;padding:18px 20px;font-size:14px;line-height:1.7}footer a{color:#111}.disclaimer{max-width:820px;margin:10px auto 0;font-size:12.5px;color:#777;text-align:justify}
 .timerBox{max-width:560px;margin:24px auto;background:#fff;border:1px solid #ddd;border-radius:16px;padding:28px;text-align:center}.timerDisplay{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:18px 0}.timerBox input[type=number]{font-size:20px;width:110px;padding:10px;border:1px solid #999;border-radius:10px;text-align:center}.timerBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.timerPresets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.timerModes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}.timerModes button.on{background:#111;color:#fff}.timerMsg{font-size:22px;font-weight:800;color:#b00020;min-height:32px;margin-top:14px}@keyframes timerFlash{0%,100%{background:#fff}50%{background:#fbeaea}}.timerDone{animation:timerFlash 1s infinite;border-color:#b00020}
 .sheet{background:#fff;border:1px solid #ccc;border-radius:8px;padding:34px 38px;margin:18px auto;max-width:850px;line-height:1.7;color:#000}.sheetHead{text-align:center;border-bottom:2px solid #111;padding-bottom:14px;margin-bottom:16px}.sheetHead h2{margin:4px 0}.sheetMeta{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;margin:14px 0}.blankLine{display:inline-block;min-width:150px;border-bottom:1px solid #111;height:1.2em;vertical-align:bottom}.wsQ{padding:16px 0;border-bottom:1px solid #ddd;break-inside:avoid}.wsWork{margin:10px 0 4px 18px}.wsLine{height:34px;border-bottom:1px solid #bbb}.wsAnsPart{margin:8px 0}.wsAnswerPage{break-before:page}.wsAnswer{padding:12px 0;border-bottom:1px solid #ddd;break-inside:avoid}
-.calcBox{max-width:520px;margin:24px auto;background:#fff;border:1px solid #ddd;border-radius:16px;padding:22px}.calcDisplay{width:100%;font-size:28px;padding:14px;border:1px solid #999;border-radius:10px;text-align:right;font-variant-numeric:tabular-nums}.calcResult{min-height:34px;text-align:right;font-size:24px;font-weight:800;margin:8px 2px;word-break:break-all}.calcGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.calcGrid button{padding:13px 4px;border-radius:10px;font-size:17px}.calcGrid button.eq{background:#111;color:#fff}.recordGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.recordCard{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;text-align:center}.recordNum{font-size:34px;font-weight:800}
+.calcBox{max-width:460px;margin:24px auto;background:linear-gradient(160deg,#3a3f44,#22262a);border:1px solid #111;border-radius:22px;padding:20px 18px 24px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.calcBrand{display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:1px;margin-bottom:4px}
+.calcBrand .model{font-style:italic;font-size:20px}.calcBrand .solar{width:90px;height:22px;border-radius:4px;background:repeating-linear-gradient(90deg,#4a2c1a 0 16px,#2c1a0e 16px 18px);border:1px solid #111}
+.calcSub{font-size:11px;color:#cfd4d8;letter-spacing:2px;margin-bottom:12px}
+.lcd{background:#cfd8c3;border:3px solid #111;border-radius:8px;padding:8px 12px 10px;color:#111;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
+#calcInd{display:flex;gap:14px;font-size:12px;font-weight:700;min-height:16px;color:#555}
+#calcInd .indOn{color:#b8860b}#calcInd .indOnA{color:#c0392b}
+.calcDisplay{width:100%;font-size:26px;padding:4px 2px;border:none;background:transparent;text-align:right;font-variant-numeric:tabular-nums;font-family:"Courier New",monospace}
+.calcDisplay:focus{outline:none}
+.calcResult{min-height:34px;text-align:right;font-size:26px;font-weight:800;font-family:"Courier New",monospace;word-break:break-all}
+.calcGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:14px}
+.calcKey{position:relative;border:1px solid #111;background:linear-gradient(#5a6066,#3c4147);color:#fff;border-radius:8px;padding:16px 2px 9px;font-size:15px;font-weight:700;box-shadow:0 3px 0 #111}
+.calcKey:active{transform:translateY(2px);box-shadow:0 1px 0 #111}
+.calcKey .shiftLab{position:absolute;top:2px;left:4px;font-size:9px;color:#f5c542;font-weight:700}
+.calcKey .alphaLab{position:absolute;top:2px;right:4px;font-size:9px;color:#ff7b72;font-weight:700}
+.calcKey.numKey{background:linear-gradient(#f2f2f2,#cfcfcf);color:#111;font-size:19px}
+.calcKey.opKey{background:linear-gradient(#6b7178,#4a4f55)}
+.calcKey.eqKey{background:linear-gradient(#f5c542,#d9a514);color:#111}
+.calcKey.delKey{background:linear-gradient(#e08a7a,#c65a45);color:#fff}
+.calcKey.shiftKey{color:#f5c542}.calcKey.alphaKey{color:#ff7b72}
+.calcKey.smallKey{font-size:12px}
+#calcPanel{margin-top:16px;background:#fff;color:#111;border-radius:12px;padding:14px;line-height:1.7}
+#calcPanel:empty{display:none}
+#calcPanel input,#calcPanel textarea,#calcPanel select{font-size:15px;padding:6px;border:1px solid #999;border-radius:6px;margin:2px}
+#calcPanel button{padding:6px 12px;margin:2px}
+.calcPanelOut{margin-top:10px;font-weight:700;font-size:17px;line-height:1.7;word-break:break-word}
+.constGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.constGrid button{font-size:13px;text-align:left}
+.calcBox .small{color:#cfd4d8}
+.recordGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.recordCard{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;text-align:center}.recordNum{font-size:34px;font-weight:800}
 @media print{@page{size:A4;margin:15mm}body{background:#fff}header,footer,#login,.noPrint{display:none!important}main{max-width:none;padding:0}main>section{display:none!important}#secP{display:block!important}.sheet{border:none;border-radius:0;padding:0;margin:0;max-width:none}.diagram svg{max-width:300px}.wsQ{break-inside:avoid}.wsAnswerPage{break-before:page}}
 @media(max-width:900px){header{position:static}}@media(max-width:640px){.grid{grid-template-columns:1fr}main{padding:12px}.q input[type=text]{width:min(200px,55vw)}}
 </style>
@@ -144,9 +173,15 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
   <section id="secC" class="hidden">
     <h2 id="cTitle"></h2>
     <div class="calcBox">
-      <input class="calcDisplay" id="calcDisplay" type="text" inputmode="decimal" autocomplete="off" aria-label="Calculator display">
-      <div class="calcResult" id="calcResult"></div>
+      <div class="calcBrand"><span>CASIO</span><span class="solar"></span><span class="model">fx-50FH II</span></div>
+      <div class="calcSub">SUPER-FX PLUS · H.K.E.A.A. APPROVED</div>
+      <div class="lcd">
+        <div id="calcInd"></div>
+        <input class="calcDisplay" id="calcDisplay" type="text" inputmode="decimal" autocomplete="off" aria-label="Calculator display">
+        <div class="calcResult" id="calcResult"></div>
+      </div>
       <div class="calcGrid" id="calcGrid"></div>
+      <div id="calcPanel"></div>
       <p class="small" id="calcHint"></p>
     </div>
   </section>
@@ -1014,7 +1049,7 @@ function timerTestAlert(){
 }
 
 // ---- Rendering ----
-const VERSION='v3.3', VDATE='2026-12-20'; // 每次更新遞增 version
+const VERSION='v3.4', VDATE='2026-12-20'; // 每次更新遞增 version
 function renderAll(){
  document.getElementById('langSel').value=LANG;
  document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。<br>聯絡電郵：<a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">免責聲明：本網站內容（包括公式、圖表、題目、答案及數據）僅供學習及參考之用，並不保證其準確性、完整性或適用於任何特定用途；圖表未必按比例繪製，數據及答案可能存在錯誤或遺漏。使用者應自行核實內容，並以學校課程、教科書及公開考試官方資料為準。本網站不就因使用或依賴本內容而引致的任何損失或損害承擔責任。</div>`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.<br>Contact email: <a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><div class="disclaimer">Disclaimer: The content of this website (including formulas, diagrams, questions, answers and data) is provided for learning and reference purposes only, with no guarantee of accuracy, completeness or fitness for any particular purpose. Diagrams may not be drawn to scale, and data and answers may contain errors or omissions. Users should verify the content independently and rely on their school curriculum, textbooks and official public examination materials. This website accepts no liability for any loss or damage arising from the use of, or reliance on, this content.</div>`);
@@ -1065,8 +1100,8 @@ function renderAll(){
  document.getElementById('recordTitle').innerHTML=t('學習記錄','Learning Records');
  document.getElementById('recordNotice').innerHTML=t('學習記錄只儲存在本地裝置；登出後或網頁資料被清除後，記錄將會全部刪除。','Learning records are stored only on this local device and will all be deleted after logging out or clearing website data.');
  document.getElementById('clearRecordBtn').innerHTML=tb('清除全部學習記錄','Clear all learning records');
- document.getElementById('cTitle').innerHTML=t('科學計算機','Scientific Calculator');
- document.getElementById('calcHint').innerHTML=t('三角函數按 DEG／RAD 模式計算；log 為常用對數，ln 為自然對數。','Trigonometric functions follow the DEG/RAD mode; log is base 10 and ln is natural log.');
+ document.getElementById('cTitle').innerHTML=t('科學計算機（fx-50FH II）','Scientific Calculator (fx-50FH II)');
+ document.getElementById('calcHint').innerHTML=t('按 fx-50FH II 佈局：MODE 切換 COMP／CMPLX／BASE／SD／REG／PRGM，Prog 程式、FMLA 內置公式、CONST 科學常數；SHIFT／ALPHA 副功能，S⇔D 分數小數互換，ENG 工程記數。','fx-50FH II layout: MODE switches COMP/CMPLX/BASE/SD/REG/PRGM; Prog programs, FMLA built-in formulas, CONST scientific constants; SHIFT/ALPHA secondary functions, S⇔D fraction/decimal, ENG engineering notation.');
  renderCalculator(); renderWorksheet(); renderDaily(); renderLearningRecords();
  renderFormulas(); renderAdmin(); renderWrongQuestions(); if(QUIZ.length)renderQuiz(collectQuizValues());
 }
@@ -1350,61 +1385,166 @@ function submitDaily(){
  saveLearningRecords(rec); renderDaily(); renderLearningRecords();
 }
 
-// ---- Scientific calculator ----
-const CALC_BUTTONS=[
- ['DEG','mode'],['(', '('],[')',')'],['C','clear'],['⌫','back'],
- ['sin','sin('],['cos','cos('],['tan','tan('],['π','π'],['e','e'],
- ['sin⁻¹','asin('],['cos⁻¹','acos('],['tan⁻¹','atan('],['x²','^2'],['xʸ','^'],
- ['log','log('],['ln','ln('],['√','sqrt('],['|x|','abs('],['x!','!'],
- ['7','7'],['8','8'],['9','9'],['÷','/'],['%','%'],
- ['4','4'],['5','5'],['6','6'],['×','*'],['−','-'],
- ['1','1'],['2','2'],['3','3'],['+','+'],['=','eq'],
- ['0','0'],['.','.'],['Ans','Ans'],['EE','*10^'],['+/-','neg']
+// ---- Scientific calculator (fx-50FH II style) ----
+let CALC_ANS=0, CALC_SHIFT=false, CALC_ALPHA=false, CALC_HYP=false, CALC_MODE='COMP';
+let CALC_ENG=false, CALC_FRAC=false, CALC_PENDING=null, CALC_LAST=null, CALC_PANEL=null;
+const CALC_VARS={A:0,B:0,C:0,D:0,E:0,F:0,X:0,Y:0,M:0};
+// [label, action, shiftLabel, shiftAction, alphaLabel, alphaAction, class]
+const CALC_KEYS=[
+ ['SHIFT','shift','','','','','shiftKey'],['ALPHA','alpha','','','','','alphaKey'],['◀','left','','','','','smallKey'],['▶','right','','','','','smallKey'],['MODE','mode','','','','','smallKey'],['ON','on','','','','','smallKey'],
+ ['Prog','prog','','','','','fnKey'],['FMLA','fmla','','','','','fnKey'],['CONST','const','','','','','fnKey'],['x⁻¹','inv','x!','fact','A','varA','fnKey'],['x²','sq','','','','','fnKey'],['xʸ','pow','ʸ√x','root','','','fnKey'],
+ ['□/□','frac','','','B','varB','fnKey'],['√','sqrt','∛','cbrt','','','fnKey'],['log','log','10ˣ','pow10','','','fnKey'],['ln','ln','eˣ','powE','C','varC','fnKey'],['(−)','neg','','','','','fnKey'],['°′″','dms','','','','','fnKey'],
+ ['hyp','hyp','','','','','fnKey'],['sin','sin','sin⁻¹','asin','D','varD','fnKey'],['cos','cos','cos⁻¹','acos','E','varE','fnKey'],['tan','tan','tan⁻¹','atan','F','varF','fnKey'],['ENG','eng','','','','','fnKey'],['S⇔D','sd','','','','','fnKey'],
+ ['RCL','rcl','','','','','fnKey'],['STO','sto','','','','','fnKey'],['X','varX','','','X','varX','fnKey'],['(','(','','', 'Y','varY','fnKey'],[')',' )'.trim(),'','','','','fnKey'],[',',',','','','','','fnKey'],
+ ['7','7','','','','','numKey'],['8','8','','','','','numKey'],['9','9','','','','','numKey'],['DEL','back','','','','','delKey'],['AC','clear','','','','','delKey'],['Ran#','ran','RanInt','ranint','','','fnKey'],
+ ['4','4','','','','','numKey'],['5','5','','','','','numKey'],['6','6','','','','','numKey'],['×','*','nCr','ncr','','','opKey'],['÷','/','nPr','npr','','','opKey'],['M+','mplus','M−','mminus','','','opKey'],
+ ['1','1','','','','','numKey'],['2','2','','','','','numKey'],['3','3','','','','','numKey'],['+','+','Pol','pol','','','opKey'],['−','-','Rec','rec','','','opKey'],['π','π','','','','','opKey'],
+ ['0','0','','','','','numKey'],['.','.','','','','','numKey'],['×10ˣ','ee','','','','','opKey'],['Ans','Ans','','','M','varM','opKey'],['e','e','','','','','opKey'],['EXE','eq','','','','','eqKey']
 ];
-let CALC_ANS=0;
+function calcEl(id){return document.getElementById(id)}
 function renderCalculator(){
- const grid=document.getElementById('calcGrid'); if(!grid)return;
- grid.innerHTML=CALC_BUTTONS.map(b=>`<button class="${b[1]==='eq'?'eq':''}" onclick="calcPress('${b[1]}')">${b[0]==='DEG'?(CALC_DEG?'DEG':'RAD'):b[0]}</button>`).join('');
- const d=document.getElementById('calcDisplay');
+ const grid=calcEl('calcGrid'); if(!grid)return;
+ grid.innerHTML=CALC_KEYS.map((k,i)=>`<button class="calcKey ${k[6]||''}" onclick="calcKey(${i})">${k[2]?`<span class="shiftLab">${k[2]}</span>`:''}${k[4]?`<span class="alphaLab">${k[4]}</span>`:''}<span class="keyLab">${k[0]}</span></button>`).join('');
+ const d=calcEl('calcDisplay');
  if(d&&!d.dataset.bound){d.dataset.bound='1';d.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calcEquals()}})}
+ calcIndicators(); renderCalcPanel();
+}
+function calcIndicators(){
+ const el=calcEl('calcInd'); if(!el)return;
+ el.innerHTML=`<span class="${CALC_SHIFT?'indOn':''}">SHIFT</span><span class="${CALC_ALPHA?'indOnA':''}">ALPHA</span><span>${CALC_DEG?'DEG':'RAD'}</span><span>${CALC_MODE}</span><span>${CALC_ENG?'ENG':''}</span><span>${CALC_HYP?'hyp':''}</span>`;
+}
+function calcInsert(text){
+ const d=calcEl('calcDisplay'); if(!d)return;
+ const a=d.selectionStart??d.value.length, b=d.selectionEnd??d.value.length;
+ d.value=d.value.slice(0,a)+text+d.value.slice(b);
+ const p=a+text.length; d.focus(); try{d.setSelectionRange(p,p)}catch(e){}
+}
+function calcKey(i){
+ const k=CALC_KEYS[i]; let action=k[1];
+ if(CALC_SHIFT&&k[3])action=k[3];
+ else if(CALC_ALPHA&&k[5])action=k[5];
+ if(action!=='shift')CALC_SHIFT=false;
+ if(action!=='alpha')CALC_ALPHA=false;
+ calcPress(action); calcIndicators();
 }
 function calcPress(v){
- const d=document.getElementById('calcDisplay');
- if(v==='clear'){d.value='';document.getElementById('calcResult').textContent='';return}
- if(v==='back'){d.value=d.value.slice(0,-1);return}
- if(v==='mode'){CALC_DEG=!CALC_DEG;renderCalculator();return}
+ const d=calcEl('calcDisplay'), out=calcEl('calcResult'); if(!d)return;
+ const ins={inv:'^-1',sq:'^2',pow:'^',frac:'/',sqrt:'sqrt(',cbrt:'cbrt(',root:'root(',log:'log(',pow10:'10^(',ln:'ln(',powE:'e^(',sin:CALC_HYP?'sinh(':'sin(',cos:CALC_HYP?'cosh(':'cos(',tan:CALC_HYP?'tanh(':'tan(',asin:'asin(',acos:'acos(',atan:'atan(',ncr:'nCr(',npr:'nPr(',ran:'Ran#',ranint:'RanInt(1,6)',pol:'Pol(',rec:'Rec(',ee:'×10^'};
+ if(v==='shift'){CALC_SHIFT=!CALC_SHIFT;CALC_ALPHA=false;return}
+ if(v==='alpha'){CALC_ALPHA=!CALC_ALPHA;CALC_SHIFT=false;return}
+ if(v==='hyp'){CALC_HYP=!CALC_HYP;return}
+ if(v==='mode'){const modes=['COMP','CMPLX','BASE','SD','REG','PRGM'];CALC_MODE=modes[(modes.indexOf(CALC_MODE)+1)%modes.length];CALC_PANEL=null;renderCalcPanel();return}
+ if(v==='on'||v==='clear'){d.value='';out.textContent='';CALC_LAST=null;return}
+ if(v==='back'){const a=d.selectionStart??d.value.length;if(a>0){d.value=d.value.slice(0,a-1)+d.value.slice(a);d.focus();try{d.setSelectionRange(a-1,a-1)}catch(e){}}return}
+ if(v==='left'||v==='right'){d.focus();const p=Math.max(0,Math.min(d.value.length,(d.selectionStart??d.value.length)+(v==='left'?-1:1)));try{d.setSelectionRange(p,p)}catch(e){}return}
  if(v==='eq'){calcEquals();return}
- if(v==='neg'){d.value=d.value?'-('+d.value+')':'-';return}
- d.value+=v; d.focus();
+ if(v==='prog'){CALC_MODE='PRGM';CALC_PANEL=null;renderCalcPanel();calcIndicators();return}
+ if(v==='fmla'){CALC_PANEL='FMLA';renderCalcPanel();return}
+ if(v==='const'){CALC_PANEL='CONST';renderCalcPanel();return}
+ if(v==='mplus'){CALC_VARS.M+=CALC_ANS;out.textContent='M = '+calcFormat(CALC_VARS.M);return}
+ if(v==='mminus'){CALC_VARS.M-=CALC_ANS;out.textContent='M = '+calcFormat(CALC_VARS.M);return}
+ if(v==='sto'){CALC_PENDING='sto';out.textContent='STO → '+t('按 ALPHA 字母鍵','press an ALPHA letter');return}
+ if(v==='rcl'){CALC_PENDING='rcl';out.textContent='RCL → '+t('按 ALPHA 字母鍵','press an ALPHA letter');return}
+ if(v==='eng'){CALC_ENG=!CALC_ENG;if(CALC_LAST!==null)out.textContent='= '+calcFormat(CALC_LAST);return}
+ if(v==='sd'){CALC_FRAC=!CALC_FRAC;if(CALC_LAST!==null)out.textContent='= '+calcFormat(CALC_LAST);return}
+ if(v==='dms'){if(CALC_LAST!==null&&d.value===''){out.textContent='= '+calcDMS(CALC_LAST)}else calcInsert('°');return}
+ if(v==='fact'){calcInsert('!');return}
+ if(v==='neg'){calcInsert('-');return}
+ if(/^var[A-FXYM]$/.test(v)){
+  const name=v.slice(3);
+  if(CALC_PENDING==='sto'){CALC_VARS[name]=CALC_ANS;CALC_PENDING=null;out.textContent=name+' = '+calcFormat(CALC_ANS);return}
+  if(CALC_PENDING==='rcl'){CALC_PENDING=null;calcInsert(String(CALC_VARS[name]));return}
+  calcInsert(name);return;
+ }
+ if(ins[v]!==undefined){calcInsert(ins[v]);if(['sin','cos','tan'].includes(v))CALC_HYP=false;return}
+ calcInsert(v);
+}
+function calcShow(val){
+ CALC_ANS=val; CALC_LAST=val;
+ calcEl('calcResult').textContent='= '+calcFormat(val);
 }
 function calcEquals(){
- const d=document.getElementById('calcDisplay'), out=document.getElementById('calcResult');
- try{
-  const val=calcEval(d.value);
-  if(!isFinite(val))throw new Error('range');
-  CALC_ANS=val;
-  out.textContent='= '+(Math.abs(val)<1e-12?'0':String(Math.round(val*1e10)/1e10));
- }catch(e){out.textContent=t('計算錯誤','Error')}
+ const d=calcEl('calcDisplay');
+ try{const val=calcEval(d.value);if(!isFinite(val))throw new Error('range');calcShow(val)}
+ catch(e){calcEl('calcResult').textContent=t('計算錯誤','Error')}
 }
-function calcEval(expr){
- const s=String(expr).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/\s+/g,'');
+function calcSolveEquation(expr){
+ const s=String(expr); let depth=0, eq=-1;
+ for(let i=0;i<s.length;i++){if(s[i]==='(')depth++;else if(s[i]===')')depth--;else if(s[i]==='='&&depth===0){eq=i;break}}
+ const lhs=eq>=0?s.slice(0,eq):s, rhs=eq>=0?s.slice(eq+1):'0';
+ const f=x=>{try{return calcEval(lhs,{X:x})-calcEval(rhs,{X:x})}catch(e){return NaN}};
+ const roots=[];
+ const add=r=>{if(isFinite(r)&&Math.abs(f(r))<1e-6&&!roots.some(q=>Math.abs(q-r)<1e-7))roots.push(r)};
+ let px=-100, pf=f(px);
+ for(let x=-99.5;x<=100.001;x+=0.5){
+  const fv=f(x);
+  if(isFinite(pf)&&isFinite(fv)){
+   if(Math.abs(fv)<1e-10)add(x);
+   else if(pf*fv<0){let a=px,b=x,fa=pf;for(let k=0;k<80;k++){const m=(a+b)/2,fm=f(m);if(fa*fm<=0)b=m;else{a=m;fa=fm}}add((a+b)/2)}
+  }
+  px=x;pf=fv;
+ }
+ // Newton from several starts (catches tangent roots)
+ [-10,-2,-1,0,1,2,10].forEach(x0=>{let x=x0;for(let k=0;k<50;k++){const fv=f(x),h=1e-6,dv=(f(x+h)-f(x-h))/(2*h);if(!isFinite(fv)||!isFinite(dv)||Math.abs(dv)<1e-12)break;const nx=x-fv/dv;if(Math.abs(nx-x)<1e-12){x=nx;break}x=nx}add(x)});
+ return roots.sort((a,b)=>a-b);
+}
+function calcFormat(val){
+ if(!isFinite(val))return 'Error';
+ if(Math.abs(val)<1e-12)val=0;
+ if(CALC_ENG&&val!==0){
+  const exp=Math.floor(Math.log10(Math.abs(val))/3)*3;
+  return (Math.round(val/Math.pow(10,exp)*1e10)/1e10)+'×10^'+exp;
+ }
+ if(CALC_FRAC){
+  const fr=calcToFraction(val); if(fr)return fr;
+ }
+ return String(Math.round(val*1e10)/1e10);
+}
+function calcToFraction(val){
+ const sign=val<0?'-':''; let x=Math.abs(val);
+ let h1=1,h2=0,k1=0,k2=1;
+ for(let i=0;i<30;i++){
+  const a=Math.floor(x); const h=a*h1+h2, k=a*k1+k2;
+  if(k>100000)break;
+  h2=h1;h1=h;k2=k1;k1=k;
+  if(Math.abs(Math.abs(val)-h/k)<1e-10)return k===1?sign+h:sign+h+'/'+k;
+  const frac=x-a; if(frac<1e-12)break; x=1/frac;
+ }
+ return null;
+}
+function calcDMS(val){
+ const sign=val<0?'-':''; let x=Math.abs(val);
+ const deg=Math.floor(x); x=(x-deg)*60;
+ let min=Math.floor(x); let sec=Math.round((x-min)*60*100)/100;
+ if(sec>=60){sec-=60;min++} if(min>=60){min-=60}
+ return sign+deg+'°'+min+'′'+sec+'″';
+}
+function calcEval(expr,vars){
+ vars=vars||{};
+ const s=String(expr).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi')
+  .replace(/√/g,'sqrt').replace(/⁄/g,'/').replace(/\s+/g,'');
  if(!s)throw new Error('empty');
  const toks=[]; let i=0;
  while(i<s.length){
   const c=s[i];
   if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const n=parseFloat(s.slice(i,j));if(!isFinite(n))throw new Error('num');toks.push({t:'n',v:n});i=j;continue}
-  if(/[A-Za-z]/.test(c)){let j=i;while(j<s.length&&/[A-Za-z]/.test(s[j]))j++;toks.push({t:'id',v:s.slice(i,j)});i=j;continue}
-  if('+-*/^()%!'.includes(c)){toks.push({t:c});i++;continue}
+  if(/[A-Za-z]/.test(c)){let j=i;while(j<s.length&&/[A-Za-z0-9]/.test(s[j]))j++;toks.push({t:'id',v:s.slice(i,j)});i=j;continue}
+  if('+-*/^()%!,'.includes(c)){toks.push({t:c});i++;continue}
+  if(c==='°'||c==='′'||c==='″'){toks.push({t:c});i++;continue}
   throw new Error('char');
  }
+ return calcEvalTokens(toks,vars);
+}
+function calcEvalTokens(toks,vars){
  let pos=0; const peek=()=>toks[pos], next=()=>toks[pos++];
  const angle=x=>CALC_DEG?x*Math.PI/180:x, unangle=x=>CALC_DEG?x*180/Math.PI:x;
+ const fact=x=>{if(x<0&&Math.abs(x-Math.round(x))<1e-9)throw new Error('fact');let r=1;for(let k=2;k<=Math.round(x);k++)r*=k;return Math.abs(x-Math.round(x))<1e-9?r:calcGamma(x+1)};
  function parseExpr(){let v=parseTerm();while(peek()&&(peek().t==='+'||peek().t==='-')){const op=next().t;const r=parseTerm();v=op==='+'?v+r:v-r}return v}
  function parseTerm(){
   let v=parseFactor();
   while(peek()){
    if(peek().t==='*'||peek().t==='/'){const op=next().t;const r=parseFactor();v=op==='*'?v*r:v/r}
-   else if(peek().t==='n'||peek().t==='id'||peek().t==='('){v*=parseFactor()} // implicit multiplication
+   else if(peek().t==='n'||peek().t==='id'||peek().t==='('){v*=parseFactor()}
    else break;
   }
   return v;
@@ -1418,32 +1558,260 @@ function calcEval(expr){
  }
  function parsePostfix(){
   let v=parsePrimary();
-  while(peek()&&(peek().t==='!'||peek().t==='%')){
+  while(peek()&&['!','%','°','′','″'].includes(peek().t)){
    const op=next().t;
    if(op==='%')v/=100;
-   else{const n=Math.round(v);if(v<0||Math.abs(v-n)>1e-9)throw new Error('fact');let f=1;for(let k=2;k<=n;k++)f*=k;v=f}
+   else if(op==='!')v=fact(v);
+   else if(op==='°'){
+    // DMS: 12°30′15″
+    if(peek()&&peek().t==='n'){const m=next().v;v+=m/60;
+     if(peek()&&peek().t==='′'){next();
+      if(peek()&&peek().t==='n'){const sec=next().v;v+=sec/3600;if(peek()&&peek().t==='″')next()}
+     }
+    }
+   }
+   else if(op==='′')v/=60;
+   else if(op==='″')v/=3600;
   }
   return v;
+ }
+ function splitArgs(){
+  // assumes '(' already consumed; returns array of token slices, consumes ')'
+  const args=[]; let depth=0, cur=[];
+  while(pos<toks.length){
+   const tk=toks[pos++];
+   if(tk.t==='('){depth++;cur.push(tk)}
+   else if(tk.t===')'){if(depth===0){args.push(cur);return args}depth--;cur.push(tk)}
+   else if(tk.t===','&&depth===0){args.push(cur);cur=[]}
+   else cur.push(tk);
+  }
+  throw new Error('paren');
  }
  function parsePrimary(){
   const tk=next(); if(!tk)throw new Error('end');
   if(tk.t==='n')return tk.v;
   if(tk.t==='('){const v=parseExpr();if(!peek()||peek().t!==')')throw new Error('paren');next();return v}
   if(tk.t==='id'){
-   if(tk.v==='pi')return Math.PI;
-   if(tk.v==='e')return Math.E;
-   if(tk.v==='Ans')return CALC_ANS;
-   const fns={sin:x=>Math.sin(angle(x)),cos:x=>Math.cos(angle(x)),tan:x=>Math.tan(angle(x)),asin:x=>unangle(Math.asin(x)),acos:x=>unangle(Math.acos(x)),atan:x=>unangle(Math.atan(x)),log:x=>Math.log10(x),ln:x=>Math.log(x),sqrt:x=>Math.sqrt(x),abs:x=>Math.abs(x)};
-   if(!fns[tk.v])throw new Error('fn');
+   const name=tk.v;
+   if(name==='pi')return Math.PI;
+   if(name==='e'&&!(peek()&&peek().t==='('))return Math.E;
+   if(name==='Ans')return CALC_ANS;
+   if(name==='Ran')return Math.random();
+   if(/^[A-FXYM]$/.test(name))return (name in vars)?vars[name]:CALC_VARS[name];
    if(!peek()||peek().t!=='(')throw new Error('fnparen');
-   next();const arg=parseExpr();if(!peek()||peek().t!==')')throw new Error('paren');next();
-   return fns[tk.v](arg);
+   next();
+   const args=splitArgs().map(a=>calcEvalTokens(a,vars));
+   const one=x=>{if(args.length!==1)throw new Error('args');return x(args[0])};
+   const fns={
+    sin:x=>Math.sin(angle(x)),cos:x=>Math.cos(angle(x)),tan:x=>Math.tan(angle(x)),
+    asin:x=>unangle(Math.asin(x)),acos:x=>unangle(Math.acos(x)),atan:x=>unangle(Math.atan(x)),
+    sinh:x=>Math.sinh(x),cosh:x=>Math.cosh(x),tanh:x=>Math.tanh(x),
+    log:x=>args.length===2?Math.log(args[1])/Math.log(args[0]):Math.log10(x),
+    ln:x=>Math.log(x),sqrt:x=>Math.sqrt(x),cbrt:x=>Math.cbrt(x),abs:x=>Math.abs(x),
+    root:()=>Math.pow(args[1],1/args[0]),
+    nCr:()=>fact(args[0])/(fact(args[1])*fact(args[0]-args[1])),
+    nPr:()=>fact(args[0])/fact(args[0]-args[1]),
+    gcd:()=>calcGcd(Math.round(args[0]),Math.round(args[1])),
+    lcm:()=>Math.abs(args[0]*args[1])/calcGcd(Math.round(args[0]),Math.round(args[1])),
+    RanInt:()=>Math.floor(Math.random()*(args[1]-args[0]+1))+args[0],
+    Pol:()=>Math.hypot(args[0],args[1]),
+    Rec:()=>args[0]*Math.cos(angle(args[1]))
+   };
+   if(!fns[name])throw new Error('fn '+name);
+   return ['log','root','nCr','nPr','gcd','lcm','RanInt','Pol','Rec'].includes(name)?fns[name]():one(fns[name]);
   }
   throw new Error('primary');
  }
  const val=parseExpr();
  if(pos!==toks.length)throw new Error('trailing');
  return val;
+}
+function calcGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a}
+function calcGamma(z){
+ const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(z<0.5)return Math.PI/(Math.sin(Math.PI*z)*calcGamma(1-z));
+ z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);
+ const t=z+7.5;return Math.sqrt(2*Math.PI)*Math.pow(t,z+0.5)*Math.exp(-t)*x;
+}
+// ---- Mode panels: COMP / CMPLX / BASE / SD / REG / PRGM + FMLA / CONST ----
+function calcNum(id){const v=parseFloat((calcEl(id)||{}).value);return isFinite(v)?v:0}
+function calcOut(html){const el=calcEl('calcPanelOut');if(el)el.innerHTML=html}
+const CALC_FMLA=[
+ ['二次公式根 x₁ Quadratic root','(-B+sqrt(B^2-4*A*C))/(2*A)','a,b,c'],
+ ['餘弦定律 Cosine law c','sqrt(A^2+B^2-2*A*B*cos(C))','a,b,C°'],
+ ['正弦定律 Sine law b','A*sin(B)/sin(C)','a,B°,A°'],
+ ['希羅公式 Heron area','sqrt(A*(A-B)*(A-C)*(A-D))','s,a,b,c'],
+ ['兩點距離 Distance','sqrt((C-A)^2+(D-B)^2)','x1,y1,x2,y2'],
+ ['斜率 Slope','(D-B)/(C-A)','x1,y1,x2,y2'],
+ ['圓面積 Circle area','π*A^2','r'],
+ ['圓周 Circumference','2*π*A','r'],
+ ['球體體積 Sphere volume','4/3*π*A^3','r'],
+ ['球體表面積 Sphere surface','4*π*A^2','r'],
+ ['圓柱體積 Cylinder volume','π*A^2*B','r,h'],
+ ['圓錐體積 Cone volume','1/3*π*A^2*B','r,h'],
+ ['畢氏定理 Pythagoras c','sqrt(A^2+B^2)','a,b'],
+ ['等差數列和 AP sum','A/2*(2*B+(A-1)*C)','n,a,d'],
+ ['等比數列和 GP sum','B*(1-C^A)/(1-C)','n,a,r'],
+ ['複利息 Compound amount','A*(1+B/100)^C','P,R%,n'],
+ ['單利息 Simple interest','A*B*C/100','P,R%,T'],
+ ['三角形面積 Triangle area','1/2*A*B*sin(C)','a,b,C°'],
+ ['扇形面積 Sector area','A/360*π*B^2','θ°,r'],
+ ['弧長 Arc length','A/360*2*π*B','θ°,r'],
+ ['梯形面積 Trapezium area','(A+B)*C/2','a,b,h'],
+ ['平均速度 Average speed','A/B','distance,time'],
+ ['密度 Density','A/B','mass,volume']
+];
+const CALC_CONST=[
+ ['c 光速',299792458],['g 重力加速度',9.80665],['h 普朗克常數',6.62607015e-34],['ħ 約化普朗克',1.054571817e-34],
+ ['e 基本電荷',1.602176634e-19],['mₑ 電子質量',9.1093837e-31],['mₚ 質子質量',1.67262192e-27],['mₙ 中子質量',1.6749275e-27],
+ ['u 原子質量常數',1.66053907e-27],['Nₐ 阿伏伽德羅',6.02214076e23],['k 玻爾茲曼',1.380649e-23],['R 氣體常數',8.314462618],
+ ['F 法拉第',96485.33212],['σ 斯特藩-玻爾茲曼',5.67037442e-8],['μ₀ 真空磁導率',1.25663706e-6],['ε₀ 真空電容率',8.85418781e-12],
+ ['a₀ 玻爾半徑',5.29177211e-11],['R∞ 里德伯',10973731.568],['G 萬有引力',6.67430e-11],['atm 大氣壓',101325],
+ ['e 歐拉數',Math.E],['π 圓周率',Math.PI],['√2',Math.SQRT2],['√3',Math.sqrt(3)],
+ ['ln2',Math.LN2],['ln10',Math.LN10],['log e',Math.LOG10E],['1 eV (J)',1.602176634e-19],
+ ['1 cal (J)',4.184],['1 inch (m)',0.0254],['1 ft (m)',0.3048],['1 mile (m)',1609.344],
+ ['1 lb (kg)',0.45359237],['1 hp (W)',745.699872],['1 AU (m)',1.495978707e11],['1 ly (m)',9.46073047e15],
+ ['1 pc (m)',3.08567758e16],['太陽質量 kg',1.98847e30],['地球質量 kg',5.9722e24],['地球半徑 m',6371000]
+];
+function renderCalcPanel(){
+ const p=calcEl('calcPanel'); if(!p)return;
+ const inp=(id,val,w)=>`<input id="${id}" type="text" inputmode="decimal" value="${val}" style="width:${w||70}px">`;
+ let h='';
+ if(CALC_PANEL==='FMLA'){
+  h=`<h3>FMLA ${t('內置公式（23條）','Built-in Formulas (23)')}</h3>
+  <select id="fmlaSel" onchange="calcFmlaHint()" style="max-width:100%">${CALC_FMLA.map((f,i)=>`<option value="${i}">${i+1}. ${f[0]}</option>`).join('')}</select>
+  <p class="small" id="fmlaHint"></p>
+  <p>A ${inp('fmA',1,60)} B ${inp('fmB',2,60)} C ${inp('fmC',3,60)} D ${inp('fmD',4,60)}
+  <button class="primary" onclick="calcFmla()">EXE</button></p>`;
+ }else if(CALC_PANEL==='CONST'){
+  h=`<h3>CONST ${t('科學常數（40個，點擊插入）','Scientific Constants (40, tap to insert)')}</h3>
+  <div class="constGrid">${CALC_CONST.map((c,i)=>`<button onclick="calcConst(${i})">${c[0]}</button>`).join('')}</div>`;
+ }else if(CALC_MODE==='COMP'){
+  h=`<p class="small">${t('MODE 切換 COMP／CMPLX／BASE／SD／REG／PRGM；Prog 執行程式，FMLA 內置公式，CONST 科學常數。','MODE switches COMP/CMPLX/BASE/SD/REG/PRGM; Prog runs programs, FMLA built-in formulas, CONST scientific constants.')}</p>`;
+ }else if(CALC_MODE==='CMPLX'){
+  h=`<h3>CMPLX ${t('複數','Complex')}</h3>
+  <p>z₁ = ${inp('cA',3,55)} + ${inp('cB',4,55)}i</p>
+  <p>z₂ = ${inp('cC',1,55)} + ${inp('cD',2,55)}i</p>
+  <p><button onclick="calcCmplx('add')">z₁+z₂</button> <button onclick="calcCmplx('sub')">z₁−z₂</button> <button onclick="calcCmplx('mul')">z₁×z₂</button>
+  <button onclick="calcCmplx('div')">z₁÷z₂</button> <button onclick="calcCmplx('abs')">|z₁|</button>
+  <button onclick="calcCmplx('arg')">arg(z₁)</button> <button onclick="calcCmplx('conj')">Conjg(z₁)</button></p>`;
+ }else if(CALC_MODE==='BASE'){
+  h=`<h3>BASE ${t('進制','Base-n')}</h3>
+  <p>${t('十進制整數','Decimal integer')} ${inp('baseDec',255,100)} <button class="primary" onclick="calcBase()">EXE</button></p>
+  <p>${t('邏輯運算','Logic')} A ${inp('baseA',12,60)} B ${inp('baseB',10,60)}
+  <button onclick="calcLogic('and')">AND</button> <button onclick="calcLogic('or')">OR</button>
+  <button onclick="calcLogic('xor')">XOR</button> <button onclick="calcLogic('not')">NOT A</button></p>`;
+ }else if(CALC_MODE==='SD'){
+  h=`<h3>SD ${t('單變量統計','Single-variable Statistics')}</h3><p>${t('輸入數據（逗號分隔）','Data (comma separated)')}</p>
+  <input id="statData" type="text" value="2,3,3,7,9" style="width:100%"><button class="primary" onclick="calcStat()">EXE</button>`;
+ }else if(CALC_MODE==='REG'){
+  h=`<h3>REG ${t('線性回歸','Linear Regression')}</h3><p>${t('每行一對 x,y','One x,y pair per line')}</p>
+  <textarea id="regData" rows="5" style="width:100%">1,2
+2,4
+3,5
+4,8</textarea><button class="primary" onclick="calcReg()">EXE</button>`;
+ }else if(CALC_MODE==='PRGM'){
+  h=`<h3>PRGM ${t('程式（4個程式區）','Programs (4 areas)')}</h3>
+  <p><b>P1</b> ${t('二次方程','Quadratic')} ax²+bx+c=0：a ${inp('p1a',1,50)} b ${inp('p1b',-5,50)} c ${inp('p1c',6,50)} <button class="primary" onclick="calcProg1()">Prog 1</button></p>
+  <p><b>P2</b> ${t('聯立方程','Simultaneous')} a₁x+b₁y=c₁, a₂x+b₂y=c₂：${inp('p2a1',1,45)} ${inp('p2b1',1,45)} ${inp('p2c1',5,45)} / ${inp('p2a2',1,45)} ${inp('p2b2',-1,45)} ${inp('p2c2',1,45)} <button class="primary" onclick="calcProg2()">Prog 2</button></p>
+  <p><b>P3</b> ${t('三角形（餘弦定律）','Triangle (cosine law)')} a ${inp('p3a',3,50)} b ${inp('p3b',4,50)} C° ${inp('p3C',90,50)} <button class="primary" onclick="calcProg3()">Prog 3</button></p>
+  <p><b>P4</b> ${t('三次方程','Cubic')} ax³+bx²+cx+d=0：a ${inp('p4a',1,45)} b ${inp('p4b',-6,45)} c ${inp('p4c',11,45)} d ${inp('p4d',-6,45)} <button class="primary" onclick="calcProg4()">Prog 4</button></p>`;
+ }
+ p.innerHTML=h+'<div id="calcPanelOut" class="calcPanelOut"></div>';
+ if(CALC_PANEL==='FMLA')calcFmlaHint();
+}
+function calcFmlaHint(){
+ const i=parseInt(calcEl('fmlaSel').value)||0, el=calcEl('fmlaHint');
+ if(el)el.textContent=t('輸入 ','Enter ')+CALC_FMLA[i][2]+' → A,B,C,D';
+}
+function calcFmla(){
+ const i=parseInt(calcEl('fmlaSel').value)||0;
+ try{
+  const val=calcEval(CALC_FMLA[i][1],{A:calcNum('fmA'),B:calcNum('fmB'),C:calcNum('fmC'),D:calcNum('fmD')});
+  if(!isFinite(val))throw new Error('range');
+  CALC_ANS=val;CALC_LAST=val;
+  calcOut(CALC_FMLA[i][0]+' = '+calcFormat(val));
+ }catch(e){calcOut(t('計算錯誤','Error'))}
+}
+function calcConst(i){
+ calcInsert(String(CALC_CONST[i][1]));
+ calcOut(CALC_CONST[i][0]+' = '+CALC_CONST[i][1]);
+}
+function calcBase(){
+ const n=Math.trunc(calcNum('baseDec'));
+ calcOut(`DEC ${n}<br>BIN ${n.toString(2)}<br>OCT ${n.toString(8)}<br>HEX ${n.toString(16).toUpperCase()}`);
+}
+function calcLogic(op){
+ const a=Math.trunc(calcNum('baseA')),b=Math.trunc(calcNum('baseB'));
+ const r=op==='and'?a&b:op==='or'?a|b:op==='xor'?a^b:~a;
+ calcOut(op.toUpperCase()+' = '+r+' (BIN '+r.toString(2)+')');
+}
+function calcStats(data){
+ const n=data.length, sorted=[...data].sort((a,b)=>a-b);
+ const sum=data.reduce((a,b)=>a+b,0), mean=sum/n;
+ const ss=data.reduce((a,b)=>a+(b-mean)*(b-mean),0), sumsq=data.reduce((a,b)=>a+b*b,0);
+ const med=n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2;
+ return {n,sum,sumsq,mean,sdPop:Math.sqrt(ss/n),sdSam:n>1?Math.sqrt(ss/(n-1)):0,min:sorted[0],max:sorted[n-1],median:med};
+}
+function calcStat(){
+ const data=calcEl('statData').value.split(/[,\s]+/).filter(x=>x!=='').map(Number).filter(isFinite);
+ if(!data.length){calcOut(t('請輸入數據','Enter data'));return}
+ const s=calcStats(data), f=v=>calcFormat(v);
+ calcOut(`n=${s.n}，Σx=${f(s.sum)}，Σx²=${f(s.sumsq)}，x̄=${f(s.mean)}<br>σ=${f(s.sdPop)}，s=${f(s.sdSam)}<br>min=${f(s.min)}，${t('中位數','median')}=${f(s.median)}，max=${f(s.max)}`);
+}
+function calcRegression(pairs){
+ const n=pairs.length;
+ const sx=pairs.reduce((a,p)=>a+p[0],0), sy=pairs.reduce((a,p)=>a+p[1],0);
+ const sxx=pairs.reduce((a,p)=>a+p[0]*p[0],0), sxy=pairs.reduce((a,p)=>a+p[0]*p[1],0), syy=pairs.reduce((a,p)=>a+p[1]*p[1],0);
+ const den=n*sxx-sx*sx;
+ const b=(n*sxy-sx*sy)/den, a=(sy-b*sx)/n;
+ const r=(n*sxy-sx*sy)/Math.sqrt(den*(n*syy-sy*sy));
+ return {n,a,b,r};
+}
+function calcReg(){
+ const pairs=calcEl('regData').value.split(/\n+/).map(line=>line.split(/[,\s]+/).filter(x=>x!=='').map(Number)).filter(p=>p.length>=2&&isFinite(p[0])&&isFinite(p[1]));
+ if(pairs.length<2){calcOut(t('請輸入至少兩對數據','Enter at least two pairs'));return}
+ try{const s=calcRegression(pairs);calcOut(`y = ${calcFormat(s.a)} + ${calcFormat(s.b)}x<br>r = ${calcFormat(s.r)}，n=${s.n}`)}
+ catch(e){calcOut(t('計算錯誤','Error'))}
+}
+function calcProg1(){
+ const a=calcNum('p1a'),b=calcNum('p1b'),c=calcNum('p1c');
+ if(a===0){calcOut(b===0?t('無解','No solution'):'x = '+calcFormat(-c/b));return}
+ const D=b*b-4*a*c, vx=-b/(2*a), vy=c-b*b/(4*a);
+ let roots;
+ if(D<0){const im=Math.sqrt(-D)/(2*Math.abs(a));roots=`x = ${calcFormat(vx)} ± ${calcFormat(im)}i`}
+ else roots=`x₁ = ${calcFormat((-b+Math.sqrt(D))/(2*a))}，x₂ = ${calcFormat((-b-Math.sqrt(D))/(2*a))}`;
+ calcOut(`${t('判別式','Discriminant')} D = ${calcFormat(D)}<br>${roots}<br>${t('頂點','Vertex')} (${calcFormat(vx)}, ${calcFormat(vy)})`);
+}
+function calcProg2(){
+ const a1=calcNum('p2a1'),b1=calcNum('p2b1'),c1=calcNum('p2c1'),a2=calcNum('p2a2'),b2=calcNum('p2b2'),c2=calcNum('p2c2');
+ const det=a1*b2-a2*b1;
+ if(Math.abs(det)<1e-12){calcOut(t('無唯一解','No unique solution'));return}
+ calcOut(`x = ${calcFormat((c1*b2-c2*b1)/det)}，y = ${calcFormat((a1*c2-a2*c1)/det)}`);
+}
+function calcProg3(){
+ const a=calcNum('p3a'),b=calcNum('p3b'),C=calcNum('p3C');
+ const c=Math.sqrt(a*a+b*b-2*a*b*Math.cos(C*Math.PI/180));
+ const A=Math.acos(Math.max(-1,Math.min(1,(b*b+c*c-a*a)/(2*b*c))))*180/Math.PI;
+ const B=180-A-C, area=0.5*a*b*Math.sin(C*Math.PI/180);
+ calcOut(`c = ${calcFormat(c)}，∠A = ${calcFormat(A)}°，∠B = ${calcFormat(B)}°<br>${t('面積','Area')} = ${calcFormat(area)}`);
+}
+function calcProg4(){
+ const a=calcNum('p4a'),b=calcNum('p4b'),c=calcNum('p4c'),d=calcNum('p4d');
+ if(a===0){calcOut(t('a 不可為 0','a must be non-zero'));return}
+ const roots=calcSolveEquation(`${a}X^3+${b}X^2+${c}X+${d}=0`);
+ calcOut(roots.length?'x = '+roots.map(r=>calcFormat(r)).join(' , '):t('找不到實根','No real root found'));
+}
+function calcCmplx(op){
+ const a=calcNum('cA'),b=calcNum('cB'),c=calcNum('cC'),d=calcNum('cD');
+ const str=(x,y)=>calcFormat(x)+(y>=0?' + ':' − ')+calcFormat(Math.abs(y))+'i';
+ if(op==='add')calcOut('z₁+z₂ = '+str(a+c,b+d));
+ else if(op==='sub')calcOut('z₁−z₂ = '+str(a-c,b-d));
+ else if(op==='mul')calcOut('z₁×z₂ = '+str(a*c-b*d,a*d+b*c));
+ else if(op==='div'){const den=c*c+d*d;if(den===0){calcOut(t('計算錯誤','Error'));return}calcOut('z₁÷z₂ = '+str((a*c+b*d)/den,(b*c-a*d)/den))}
+ else if(op==='abs')calcOut('|z₁| = '+calcFormat(Math.hypot(a,b)));
+ else if(op==='arg')calcOut('arg(z₁) = '+calcFormat(Math.atan2(b,a)*180/Math.PI)+'°');
+ else if(op==='conj')calcOut('Conjg(z₁) = '+str(a,-b));
 }
 
 </script>
