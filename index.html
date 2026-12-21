@@ -10,12 +10,17 @@ header{background:#fff;border-bottom:1px solid #ddd;padding:10px 20px 12px;displ
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #langSel{font-size:14px;padding:6px 10px;border:1px solid #111;border-radius:999px;background:#fff;cursor:pointer;flex:0 0 auto}button.active .en,button.primary .en{color:#fff}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005fcc;outline-offset:2px}input:disabled{background:#eee;color:#333}.warn{color:#b00020;font-weight:700;margin:10px 0}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
-nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:0 0 auto;white-space:nowrap}#logoutBtn{margin-left:auto}
+nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:0 0 auto;white-space:nowrap}#authBtn{margin-left:auto}
 button{border:1px solid #111;background:#fff;color:#111;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:15px}
 button.active,button.primary{background:#111;color:#fff}
 main{max-width:1100px;margin:0 auto;padding:20px}
-#login{max-width:420px;margin:12vh auto;background:#fff;border:1px solid #ddd;border-radius:16px;padding:32px;text-align:center}
-#login input{width:100%;font-size:22px;text-align:center;padding:12px;border:1px solid #999;border-radius:10px;letter-spacing:4px;margin:16px 0}
+.topActions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+#roleBadge{font-size:13px;font-weight:700;border:1px solid #111;border-radius:999px;padding:5px 12px;background:#f0f4f4;white-space:nowrap}
+#loginModal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+#loginModal.hidden{display:none}
+.loginCard{width:100%;max-width:420px;background:#fff;border:1px solid #ddd;border-radius:16px;padding:28px;text-align:center}
+.loginCard input{width:100%;font-size:22px;text-align:center;padding:12px;border:1px solid #999;border-radius:10px;letter-spacing:4px;margin:14px 0}
+.loginBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .card{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px}
 .card h3{margin:0 0 8px;font-size:18px}.formula{font-size:20px;font-weight:700;background:#f0f4f4;border-radius:10px;padding:12px;margin:10px 0;word-break:break-word}
@@ -61,29 +66,37 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
 .constGrid button{font-size:13px;text-align:left}
 .calcBox .small{color:#cfd4d8}
 .recordGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.recordCard{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;text-align:center}.recordNum{font-size:34px;font-weight:800}
-@media print{@page{size:A4;margin:15mm}body{background:#fff}header,footer,#login,.noPrint{display:none!important}main{max-width:none;padding:0}main>section{display:none!important}#secP{display:block!important}.sheet{border:none;border-radius:0;padding:0;margin:0;max-width:none}.diagram svg{max-width:300px}.wsQ{break-inside:avoid}.wsAnswerPage{break-before:page}}
+@media print{@page{size:A4;margin:15mm}body{background:#fff}header,footer,#loginModal,.noPrint{display:none!important}main{max-width:none;padding:0}main>section{display:none!important}#secP{display:block!important}.sheet{border:none;border-radius:0;padding:0;margin:0;max-width:none}.diagram svg{max-width:300px}.wsQ{break-inside:avoid}.wsAnswerPage{break-before:page}}
 @media(max-width:900px){header{position:static}}@media(max-width:640px){.grid{grid-template-columns:1fr}main{padding:12px}.q input[type=text]{width:min(200px,55vw)}}
 </style>
 </head>
 <body>
-<div id="login">
-  <div id="loginLogo"></div>
-  <h1>AP Mathematics</h1>
-  <p>請輸入密碼 / Enter password</p>
-  <input id="pw" type="password" autocomplete="off" placeholder="••••">
-  <button class="primary" onclick="login()" style="width:100%">進入 / Enter</button>
-  <p id="loginErr" style="color:#c00"></p>
+<div id="loginModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="loginCard">
+    <div id="loginLogo"></div>
+    <h2 id="loginTitle"></h2>
+    <p id="loginHint"></p>
+    <input id="loginCode" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+    <p id="loginErr" style="color:#c00"></p>
+    <div class="loginBtns">
+      <button class="primary" id="loginSubmitBtn" onclick="login()"></button>
+      <button id="loginGuestBtn" onclick="closeLogin()"></button>
+    </div>
+  </div>
 </div>
 
-<div id="app" class="hidden">
+<div id="app">
 <header>
   <div class="topbar">
     <div class="logo"><span id="logo"></span>AP Mathematics</div>
-    <select id="langSel" onchange="setLang(this.value)" aria-label="Language / 語言">
-      <option value="zh" selected>中文</option>
-      <option value="en">English</option>
-      <option value="both">中英對照</option>
-    </select>
+    <div class="topActions">
+      <span id="roleBadge"></span>
+      <select id="langSel" onchange="setLang(this.value)" aria-label="Language / 語言">
+        <option value="zh" selected>中文</option>
+        <option value="en">English</option>
+        <option value="both">中英對照</option>
+      </select>
+    </div>
   </div>
   <nav>
     <button id="tabF" class="active" onclick="showTab('f')"></button>
@@ -94,7 +107,7 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
     <button id="tabD" onclick="showTab('d')"></button>
     <button id="tabC" onclick="showTab('c')"></button>
     <button id="tabA" class="hidden" onclick="showTab('a')"></button>
-    <button onclick="logout()" id="logoutBtn"></button>
+    <button onclick="authAction()" id="authBtn"></button>
   </nav>
 </header>
 <main>
@@ -199,7 +212,7 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
 const LOGO=`<svg width="44" height="44" viewBox="0 0 100 100"><polygon points="50,5 95,90 5,90" fill="none" stroke="#000" stroke-width="7"/><text x="50" y="72" text-anchor="middle" font-size="30" font-weight="800" fill="#000">AP</text></svg>`;
 document.getElementById('logo').innerHTML=LOGO;
 document.getElementById('loginLogo').innerHTML=LOGO.replace('44','72').replace('44','72');
-let LANG='zh', ROLE=null, FCAT=0, ACAT=0, AFORM=1, QUIZ=[], QUIZ_DONE=false, QUIZ_SCORE=null, SHOW_ANSWERS=false;
+let LANG='zh', ROLE='guest', FCAT=0, ACAT=0, AFORM=1, QUIZ=[], QUIZ_DONE=false, QUIZ_SCORE=null, SHOW_ANSWERS=false;
 let WORKSHEET=[], WS_META=null, DAILY_VALUES=null, CALC_DEG=true;
 const WRONG_KEY='apMathematicsWrongQuestionsV1';
 const LEARN_KEY='apMathematicsLearningRecordsV1';
@@ -209,17 +222,31 @@ const CATS=[
  ['坐標幾何','Coordinate Geometry'],['統計與概率','Statistics & Probability'],['百分比與商業數學','Percentages & Commercial Maths']];
 function t(zh,en){return LANG==='zh'?zh:LANG==='en'?en:`<span>${zh}</span> <span class="en">${en}</span>`}
 function tb(zh,en){return LANG==='en'?en:zh} // 按鈕只顯示一種語言，避免中英夾雜
+function openLogin(){
+ document.getElementById('loginCode').value='';
+ document.getElementById('loginErr').textContent='';
+ renderLoginText();
+ document.getElementById('loginModal').classList.remove('hidden');
+ document.getElementById('loginCode').focus();
+}
+function closeLogin(){document.getElementById('loginModal').classList.add('hidden')}
+function renderLoginText(){
+ document.getElementById('loginTitle').innerHTML=t('管理員登入','Admin Login');
+ document.getElementById('loginHint').innerHTML=t('訪客無需登入，可直接使用全部學習功能。只有管理員需要登入。','Guests do not need to log in and can use all learning features directly. Only the admin needs to log in.');
+ document.getElementById('loginSubmitBtn').innerHTML=tb('登入','Log in');
+ document.getElementById('loginGuestBtn').innerHTML=tb('以訪客身份繼續','Continue as guest');
+}
 function login(){
- const v=document.getElementById('pw').value.trim();
- if(v==='0122')ROLE='admin'; else if(v==='0000'||v.toUpperCase()==='TEST')ROLE='user';
- else{document.getElementById('loginErr').textContent='密碼不正確 / Incorrect password';return}
- document.getElementById('login').classList.add('hidden');
- document.getElementById('app').classList.remove('hidden');
- if(ROLE==='admin')document.getElementById('tabA').classList.remove('hidden');
+ const v=document.getElementById('loginCode').value.trim();
+ if(v!=='0122'){ROLE='guest';document.getElementById('loginErr').innerHTML=t('登入資料不正確，你仍以訪客身份使用本網站。','Incorrect login details. You are still using this website as a guest.');renderAll();return}
+ ROLE='admin';
+ closeLogin();
  renderAll();
 }
-function logout(){const msg=LANG==='en'?'Are you sure you want to log out? All wrong-question and learning records will be deleted.':LANG==='zh'?'是否確認登出？登出後錯題及學習記錄將會全部刪除。':'是否確認登出？登出後錯題及學習記錄將會全部刪除。\nAre you sure you want to log out? All wrong-question records will be deleted.';if(!confirm(msg))return;try{localStorage.removeItem(WRONG_KEY);localStorage.removeItem(LEARN_KEY)}catch(e){} location.reload()}
-document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+function authAction(){if(ROLE==='admin')logout();else openLogin()}
+function logout(){const msg=LANG==='en'?'Are you sure you want to log out? All wrong-question and learning records will be deleted, and you will continue as a guest.':LANG==='zh'?'是否確認登出？登出後錯題及學習記錄將會全部刪除，並以訪客身份繼續使用。':'是否確認登出？登出後錯題及學習記錄將會全部刪除，並以訪客身份繼續使用。\nAre you sure you want to log out? All wrong-question and learning records will be deleted, and you will continue as a guest.';if(!confirm(msg))return;try{localStorage.removeItem(WRONG_KEY);localStorage.removeItem(LEARN_KEY)}catch(e){} ROLE='guest';showTab('f');renderAll()}
+document.getElementById('loginCode').addEventListener('keydown',e=>{if(e.key==='Enter')login();if(e.key==='Escape')closeLogin()});
+document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin()});
 function setLang(l){LANG=l;document.body.className=l==='both'?'both':'';renderAll()}
 function showTab(x){
  ['f','q','w','t','p','d','c','a'].forEach(k=>{
@@ -1049,7 +1076,7 @@ function timerTestAlert(){
 }
 
 // ---- Rendering ----
-const VERSION='v3.7', VDATE='2026-12-21'; // 每次更新遞增 version
+const VERSION='v3.8', VDATE='2026-12-21'; // 每次更新遞增 version
 function renderAll(){
  document.getElementById('langSel').value=LANG;
  document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。<br>聯絡電郵：<a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><br>Instagram：<a href="https://www.instagram.com/app_maths" target="_blank" rel="noopener noreferrer">@app_maths</a><div class="disclaimer">免責聲明：本網站內容（包括公式、圖表、題目、答案及數據）僅供學習及參考之用，並不保證其準確性、完整性或適用於任何特定用途；圖表未必按比例繪製，數據及答案可能存在錯誤或遺漏。使用者應自行核實內容，並以學校課程、教科書及公開考試官方資料為準。本網站不就因使用或依賴本內容而引致的任何損失或損害承擔責任。</div>`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.<br>Contact email: <a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><br>Instagram: <a href="https://www.instagram.com/app_maths" target="_blank" rel="noopener noreferrer">@app_maths</a><div class="disclaimer">Disclaimer: The content of this website (including formulas, diagrams, questions, answers and data) is provided for learning and reference purposes only, with no guarantee of accuracy, completeness or fitness for any particular purpose. Diagrams may not be drawn to scale, and data and answers may contain errors or omissions. Users should verify the content independently and rely on their school curriculum, textbooks and official public examination materials. This website accepts no liability for any loss or damage arising from the use of, or reliance on, this content.</div>`);
@@ -1059,7 +1086,10 @@ function renderAll(){
  document.getElementById('tabT').innerHTML=tb('考試計時器','Exam Timer');
  renderTimerLabels();
  document.getElementById('tabA').innerHTML=tb('管理員','Admin');
- document.getElementById('logoutBtn').innerHTML=tb('登出','Logout');
+ document.getElementById('tabA').classList.toggle('hidden',ROLE!=='admin');
+ document.getElementById('roleBadge').innerHTML=ROLE==='admin'?tb('管理員','Admin'):tb('訪客','Guest');
+ document.getElementById('authBtn').innerHTML=ROLE==='admin'?tb('登出','Logout'):tb('登入','Log in');
+ renderLoginText();
  document.getElementById('fTitle').innerHTML=t('公式（中一至中二）','Formulas (S1–S2)');
  document.getElementById('qTitle').innerHTML=t('題庫練習','Question Bank Practice');
  document.getElementById('qTotal').innerHTML=t(`題目總量：3200 題（中一 ${BANK1.length} 題＋中二 ${BANK2.length} 題＋TSA 類型題目 ${BANK3.length} 題，全部困難／極難）；每次練習隨機 10 題。`,`Total: 3200 questions (S1 ${BANK1.length} + S2 ${BANK2.length} + TSA-type Questions ${BANK3.length}, all hard / extremely hard); 10 random questions per practice.`);
@@ -1830,6 +1860,7 @@ function calcCmplx(op){
  else if(op==='conj')calcOut('Conjg(z₁) = '+str(a,-b));
 }
 
+renderAll();
 </script>
 </body>
 </html>
