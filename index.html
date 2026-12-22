@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -92,8 +92,8 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
     <div class="topActions">
       <span id="roleBadge"></span>
       <select id="langSel" onchange="setLang(this.value)" aria-label="Language / 語言">
-        <option value="zh" selected>中文</option>
-        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="en" selected>English</option>
         <option value="both">中英對照</option>
       </select>
     </div>
@@ -212,7 +212,7 @@ footer{border-top:1px solid #ddd;background:#fff;color:#555;text-align:center;pa
 const LOGO=`<svg width="44" height="44" viewBox="0 0 100 100"><polygon points="50,5 95,90 5,90" fill="none" stroke="#000" stroke-width="7"/><text x="50" y="72" text-anchor="middle" font-size="30" font-weight="800" fill="#000">AP</text></svg>`;
 document.getElementById('logo').innerHTML=LOGO;
 document.getElementById('loginLogo').innerHTML=LOGO.replace('44','72').replace('44','72');
-let LANG='zh', ROLE='guest', FCAT=0, ACAT=0, AFORM=1, QUIZ=[], QUIZ_DONE=false, QUIZ_SCORE=null, SHOW_ANSWERS=false;
+let LANG='en', ROLE='guest', FCAT=0, ACAT=0, AFORM=1, QUIZ=[], QUIZ_DONE=false, QUIZ_SCORE=null, SHOW_ANSWERS=false;
 let WORKSHEET=[], WS_META=null, DAILY_VALUES=null, CALC_DEG=true;
 const WRONG_KEY='apMathematicsWrongQuestionsV1';
 const LEARN_KEY='apMathematicsLearningRecordsV1';
@@ -247,7 +247,7 @@ function authAction(){if(ROLE==='admin')logout();else openLogin()}
 function logout(){const msg=LANG==='en'?'Are you sure you want to log out? All wrong-question and learning records will be deleted, and you will continue as a guest.':LANG==='zh'?'是否確認登出？登出後錯題及學習記錄將會全部刪除，並以訪客身份繼續使用。':'是否確認登出？登出後錯題及學習記錄將會全部刪除，並以訪客身份繼續使用。\nAre you sure you want to log out? All wrong-question and learning records will be deleted, and you will continue as a guest.';if(!confirm(msg))return;try{localStorage.removeItem(WRONG_KEY);localStorage.removeItem(LEARN_KEY)}catch(e){} ROLE='guest';showTab('f');renderAll()}
 document.getElementById('loginCode').addEventListener('keydown',e=>{if(e.key==='Enter')login();if(e.key==='Escape')closeLogin()});
 document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin()});
-function setLang(l){LANG=l;document.body.className=l==='both'?'both':'';renderAll()}
+function setLang(l){LANG=l;document.documentElement.lang=l==='en'?'en':'zh-Hant';document.body.className=l==='both'?'both':'';renderAll()}
 function showTab(x){
  ['f','q','w','t','p','d','c','a'].forEach(k=>{
   document.getElementById('sec'+k.toUpperCase()).classList.toggle('hidden',k!==x);
@@ -1076,7 +1076,7 @@ function timerTestAlert(){
 }
 
 // ---- Rendering ----
-const VERSION='v3.9', VDATE='2026-12-22'; // 每次更新遞增 version
+const VERSION='v4.0', VDATE='2026-12-22'; // 每次更新遞增 version
 function renderAll(){
  document.getElementById('langSel').value=LANG;
  document.getElementById('footer').innerHTML=t(`版本 ${VERSION}（${VDATE}）<br>版權所有 © 2026 AP Mathematics。保留所有權利。<br>聯絡電郵：<a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><br>Instagram：<a href="https://www.instagram.com/app_maths" target="_blank" rel="noopener noreferrer">@app_maths</a><div class="disclaimer">免責聲明：本網站內容（包括公式、圖表、題目、答案及數據）僅供學習及參考之用，並不保證其準確性、完整性或適用於任何特定用途；圖表未必按比例繪製，數據及答案可能存在錯誤或遺漏。使用者應自行核實內容，並以學校課程、教科書及公開考試官方資料為準。本網站不就因使用或依賴本內容而引致的任何損失或損害承擔責任。</div>`,`Version ${VERSION} (${VDATE})<br>Copyright © 2026 AP Mathematics. All rights reserved.<br>Contact email: <a href="mailto:tectec2029@gmail.com">tectec2029@gmail.com</a><br>Instagram: <a href="https://www.instagram.com/app_maths" target="_blank" rel="noopener noreferrer">@app_maths</a><div class="disclaimer">Disclaimer: The content of this website (including formulas, diagrams, questions, answers and data) is provided for learning and reference purposes only, with no guarantee of accuracy, completeness or fitness for any particular purpose. Diagrams may not be drawn to scale, and data and answers may contain errors or omissions. Users should verify the content independently and rely on their school curriculum, textbooks and official public examination materials. This website accepts no liability for any loss or damage arising from the use of, or reliance on, this content.</div>`);
